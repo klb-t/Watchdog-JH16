@@ -1,0 +1,393 @@
+# WatchDog — plan włączania gotowych zmian
+
+Inwentarz z 3 grudnia 2026 obejmuje 200 wyników z kolejki, ułożonych w 48 serii. Punktem wyjścia jest `58a0c93bd0135e3715dcbc4d92fb80e61bd31215` na gałęzi `integracja/watchdog-1203`. Ewidencja obejmuje również wyniki zastąpione i wstrzymane.
+
+Każda seria przechodzi testy na wspólnej bazie, po czym Ops zleca przegląd dokładnego commitu. Wynik ADMIT wyznacza stan dopuszczony do dalszej integracji. Wynik WITHHOLD wstrzymuje daną zmianę. Gdy poprawka zastępuje wcześniejszy wynik, do integracji trafia ostatni dopuszczony stan całego zakresu.
+
+Wiele wyników powstało na bazie `b8586a456cccb5ebd756fc533c22a14073510b00`, która zawiera setki zmian poza bazą tej gałęzi. Przed włączeniem serii trzeba sprawdzić jej rzeczywiste zależności w kodzie i wyodrębnić potrzebne, dopuszczone zmiany. Zależności poniżej pochodzą z kolejki. Numer wskazuje serię w tym planie, a „poza spisem” wskazuje wynik spoza 200 pozycji.
+
+## Stan i miejsce wznowienia
+
+Seria 01 została włączona do gałęzi prywatnej i czeka na niezależny przegląd. Przeszły 22 testy historii i obserwacji źródeł. Sprawdziły między innymi weryfikację obu zachowanych obserwacji, odmowę zwrócenia strony przy uszkodzonej obserwacji oraz zachowanie znacznika przeczytania. Użyto lokalnych danych syntetycznych.
+
+Do wznowienia po przeglądzie serii 01. W serii 02 zmiana stronicowania po stronie serwera daje się zastosować do bazy. Widok i odzyskiwanie odczytu wymagają ustalenia pochodzenia oraz zakresu brakującego `config/ui/source-access.json`. Równolegle można sprawdzić zależności odczytu zapisanego planu w serii 03.
+
+## Serie
+
+### 01. Spójność historii obserwowanych źródeł
+
+- `q-wd-source-watch-verified-change-pairs` — `506bb7a861b299f3416ef7f95b19f3da235cd5fa`
+
+### 02. Stronicowanie i oceny dostępu do źródła
+
+- `q-wd-source-history-cursors` — `8c863b4356b42f5828288e5b72fbfdadfbc6af56`
+- `q-wd-source-history-browser` — `4d48b81c7167fa21459df9f978619d28598c1d68`
+- `q-wd-source-access-overview-recovery` — `690a25350a6f08708488154b7f855c0408a7296e`
+
+### 03. Odczyt zapisanego planu konfiguracji
+
+- `q-wd-saved-setup-plan-read-api` — `1b22c85151e7644f811a1a8832a7c02b98af37df`
+
+### 04. Kreator konfiguracji i wznawianie planu
+
+Zależności z kolejki obejmują `q-wd-saved-setup-plan-read-api` (03).
+
+- `q-wd-setup-readiness-isolation` — `235f27d3bf90cbaf0935746e4f35ebffc1710c76`
+- `q-wd-configuration-settings-save-receipt` — `d3ae21ac58d31e0722aa7fd00e5c8b74538e2146`
+- `q-wd-plan-launch-receipt` — `9d494777e032cb75ce999d59d79456bf6008f097`
+- `q-wd-saved-setup-plan-resume-ui` — `1c38374bea8792aaa1e5f7f876d4326a85db9fd6`
+
+### 05. Warstwy geograficzne i potwierdzanie wersji
+
+- `q-wd-geometry-import-revision` — `44c1eaa521b4b378ad3040cca254893566999102`
+- `q-wd-geometry-feature-finder` — `7c3e26089e20ff5a10417d483db75a20858d88ee`
+- `q-wd-geometry-version-identities` — `f75e900b5472cffc19bad18be743f66f5e3e1821`
+- `q-wd-geometry-approval-receipt` — `bd6a3ddd53660518c3e747a0860df425a11e9d3b`
+- `q-wd-geometry-pinned-byte-read` — `4228bab3044414dffc1508846223710ad3c6b153`
+
+### 06. Legenda i kontrola dopasowania obszarów
+
+- `q-wd-region-legend-precision` — `1982c00eeb83f9b75138fce3cc5116d208ea3305`
+- `q-wd-region-join-inspection` — `8576372b279eb197dddf5ec1e5281ce19c14f58d`
+- `q-wd-region-unmatched-row-lookup` — `c8640b56dec1dbe2cffc37c114d8cd3b804618ef`
+
+### 07. Wierność importu CSV i TSV
+
+Późniejszy przegląd zapisu TSV `1752824d7686a8affeb2eecfd5da1fdac0dacb15` jest poza spisem. Sprawdzić jego poprawki przed wyborem końca serii.
+
+- `q-wd-csv-number-fidelity` — `241e89e41fee673b54f7350bf16ffec5df1421f6`
+- `q-wd-csv-draft-freshness` — `33c911c3e2082e0080da7a695ab0663fd80fffba`
+- `q-wd-csv-empty-records` — `ef4e23ed30894b31209180841a2a26aa30cac41a`
+
+### 08. Spójność wartości obserwacji w bazie
+
+- `q-wd-observation-integrity` — `91874fef4ced4618e9b8f6d38f204eefbbd33468`
+
+### 09. Wznowienie i dostępność radaru replikacji
+
+Wyniki przeglądów dostępności i wznawiania wskazują te same commity. Potwierdzić werdykty przed zaliczeniem któregokolwiek jako ADMIT.
+
+Zależności z kolejki obejmują `q-wd-radar-accessibility-review` (poza spisem), `q-wd-radar-followup-review` (poza spisem), `q-wd-radar-independent-review` (poza spisem).
+
+- `q-wd-radar-followup-contract` — `38e62ff2675448946acbd4dda6ccf9c65ae45623`
+- `q-wd-radar-accessibility` — `85282945764a79761bb7dc6f35ffcd2b4cf19260`
+- `q-wd-radar-middleware-test` — `b8586a456cccb5ebd756fc533c22a14073510b00`
+- `q-wd-radar-withdrawn-access` — `38ed95cf4938a6ecac72ee31b85b60ec6bd8aa1c`
+- `q-wd-radar-archive-cancel` — `e979118244ae18e10f54432d966cfc42c1e23423`
+
+### 10. Protokół i lokalna weryfikacja pilotażu radaru
+
+Wersja r2 zastępuje pierwszą w obu plikach. Protokół czeka na potwierdzenie dopuszczonej wersji.
+
+Zależności z kolejki obejmują `q-wd-radar-v3-review-index-digests` (poza spisem), `q-wd-radar-v3-review-index-verify` (poza spisem).
+
+- `q-wd-radar-pilot-v3-protocol` — `05a4244209f41b07aeb0754c4a57a0037a256308` (zastąpiony przez r2)
+- `q-wd-radar-pilot-v3-protocol-r2` — `3e930bde1810f31f6d6691e9bf4bbbc2839fc457` (wstrzymany do potwierdzenia werdyktu)
+- `q-wd-radar-v3-registration-verifier` — `997266c62d42b241f348dd567480b1f6ab7c7622`
+- `q-wd-radar-v3-offline-sampler` — `7a1e66238282b4aa23370c545cb7215fb9261647`
+- `q-wd-radar-v3-frozen-frame-replay` — `07ccf59a58acc2d1d9588683e11ac3544989d1fd`
+- `q-wd-radar-v3-paper-plan-preflight` — `ebc1b52ae381cf752f588897f338ba30a0a49d69`
+- `q-wd-radar-v3-paper-retained-receipts` — `aa1c3bc9bc9ef7647a5a6a5159241f8598842cff`
+- `q-wd-radar-v3-source-plan-preflight` — `5b6784b4b4e940f4fda74083fa36ac57a86cf3e1`
+- `q-wd-radar-v3-source-probe-receipts` — `8cb5d4f0cf8bc5061b6ec78020d9adbc5cf7c56b`
+- `q-wd-radar-v3-blind-evidence-index` — `b5b51b5816dfe262d4e9e5ed9ad28b7085d00a9f`
+- `q-wd-radar-v3-independent-index-coverage` — `eb133f0db86c986f0fe232ddb75636288212523a`
+- `q-wd-radar-v3-coverage-report-verify` — `d0dee7485aebac3c6dd955bd27b3e9b2d46d9a81`
+- `q-wd-radar-v3-freeze-inventory` — `a56d19030e827b9e98fa1bbcf1c56e7d092889ba`
+- `q-wd-radar-freeze-commit-check` — `61961033f54ac7b1f5d709ae4d7f7ebd66d01fa3`
+
+### 11. Powiązanie archiwum radaru z danymi wejściowymi
+
+- `q-wd-radar-archived-account-reconcile` — `a3c047454720cbe76f57d31302fe0eef8e7b0794`
+- `q-wd-radar-archive-input-binding` — `d983952b01437a0bcd049242e0179a77960a2993`
+
+### 12. Kwalifikacja źródeł do replikacji RPP i SSRP
+
+- `q-wd-rpp-ssrp-source-eligibility` — `851bba7fc0244a46093c48859b97e06a698e6efd`
+
+### 13. Dane temperatury NOAA i odczyt komórek
+
+Zależności z kolejki obejmują `q-wd-radar-noaa-temperature` (poza spisem).
+
+- `q-wd-noaa-workbench-import` — `95345ea860126368bbc29bee6ec5d357b2b75b00`
+- `q-wd-noaa-reference-evidence` — `79902f9b04031b86629db527ad5ac43b15fc48d2`
+- `q-wd-noaa-station-map` — `27be83be4724307206e947c46ffebed9b4983f91`
+- `q-wd-noaa-raw-cell-locator` — `42806dcfb09b4815db7bdc5ac1f2b2d71c5e2054`
+
+### 14. Dane przepływu USGS i odczyt pomiarów
+
+Zależności z kolejki obejmują `q-wd-radar-usgs-streamflow` (poza spisem).
+
+- `q-wd-usgs-season-evidence` — `6adb1ce8995485e834c2c71a249ec3dbe723a03f`
+- `q-wd-usgs-season-workbench` — `bab98d26cecd3d980275921afb90dff8abdc3874`
+- `q-wd-usgs-daily-workbench` — `6871111d2138b88db6139b831e83d15900c7e5d7`
+- `q-wd-usgs-raw-day-locator` — `cd23a44247086b92bbb5bfef212308e93149283a`
+
+### 15. Dojazdy ze spisu i geografia ACS
+
+Zależności z kolejki obejmują `q-wd-radar-census-commute` (poza spisem).
+
+- `q-wd-census-commute-workbench` — `858380f5d2da0b2dda248bd0963f7af806708c53`
+- `q-wd-census-commute-cell-evidence` — `aa8ca686b6bfff0758976103c8c8302fde8d2afa`
+- `q-wd-census-geography-coverage` — `a4f17b38efaefc60c875d7bc864c35fec5c32cd9`
+- `q-wd-acs-geography-cells` — `c53c2aea0b2a03c443e50684ccf5de65100d8002`
+
+### 16. Daty, kategorie i skale wykresów
+
+- `q-wd-workbench-calendar-dates` — `77b938911d53950ac9dc37fa91b04f941e8d87be`
+- `q-wd-figure-category-identity` — `9e3a92f74f97a8798d74e26b66a4490741ae8a46`
+- `q-wd-calendar-range-filter` — `05a4f4f5fbccedd16d518e9ae99ed88877e1ade7`
+- `q-wd-subday-axis-labels` — `8e43e90970d00292052c5ae2afddf6ed65af556f`
+
+### 17. Wynik obliczenia figury
+
+- `q-wd-arithmetic-figure-result` — `c11279af74e074811cdd6e02ad731eea6c7123a4`
+
+### 18. Porównanie eksportowanych pakietów
+
+Zależności z kolejki obejmują `q-wd-noaa-workbench-import` (13).
+
+- `q-wd-package-source-citations` — `0f760a2fde865b978797e381d4d28310ab92601f`
+- `q-wd-offline-package-comparison` — `c67e05acd908bbac9dd689876276e3ed61030ddb`
+- `q-wd-package-dataset-row-diff` — `054c5feb79d9c82de424000b6c982653d07b51c2`
+- `q-wd-package-column-definitions` — `a2b0affbd31036983d69be062e90c44d9d27c033`
+- `q-wd-workbench-citation-diff` — `6e2bae156f532329e8dcd4c6f9f55b21e4abd6f4`
+- `q-wd-workbench-source-lineage-diff` — `fa8743f770b9b5e49d07ff20be7eab2b807b8d61`
+- `q-wd-package-figure-selection-diff` — `ab62521a237ba0f70e0028b87df36c1f1d9733a0`
+- `q-wd-package-analysis-method-diff` — `58ade603564890801a7cf028cbf3dc77fa413a38`
+
+### 19. Zapis metody i dokładne przywracanie danych w Workbench
+
+- `q-wd-workbench-saved-method-binding` — `e0d7299e7e4264c1a35a399725cb27cf1b27d97a`
+- `q-wd-workbench-exact-dataset-read` — `8063c61db8069162cff65537c375f36ec83ddf08`
+- `q-wd-workbench-dataset-link-exact-read` — `3e45222cc5d03e6fa532b7cdc9fed810930c2687`
+- `q-wd-workbench-saved-figure-exact-restore` — `5626e988bb5bf74b8720a3d77879ffeb327a326a`
+
+### 20. Replikacja JH16 i kalibracja
+
+- `q-wd-jh16-scatter-zero` — `c53b96ef0c2283bc029e01def3ed1dc1d4e011f9`
+- `q-wd-jh16-epmc-workbench` — `cbe534887d6d6e306cab57b7787290cd94cd0ebb`
+- `q-wd-jh16-evaluation-read-recovery` — `f1ddc844b6de9a5cb48e7dba3d2453844f854cbc`
+- `q-wd-trends-calibration-read-recovery` — `4b637645cab0d7060f67cf3e3165f0737e591f0c`
+- `q-wd-jh16-study-source-retry` — `589c3e43a76870578dd34c98ce5ba75a19eb274a`
+
+### 21. Eksport wyników i wybór bieżącego uruchomienia
+
+- `q-wd-results-run-switch` — `6e802c9dd85cbc62de6d46fb5fd2630f88c27edc`
+- `q-wd-result-export-detail` — `07c60a3140a645543dd11c0aa144364344b25583`
+- `q-wd-analysis-source-export` — `4367383924cb75aba3be5cde797a4ea49bc7c1c6`
+- `q-wd-results-exact-download-links` — `1597304c8b837fda042d63ac1521fa4e1dd6aebb`
+
+### 22. Historia uruchomień i wiązanie pobieranych wyników
+
+Zależności z kolejki obejmują `q-wd-analysis-source-export` (21), `q-wd-replication-dossier-history` (23).
+
+- `q-wd-run-data-tab` — `8be984e955fd783a086665318db814db55b91ee4`
+- `q-wd-plan-evaluation-history` — `a0852943e56e5e04871dbe7a8511c6b168edac1e`
+- `q-wd-runs-history-api` — `926ea549650cd3953bc2c6b38ca7450fcab68cf9`
+- `q-wd-runs-history-browser` — `ef290ad9e73c2685e280f3377961073bff1fb791`
+- `q-wd-run-provenance-resource-retry` — `64f87ced6532f28bd9dcd00481cbfd3080119b6d`
+- `q-wd-run-history-refresh-snapshot` — `036e0aea708bcb3c63db46f3cfe2898b86772c72`
+- `q-wd-run-detail-results-retry` — `79dc132a46ee3e505d996058bb1c30cfc6b681a2`
+- `q-wd-run-history-local-id-filter` — `cb18a40bb3b1ac41cc05a4e9daa5642da697fa1d`
+- `q-wd-run-raw-download-integrity` — `078b4c2b10dcbb368e6e6e6c977555454fbb75cb`
+- `q-wd-run-raw-download-feedback` — `370a8a7141c2b80654b2e47eb6d2615af3e043be`
+
+### 23. Teczka replikacji, odczyt manuskryptu i udostępnianie
+
+- `q-wd-replication-dossier-history` — `e89f476903bdd8e1c434dc91b4314e1a2c167316`
+- `q-wd-comparison-observation-detail` — `d40c311a577fb3c0562ff6565fd7492df4d3c426`
+- `q-wd-measurement-launch-selection` — `cbb68956a26846ea387ef3a11b621b053e8d2af8`
+- `q-wd-replication-manuscript-edition-read` — `29fc3fb49cde023dd341252e9946c033206d47fa`
+- `q-wd-run-share-public-group` — `198867bdd40f035bd5183f57b1cf41e09bf3202e`
+- `q-wd-dossier-evidence-graph-retry` — `a551aa77ddb973b4349b1e59bac4732b556a4b9c`
+- `q-wd-target-dossier-load-recovery` — `7f2aef441fdcb5478a22e4a7230ace1cff585b38`
+- `q-wd-run-share-revocation-receipt` — `1341b889f51129571168e079747dc9f00b9b59f8`
+
+### 24. Tabele, źródła i edycja manuskryptu
+
+Zależności z kolejki obejmują `q-wd-replication-dossier-history` (23).
+
+- `q-wd-manuscript-markdown-table-fidelity` — `4258b37a54051086207eed364e3691c5de85499a`
+- `q-wd-draft-pdf-table-continuation` — `c3595297d4f89a7eaf041be0eca594437a162edf`
+- `q-wd-manuscript-source-identities` — `c9341f14a50fb5179311b715949f9b9443e94730`
+- `q-wd-stored-study-tex-source-notes` — `e062876e9b706970c8abab278056ead67214557b`
+- `q-wd-manuscript-edit-full-run-id` — `649e57fba8c8eed8317d5f53fb6bcf77f72dd582`
+
+### 25. Graf dowodów i pochodzenie cytowań
+
+- `q-wd-graph-manuscript-sources` — `42cba08b7bf1320d2ee44fc7019a98e885061a21`
+- `q-wd-evidence-graph-citation-locations` — `c56c07b92c7c482c6063c0341d9207248e97b663`
+
+### 26. Plany analizy, uprawnienie i czas pozyskania
+
+Zależności z kolejki obejmują `q-wd-method-review-content` (poza spisem).
+
+- `q-wd-analysis-freeze-confirmation` — `477201ae33af54c6c873900551060385b1721fb6`
+- `q-wd-protocol-acquisition-time-evidence` — `f1c8a9d0c066d4e86e7a4577e2343c03750531cf`
+- `q-wd-method-approval-read-recovery` — `b99ea476c0deb3bc1c477b4d49e68e6059860801`
+- `q-wd-analysis-grant-expiry-instant` — `5c308530b68476f08b7a2566f4e69499dc16fd42`
+- `q-wd-analysis-protocol-read-retry` — `57c9b505a1cf825ff6af9bfb82791eabbee47fa6`
+
+### 27. Stronicowanie listy odnalezionych prac i podgląd
+
+- `q-wd-release-ref-coverage` — `0afdd598ad69a0d24b2dfc2340c3f0a7553fbd51`
+- `q-wd-works-page-api` — `0850fbffe82d2adcfaa9ebe20c41dd9e036d694c`
+- `q-wd-works-page-browser` — `2410b3b1d258d8462dd313aa1065c1262416f421`
+- `q-wd-works-filter-url` — `be26f02f2f5a0f2b1568f6807feb33d958d37776`
+- `q-wd-works-pdf-account-switch` — `6dc79ecf963f0b2a85c591826e2f52e4eb93e5ee`
+
+### 28. Przyjęcie publikacji i historia operacji
+
+Zależności z kolejki obejmują `q-wd-automation-schedule-job-pages` (29).
+
+- `q-wd-paper-intake-provenance` — `5581936777e78d6c4adbc3140f88ee58e86e0181`
+- `q-wd-paper-cohort-browse` — `dd0279b1b91ed358b8030f39e31f580051b58d7b`
+- `q-wd-paper-operation-result-read` — `bef3d9148ef3cd42111c2a9ae8961fb2458b230d`
+- `q-wd-extractor-trial-history-read` — `a13653cc592444d0a915c340c55b47187b2edce5`
+- `q-wd-extractor-explicit-zero-index` — `d4035d362e1b61aa3dbb86e5007cf29dfb88f0d1`
+- `q-wd-paper-plan-exact-identities` — `29195e414fce44e2133881eb3beb856e4dcb3a16`
+- `q-wd-paper-operation-history-api` — `c9524b10fd554fbff787dd19bfa49f32bf755a25`
+- `q-wd-paper-operation-history-ui` — `956af8486834790021a60ff4c0ec72bb9bc85579`
+- `q-wd-paper-discovery-exact-intake` — `2c977f05f41c9d9359cc380e1ee23c5dfa6ca4b3`
+- `q-wd-discovery-intake-document-link` — `d7200683b3d46e3d4195f3942549264b8c41e2ca`
+
+### 29. Historia automatyzacji i potwierdzenia
+
+- `q-wd-automation-schedule-job-pages` — `b2ebafea25b61ba6e3dba19cd011df0cd7afdc59`
+- `q-wd-automation-schedule-job-browser` — `b0697de8b41a73d79cdd7b86ef9a8a81813dbb5d`
+- `q-wd-automation-summary-read-isolation` — `54bcbd917efe91b3f9df336443e758cf97b04999`
+- `q-wd-automation-recorded-receipt-view` — `53abb62149718667aa37bad3550f1094f8c0f738`
+- `q-wd-automation-schedule-history-head-sim` — `f7ead4134f95bf52b59de99e648b9cc6abfa126e`
+- `q-wd-automation-receipt-original-recheck` — `b66527f08d7dd5935ab282fc8c84e407d91bb576`
+
+### 30. Wybór wersji projektu i współtwórców
+
+- `q-wd-project-revision-comparison` — `683ffa42eae99309fd07614057c235b5928add3e`
+- `q-wd-project-revision-diff-download` — `2a74b1a56ecd7a577dd823dae9c56cbd013686a0`
+- `q-wd-project-resource-picker-page` — `917ec623e72f3cea994704c3b42712666170a53e`
+- `q-wd-project-contributor-profile-identity` — `aedf54c8ef51c6037f285fe75f361bc38e1ea8d5`
+- `q-wd-project-current-revision-binding` — `bde42b49f863c405289badbba95c8dc5a6d9123b`
+
+### 31. Obsługa wyszukiwania i związków z dowodami
+
+- `q-wd-search-evidence-fingerprint` — `ba380907ce1f8fcf3e4663fded5c5cb5998dae8e`
+- `q-wd-search-related-evidence` — `8c820adc1b6b1d08ef2d7d7ae6ff374fec59f21c`
+- `q-wd-serpapi-retry-attribution` — `d38081086b371774e778cdfa9bb99bb24ff0bea7`
+- `q-wd-search-exact-page-retry` — `fd551833b247d0b0127ab32bac912c33569db77f`
+
+### 32. Szkice zaproszeń i wnioski o dostęp
+
+- `q-wd-invitation-delivery-feedback` — `06670a01293c073988ab1e623aa5d8cca3eb3da4`
+- `q-wd-invitation-kind-drafts` — `079d4f4990750b04e2a40f08648be1a50febc9d2`
+- `q-wd-share-link-selection` — `6196e4cf0edc03f85e8af5518baab2e611eb29b2`
+- `q-wd-invitation-mail-draft-file` — `181cf565d310fb34f7afd90801e5d468e9c7f1cd`
+- `q-wd-invitation-manual-copy` — `b607167cc560356bd8f8c92bf1249fd788c84278`
+- `q-wd-access-application-receipt` — `0f3eeaeb2b631d4fae36786d978a8fefcfc5aea5`
+- `q-wd-share-redeemed-full-run-identity` — `4c48082b255ff779fb5550a2bddf6625c8dae8b2`
+- `q-wd-access-admin-principal-view` — `6fbdaa0dca54b1d42b37b061b39a8ee878334505`
+- `q-wd-join-preview-retry` — `f1745ec0a1af4d0fadfe1105f729d9f87b1306a2`
+
+### 33. Kody logowania i próby ponownego wysłania
+
+- `q-wd-smtp-email-code-roundtrip` — `7521f74048e1b8bce8666145b4bcec1175fe6a8e`
+- `q-wd-email-code-resend-recovery` — `c022327910ef22cc0be385d39813ee12facc08c3`
+- `q-wd-email-code-diagnostic-phases` — `edb4c57fe81ec9229c84a910468713083e44fe76`
+
+### 34. Odczyty archiwum diagnostyki
+
+- `q-wd-diagnostic-archive-pages` — `6628295dc257f67045e11efe61fefdc49c217af1`
+- `q-wd-trace-error-inspector` — `6ccf2d15407310a635ad7ddbe05be8928bf7837f`
+- `q-wd-diagnostic-trace-read-retry` — `cfac51c4aad25a90cf5a1d89c0623ddb15f65675`
+
+### 35. Potwierdzenia w skrzynce obserwowanych źródeł
+
+- `q-wd-source-watch-reconcile` — `d7322dbf83198f1b50c07f491962af34a5b6dd88`
+- `q-wd-source-watch-context-receipt` — `8f825c3cbb3e21030d2f7a10dbc6e734ea7d7b6d`
+- `q-wd-watch-inbox-full-identities` — `4742f484939bd2948c14fe8a6cb6914f3faf83df`
+
+### 36. Porównywanie pełnych wartości źródłowych
+
+Zależności z kolejki obejmują `q-wd-substance-memory-selection-read` (41).
+
+- `q-wd-source-change-full-value` — `0f17edaf308cdb7237fcbc7a627d4fa002b686fc`
+- `q-wd-source-history-exact-comparison-retry` — `8b281811eb7a2a460f808d7cacece7a4d35ba872`
+- `q-wd-source-comparison-path-lookup` — `ed033ad6844d612386c4ea4947bfd792d98ae79a`
+
+### 37. Zapisane badania i ponowne wykorzystanie dowodów
+
+- `q-watchdog-component-language-packs` — `6217e416184227c1c1c5bb1631acf97d5524143b`
+- `q-wd-stored-project-picker` — `69ed6780d54e99bcac371a2aea8f729c8d38cb53`
+- `q-wd-stored-study-document-retry` — `64118bd053a6599298abaa3ad73ebe14171e5044`
+- `q-wd-stored-study-catalogue-identities` — `bfc9a6ae8cd89b29ed7dd4cad8de733ace8c49f3`
+- `q-wd-stored-request-exact-detail` — `cf1527ebf4fbcbb560dbe90bf1786a44bd2735b7`
+- `q-wd-stored-reuse-study-links` — `00bc861243d4506149717060cb728cc8d9552ec1`
+- `q-wd-stored-reuse-request-link` — `d8f592810129f44cf741423621a7507b58179897`
+
+### 38. Import danych ekstrakcji i potwierdzenia
+
+- `q-wd-extraction-template-save-recovery` — `4d349266810a5e17986fd802d0b809c0a1c9a7d3`
+- `q-wd-extraction-dataset-receipt-identity` — `65169aeb44195afee85d1c155ebeec46febda7d0`
+
+### 39. Odczyt archiwum historycznego i potwierdzenie importu
+
+- `q-wd-historical-archive-file-finder` — `94c8dfeb7dd71407139009065dc5b1239d59c704`
+- `q-wd-historical-import-receipt` — `4ac0efc57f00b367883603f02ea4c229b6889da2`
+- `q-wd-historical-archive-read-revocation` — `7b037c294f47fb3d1ecc8d8c2d0cbd28475d4a35`
+- `q-wd-historical-original-download-feedback` — `2e36a5ce0f29c9edecf41241ffbef61a191ddf08`
+
+### 40. Tekstowe wnioski badawcze i odsyłacze do uruchomień
+
+- `q-wd-text-request-refresh-recovery` — `7e2ec223e9722d8fa0d4d3bdc9ece0f9bdb409a5`
+- `q-wd-text-request-launched-run-links` — `ab8f4a83786e05129afa9c3d365a02f950c68284`
+
+### 41. Pamięć substancji i katalog powiązanych odniesień
+
+- `q-wd-substance-memory-selection-read` — `bcfcbfb0adcd34c658962ddca2d597892e02fdf0`
+- `q-wd-reference-deep-link-feedback` — `5f7b7a11706a70a1ddb71f8d690932f143f5e77b`
+- `q-wd-compound-synonyms-expand` — `3da1e93a5b2d5dcc92efb35003863412a13b9ed9`
+
+### 42. Odczyty odnośników w narzędziach terenowych
+
+Zależności z kolejki obejmują `q-wd-reference-review-catalog-isolation` (poza spisem).
+
+- `q-wd-responder-session-bound-results` — `fabfed045ed27959cd80e26dc94344531d65b158`
+- `q-wd-field-imported-reference-read-recovery` — `e2d08fe29e5be23c872fb73792973ad98cf0d87e`
+- `q-wd-field-related-reference-links` — `26b27b484a549430a2379c5678ef32985495f288`
+
+### 43. Operat i weryfikacja zachowanych wyników
+
+- `q-wd-operat-order-content-binding` — `999065533d13ee2824366ce67d39f8b6a1c05e8d`
+- `q-wd-operat-public-output-pair-commit` — `13adf22b7f3a84497022d7ea06bb374c8274ffbc`
+- `q-wd-operat-public-output-verify` — `3f18b443c0cd3ee72e438ee083d70b5bbfb90fdd`
+- `q-wd-operat-vision-apply-receipt` — `9bdfbf2a83e5e64d3239907690af2f37ab81a850`
+
+### 44. Ustawienia konta, prywatność i informacje zwrotne
+
+- `q-wd-erasure-impact-retry` — `e03488dda753b41ac5ba59c82140cd4b0800e4d2`
+- `q-wd-model-ceiling-save-feedback` — `ee0995e3f338dd813cd4cd65816e595224de16be`
+- `q-wd-feedback-history-read` — `cc306bbdaced8d8feda663c31dadf120a099e137`
+- `q-wd-storage-consent-revocation-receipt` — `e386d77b075b70ccb199a178e3c26667f1a78f97`
+- `q-wd-goal-favorites-account-switch` — `762cc6c7460bdfecc488c8db8c5a938da1389c66`
+- `q-wd-legal-document-read-retry` — `56530fb8a0963d2e692d46a9bb11acef9547674a`
+
+### 45. Niezależne odczyty katalogu i pulpitu
+
+- `q-wd-analyzer-catalog-retry` — `81385c624eb3bc4bd9ef422dd1823daa4a038056`
+- `q-wd-sources-catalog-recovery` — `d994d681bb3d81ccd4141077f6ef79fe2f09ce18`
+- `q-wd-dashboard-independent-panels` — `d092f63e21368082bfcc5de2f826973976b5ea2a`
+
+### 46. Obsługa poleceń klawiaturą
+
+- `q-wd-command-palette-keyboard` — `66d01b9d631bc61ce165093bada02410a45251de`
+
+### 47. Ponowienie lokalnego odczytu Dryfu
+
+- `q-wd-drift-offline-replay-retry` — `ee7b7da9226a1e913e6986629c474953cb6c68c4`
+
+### 48. Opis projektu w pliku README
+
+Przegląd pierwszej wersji wstrzymał zmianę, a poprawioną wersję dopuścił przegląd `3080bf97dd4e8a4f0f092c6e0e36ce04fc3e8ba0` dla bazy `baf50bb9c17c687daa3e3d106e59ef653a0ba079`. Przed prywatnym włączeniem sprawdzić różnicę między tamtą bazą a bazą tej gałęzi.
+
+- `q-docs-watchdog-public-readme` — `e92c352e5bf33db7f715193c92be2609d0354701` (WITHHOLD, zastąpiony przez poprawkę)
+- `q-docs-watchdog-public-readme-fix` — `b3642846e02494abffed61694193adc059373aa0` (ADMIT na bazie przeglądu)

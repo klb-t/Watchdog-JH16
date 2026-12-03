@@ -28,7 +28,12 @@ function observation(row: any): SourceObservation {
   return { sequence: row.sequence, recordId: row.record_id, contentHash: row.content_hash, origin: row.origin, receipt: receipt(row) };
 }
 function checkedValue(row: any): JsonValue {
-  const value = JSON.parse(row.value_json);
+  let value: JsonValue;
+  try {
+    value = JSON.parse(row.value_json);
+  } catch {
+    throw new SourceHistoryError('Stored reference content is invalid JSON');
+  }
   const hash = canonicalHash({ id: row.substance_id, provider: row.provider, kind: row.kind, value });
   if (hash !== row.content_hash || row.record_id !== `reference-${hash}`) throw new SourceHistoryError('Stored reference content hash mismatch');
   return value;
@@ -53,7 +58,13 @@ export class ReferenceHistoryRepository {
         ${joins} WHERE ${contextWhere}) SELECT *,COUNT(*) OVER () AS changes FROM history
         WHERE sequence>? AND previous_hash IS NOT NULL AND previous_hash<>content_hash ORDER BY sequence LIMIT ?`)
         .all(...contextValues(ctx),after,limit+1) as any[];
-      const entries=rows.slice(0,limit).map(r=>({from:observation(this.row(id,r.previous_sequence)),to:observation(this.row(id,r.sequence))}));
+      const entries = rows.slice(0, limit).map(row => {
+        const from = this.row(id, row.previous_sequence);
+        const to = this.row(id, row.sequence);
+        checkedValue(from);
+        checkedValue(to);
+        return { from: observation(from), to: observation(to) };
+      });
       return {entries,latestSequence:counts.latest,checksSinceReview:counts.checks,changesSinceReview:rows[0]?.changes??0,
         through:rows.length>limit?entries.at(-1)!.to.sequence:counts.latest,hasMore:rows.length>limit};
     })();
