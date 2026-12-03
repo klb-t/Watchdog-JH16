@@ -1,40 +1,42 @@
 # WatchDog
 
-A reproducible data and research workbench with explicit provenance, reviewed methods and verifiable runs. Monitoring psychoactive-substance signals is its first application; JH16 is the initial numerical benchmark.
+WatchDog pomaga przejść od źródła danych do wyniku, który można sprawdzić. Zapisuje, skąd pochodzą dane, jak je przygotowano i jakiej metody użyto. Pierwsze zastosowanie to obserwowanie informacji o substancjach psychoaktywnych.
 
-[Project overview](docs/OVERVIEW.md) · [Development and evidence](docs/PROGRESS.md) · [Documentation](docs/README.md)
+## Co już działa
 
-![Source reading queue with provenance and retained changes](docs/assets/source-watch-desktop.png)
+- **Zbieranie danych.** Możesz wczytać dane z pliku, ustawić cykliczne pobieranie z obsługiwanych źródeł i porównać, co zmieniło się od poprzedniego odczytu.
+- **Analiza.** Możesz oznaczyć braki w danych, sprawdzić metodę przed obliczeniami, zestawić ze sobą serie danych i obejrzeć wynik na wykresie lub mapie.
+- **Badania.** Projekt przechowuje kolejne wersje pracy oraz odnośniki do źródeł. Wyniki można pobrać z informacjami potrzebnymi do sprawdzenia, z jakich danych powstały. Model językowy może zaproponować opis lub metodę. Liczby oblicza program.
+- **Wspólna praca.** Możesz zaprosić inne osoby, przyznać im uprawnienia i korzystać z aplikacji po polsku lub angielsku. Karty z celami pomagają znaleźć potrzebną funkcję.
 
-Application capture using fixture data; [image provenance](docs/assets/README.md).
+![Lista obserwowanych źródeł w WatchDog z informacjami o zmianach](docs/assets/source-watch-desktop.png)
 
-| Area | Implemented flow |
-|---|---|
-| Sources and data | JSON/CSV import, tested extraction, source history and recurring collection |
-| Analysis | Descriptive statistics, reviewed Pearson/Spearman analyses, 2D/3D figures, maps and data/SVG export |
-| Research | Versioned projects, citations, selected paper operations, frozen scalar comparisons and verifiable result packages |
-| Access and operation | Email/Google accounts, invitations and roles, PL/EN navigation, backups and isolated restore |
+WatchDog pokazuje, które źródła się zmieniły. [Zrzut aplikacji z danymi testowymi](docs/assets/README.md).
 
-The accepted product has **613 passing local tests**, typechecking and a production build. [Acceptance records](docs/history/evidence/2026-10-02-completion/receipt.json) identify the tested code and retained logs. Live VM, external SMTP/OAuth and certificate acceptance remain outstanding. General autonomous replication and production clinical case APIs remain in the [development queue](docs/spec/07_EPICS_AND_TASKS.md).
+## Czego jeszcze brakuje
 
-## Run locally
+- Automatycznego powtórzenia całego badania z dowolnej publikacji. Program obsługuje wybrane porównania i metody.
+- Obsługi przypadków pacjentów w gotowej usłudze. Przykłady kliniczne używają fikcyjnych danych. Skuteczność w pracy z pacjentami wymaga osobnego sprawdzenia.
+
+## Jak spróbować na swoim komputerze
+
+Zainstaluj Node.js 24. W katalogu projektu pobierz zależności i uruchom przykład obliczeń z pracy Jankowskiego i Hoffmanna z 2016 r. (JH16).
 
 ```bash
 npm ci
-npx playwright install --with-deps chromium
 npm run demo:jh16
-npm run test:all
-npm run dev
 ```
 
-The keyless JH16 demo recomputes published values from published inputs; it is a pipeline self-check. Browser tests require Playwright Chromium. The [VM runbook](docs/DEPLOY_GCP_VM.md) describes installation and remote access.
+Przykład odtwarza obliczenia na opublikowanych danych dołączonych do projektu. Zapisuje wyniki, wykresy i informacje o użytych plikach w katalogu `runs/`. Do uruchomienia przykładu po instalacji wystarczą pliki z repozytorium. Zebranie nowych danych i powtórzenie na nich badania to osobny krok.
 
-## Development
+Aby otworzyć aplikację w przeglądarce, uruchom `npm run dev` i wejdź na [localhost:3000](http://localhost:3000).
 
-Main contains accepted product increments with preserved ancestry. Synthetic G1–G3 pilots, full raw results and counterexamples remain on a [separate research branch](https://github.com/klb-t/Watchdog-JH16/tree/9c562d8d20ea2e129b44062080c138cb2adb1ceb/research/gpt-20261002). [History and replay](docs/history/EXPERIMENTS.md) document recovery and reproducibility. No original history was deleted or rewritten.
+## Dokumentacja
 
-[Technical handoff for Claude](docs/HANDOFF_2026-10-02_TO_CLAUDE.md) · [Access](docs/ADMISSION.md) · [History policy](docs/HISTORY_POLICY.md) · [Agent contract](AGENTS.md)
+- [Jak działa WatchDog](docs/OVERVIEW.md)
+- [Co sprawdzono i gdzie są wyniki testów](docs/PROGRESS.md)
+- [Spis instrukcji i opisów](docs/README.md)
 
-## License
+## Licencja
 
-WatchDog is source-available under [PolyForm Noncommercial 1.0.0](LICENSE). Commercial use requires a [separate written license](COMMERCIAL_LICENSE.md).
+Kod jest dostępny na warunkach licencji [PolyForm Noncommercial 1.0.0](LICENSE). Użycie komercyjne wymaga [odrębnej licencji pisemnej](COMMERCIAL_LICENSE.md).
