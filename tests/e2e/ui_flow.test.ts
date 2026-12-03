@@ -9,7 +9,7 @@ import { canonicalHash } from '../../backend/watchdog_api/domain/canonical';
 import Database from 'better-sqlite3';
 import { AutomationRepository } from '../../backend/watchdog_api/db/repositories/automation';
 import { LocalFileSystemStore } from '../../backend/watchdog_api/storage/object_store';
-import { sourceSnapshot } from '../fixtures/source_history';
+import { inconsistentSourceObservation, sourceSnapshot } from '../fixtures/source_history';
 import { loadAutomationProfile } from '../../backend/watchdog_api/config/automation';
 import { withCollectionPurpose } from '../../shared/collection';
 import { chooseInterfaceLanguage } from '../helpers/browser';
@@ -220,6 +220,61 @@ test('E3.11: watched changes preserve unread arrivals, compare and export exact 
     fs.mkdirSync('test-artifacts',{recursive:true});fs.writeFileSync('test-artifacts/source-watch-failure.json',JSON.stringify({message:String(error),errors,body:await page.locator('body').innerText()},null,2));
     await page.screenshot({path:'test-artifacts/source-watch-failure.png',fullPage:false});throw error;
   }finally{page.off('pageerror',onError);await page.setViewportSize({width:1280,height:900});}
+});
+
+test('source watch inbox keeps healthy changes selectable after a retained detail fails', async () => {
+  const db = new Database(DB_PATH);
+  db.pragma('foreign_keys=ON');
+  const repo = new AutomationRepository(db, new LocalFileSystemStore(STORE_PATH));
+  const healthySource = { cid: 999999982, name: 'Źródło testowe ze zmianami', url: `${baseUrl}/fixture/healthy` };
+  const brokenSource = { cid: 999999981, name: 'Źródło testowe z uszkodzonym zapisem', url: `${baseUrl}/fixture/damaged` };
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+  try {
+    await context.route('**/*', route =>
+      new URL(route.request().url()).origin === baseUrl ? route.continue() : route.abort());
+    const mobile = await context.newPage();
+    const watch = async (options: typeof healthySource) => {
+      const first = await sourceSnapshot(db, repo, { fixture: 'Initial version' }, options);
+      const { contextHash } = repo.history.contextAt(first.id, first.sequence);
+      return { first, watch: repo.watches.subscribe('local-user', first.id, first.sequence, contextHash, 10) };
+    };
+    const healthy = await watch(healthySource);
+    const broken = await watch(brokenSource);
+    await sourceSnapshot(db, repo, { fixture: 'First healthy change' }, healthySource);
+    await inconsistentSourceObservation(db, repo, broken.first, 'Broken change', '{"fixture":"Inconsistent content"}');
+    const inbox = mobile.getByTestId('source-watch-inbox');
+    const selector = inbox.getByLabel('Obserwowane źródło', { exact: true });
+    const refresh = inbox.getByRole('button', { name: 'Sprawdź zapisane zmiany' });
+    const error = inbox.getByRole('alert');
+
+    await mobile.goto(`${baseUrl}/memory`);
+    await selector.selectOption(broken.watch.id);
+    await error.waitFor();
+    await sourceSnapshot(db, repo, { fixture: 'Second healthy change' }, healthySource);
+    await refresh.click();
+    await inbox.getByText('Nowe zmiany treści: 3', { exact: true }).waitFor();
+    await error.waitFor();
+    assert.equal(await selector.inputValue(), broken.watch.id);
+    assert.equal(await inbox.getByText('Nie obserwujesz jeszcze żadnego źródła.').count(), 0);
+
+    fs.mkdirSync('test-artifacts', { recursive: true });
+    const heading = inbox.getByRole('heading', { name: 'Obserwowane źródła — zmiany do przejrzenia' });
+    await heading.evaluate(el => el.scrollIntoView({ block: 'start' }));
+    await mobile.screenshot({ path: 'test-artifacts/source-watch-unavailable-mobile.png' });
+
+    await selector.selectOption(healthy.watch.id);
+    await inbox.getByText('Nowe zmiany treści: 2 · Nowe powiązane sprawdzenia: 2', { exact: true }).waitFor();
+    assert.equal(await error.count(), 0);
+    const compare = inbox.getByRole('button', { name: 'Pokaż dokładne różnice', exact: true });
+    assert.equal(await compare.count(), 2);
+    await compare.first().evaluate(el => el.scrollIntoView({ block: 'center' }));
+    await mobile.screenshot({ path: 'test-artifacts/source-watch-available-mobile.png' });
+    assert.deepEqual(repo.watches.get('local-user', broken.watch.id), broken.watch);
+    assert.deepEqual(repo.watches.get('local-user', healthy.watch.id), healthy.watch);
+  } finally {
+    db.close();
+    await context.close();
+  }
 });
 
 test('E3.12: source catalog filters forums, persists access history and exports unsent requests without enabling adapters',async()=>{

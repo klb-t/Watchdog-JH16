@@ -1,6 +1,7 @@
 import type { Database } from 'better-sqlite3';
 import type { AutomationRepository } from '../../backend/watchdog_api/db/repositories/automation';
 import { loadAutomationProfile } from '../../backend/watchdog_api/config/automation';
+import { canonicalHash } from '../../backend/watchdog_api/domain/canonical';
 import type { JobRequest } from '../../shared/automation';
 
 /** Isolated fictional records. Jobs are closed in the enqueue transaction so a live test worker cannot fetch them. */
@@ -24,4 +25,32 @@ export async function sourceSnapshot(db: Database, repo: AutomationRepository, v
   else repo.record(id,provider,kind,value,receipt);
   const row = db.prepare('SELECT sequence,record_id FROM substance_reference_observations WHERE receipt_id=? ORDER BY sequence DESC LIMIT 1').get(receipt.id) as any;
   return {id,receipt,sequence:row.sequence as number,recordId:row.record_id as string,jobId:job.id};
+}
+
+/** Add a fictional observation whose retained content is inconsistent. */
+export async function inconsistentSourceObservation(
+  db: Database,
+  repo: AutomationRepository,
+  base: Awaited<ReturnType<typeof sourceSnapshot>>,
+  label: string,
+  valueJson: string,
+) {
+  const value = { fixture: label };
+  const provider = base.receipt.provider;
+  const kind = 'properties';
+  const contentHash = canonicalHash({ id: base.id, provider, kind, value });
+  const recordId = `reference-${contentHash}`;
+  const receipt = await repo.receipt(base.jobId, provider, base.receipt.url, 200,
+    Buffer.from(JSON.stringify(value)), 'Fictional test fixture');
+  return db.transaction(() => {
+    db.prepare(`INSERT INTO substance_reference_records
+      (id, substance_id, provider, kind, value_json, content_hash, receipt_id, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`)
+      .run(recordId, base.id, provider, kind, valueJson, contentHash, receipt.id, receipt.fetchedAt);
+    const { lastInsertRowid } = db.prepare(`INSERT INTO substance_reference_observations
+      (record_id, receipt_id, source_profile_hash, origin)
+      SELECT ?, ?, profile_hash, 'recorded' FROM automation_jobs WHERE id=?`)
+      .run(recordId, receipt.id, base.jobId);
+    return Number(lastInsertRowid);
+  })();
 }

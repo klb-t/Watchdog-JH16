@@ -25,7 +25,7 @@ export class SourceWatchRepository {
   }
   summaries(owner:string){
     return this.db.transaction(()=>this.list(owner).map(watch=>{
-      const counts=this.history.changes(watch.context.substanceId,watch.contextAnchor,watch.reviewedThrough,1);
+      const counts=this.history.changeSummary(watch.context.substanceId,watch.contextAnchor,watch.reviewedThrough);
       return {...watch,checksSinceReview:counts.checksSinceReview,changesSinceReview:counts.changesSinceReview};
     }))();
   }

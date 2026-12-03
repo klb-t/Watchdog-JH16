@@ -15,6 +15,11 @@ const fields = `o.sequence,o.origin,o.source_profile_hash,r.id AS record_id,r.su
 const contextFields = 'r.substance_id,r.provider,r.kind,f.url,f.adapter_version,o.source_profile_hash,f.collection_context_json';
 const contextWhere = 'r.substance_id=? AND r.provider=? AND r.kind=? AND f.url=? AND f.adapter_version=? AND o.source_profile_hash=? AND f.collection_context_json IS ?';
 const contextValues = (c: SourceContext) => [c.substanceId,c.provider,c.kind,c.url,c.adapterVersion,c.sourceProfileHash,c.collection?canonicalizeJson(c.collection):null];
+const changeHistory = `WITH history AS (SELECT o.sequence,r.content_hash,
+  LAG(o.sequence) OVER (ORDER BY o.sequence) AS previous_sequence,
+  LAG(r.content_hash) OVER (ORDER BY o.sequence) AS previous_hash
+  ${joins} WHERE ${contextWhere})`;
+const unreadChange = 'sequence>? AND previous_hash IS NOT NULL AND previous_hash<>content_hash';
 function context(row: any): SourceContext {
   return { substanceId: row.substance_id, provider: row.provider, kind: row.kind, url: row.url,
     adapterVersion: row.adapter_version, sourceProfileHash: row.source_profile_hash, ...decodeCollectionContext(row.collection_context_json) };
@@ -44,20 +49,36 @@ export class ReferenceHistoryRepository {
   contextAt(id:string,anchor:number){
     const ctx=context(this.row(id,anchor));return {context:ctx,contextHash:canonicalHash(ctx)};
   }
+  private changeContext(id: string, anchor: number, after: number) {
+    const ctx = context(this.row(id, anchor));
+    if (canonicalHash(context(this.row(id, after))) !== canonicalHash(ctx)) {
+      throw new SourceHistoryError('Reading cursor belongs to a different source context');
+    }
+    return ctx;
+  }
+  private changeCounts(ctx: SourceContext, after: number) {
+    return this.db.prepare(`SELECT MAX(o.sequence) AS latestSequence,COUNT(CASE WHEN o.sequence>? THEN 1 END) AS checksSinceReview
+      ${joins} WHERE ${contextWhere}`).get(after, ...contextValues(ctx)) as { latestSequence: number; checksSinceReview: number };
+  }
+  /** Watch summaries count journal entries without opening their stored contents. */
+  changeSummary(id: string, anchor: number, after: number) {
+    return this.db.transaction(() => {
+      const ctx = this.changeContext(id, anchor, after);
+      const { changesSinceReview } = this.db.prepare(`${changeHistory}
+        SELECT COUNT(*) AS changesSinceReview FROM history WHERE ${unreadChange}`)
+        .get(...contextValues(ctx), after) as { changesSinceReview: number };
+      return { ...this.changeCounts(ctx, after), changesSinceReview };
+    })();
+  }
   /** A reading cursor follows append order, so late-linked older receipts cannot be skipped. */
   changes(id:string,anchor:number,after:number,limit:number){
     if(!Number.isSafeInteger(limit)||limit<1||limit>100)throw new SourceHistoryError('Invalid change page limit');
     return this.db.transaction(()=>{
-      const ctx=context(this.row(id,anchor));
-      if(canonicalHash(context(this.row(id,after)))!==canonicalHash(ctx))throw new SourceHistoryError('Reading cursor belongs to a different source context');
-      const counts=this.db.prepare(`SELECT MAX(o.sequence) AS latest,COUNT(CASE WHEN o.sequence>? THEN 1 END) AS checks
-        ${joins} WHERE ${contextWhere}`).get(after,...contextValues(ctx)) as any;
-      const rows=this.db.prepare(`WITH history AS (SELECT o.sequence,r.content_hash,
-        LAG(o.sequence) OVER (ORDER BY o.sequence) AS previous_sequence,
-        LAG(r.content_hash) OVER (ORDER BY o.sequence) AS previous_hash
-        ${joins} WHERE ${contextWhere}) SELECT *,COUNT(*) OVER () AS changes FROM history
-        WHERE sequence>? AND previous_hash IS NOT NULL AND previous_hash<>content_hash ORDER BY sequence LIMIT ?`)
-        .all(...contextValues(ctx),after,limit+1) as any[];
+      const ctx = this.changeContext(id, anchor, after);
+      const counts = this.changeCounts(ctx, after);
+      const rows = this.db.prepare(`${changeHistory} SELECT *,COUNT(*) OVER () AS changes FROM history
+        WHERE ${unreadChange} ORDER BY sequence LIMIT ?`)
+        .all(...contextValues(ctx), after, limit + 1) as { previous_sequence: number; sequence: number; changes: number }[];
       const entries = rows.slice(0, limit).map(row => {
         const from = this.row(id, row.previous_sequence);
         const to = this.row(id, row.sequence);
@@ -65,8 +86,8 @@ export class ReferenceHistoryRepository {
         checkedValue(to);
         return { from: observation(from), to: observation(to) };
       });
-      return {entries,latestSequence:counts.latest,checksSinceReview:counts.checks,changesSinceReview:rows[0]?.changes??0,
-        through:rows.length>limit?entries.at(-1)!.to.sequence:counts.latest,hasMore:rows.length>limit};
+      return {entries,...counts,changesSinceReview:rows[0]?.changes??0,
+        through:rows.length>limit?entries.at(-1)!.to.sequence:counts.latestSequence,hasMore:rows.length>limit};
     })();
   }
   /** Called inside the same transaction as the content record. Replaying one receipt is idempotent. */

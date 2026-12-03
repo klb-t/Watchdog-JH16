@@ -5,12 +5,15 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test, type TestContext } from 'node:test';
 import Database from 'better-sqlite3';
+import express from 'express';
+import { buildMemoryRouter } from '../../backend/watchdog_api/api/automation_routes';
+import { errorHandler } from '../../backend/watchdog_api/api/middleware';
 import { runMigrations } from '../../backend/watchdog_api/db/migrations';
 import { AutomationRepository } from '../../backend/watchdog_api/db/repositories/automation';
 import { canonicalHash } from '../../backend/watchdog_api/domain/canonical';
 import { LocalFileSystemStore } from '../../backend/watchdog_api/storage/object_store';
 import { SourceHistoryError } from '../../shared/source_history';
-import { sourceSnapshot } from '../fixtures/source_history';
+import { inconsistentSourceObservation, sourceSnapshot } from '../fixtures/source_history';
 
 const owner = 'local-user';
 const url = 'http://127.0.0.1/source-watch-fixture';
@@ -97,28 +100,6 @@ test('verified change pairs preserve exact retained provenance, append order and
   assert.deepEqual(repo.watches.get(owner, watch.id), reviewed);
 });
 
-// Seed inconsistent retained data in the isolated fixture without altering any existing row.
-async function inconsistentObservation(
-  { db, repo }: ReturnType<typeof harness>, base: Snapshot, label: string, valueJson: string,
-) {
-  const value = { fixture: label };
-  const contentHash = referenceHash(base.id, value);
-  const recordId = `reference-${contentHash}`;
-  const receipt = await repo.receipt(base.jobId, 'pubchem', url, 200,
-    Buffer.from(JSON.stringify(value)), 'Fictional test fixture');
-  return db.transaction(() => {
-    db.prepare(`INSERT INTO substance_reference_records
-      (id, substance_id, provider, kind, value_json, content_hash, receipt_id, created_at)
-      VALUES (?, ?, 'pubchem', 'properties', ?, ?, ?, ?)`)
-      .run(recordId, base.id, valueJson, contentHash, receipt.id, receipt.fetchedAt);
-    const { lastInsertRowid } = db.prepare(`INSERT INTO substance_reference_observations
-      (record_id, receipt_id, source_profile_hash, origin)
-      SELECT ?, ?, profile_hash, 'recorded' FROM automation_jobs WHERE id=?`)
-      .run(recordId, receipt.id, base.jobId);
-    return Number(lastInsertRowid);
-  })();
-}
-
 function assertRejectedBatch(repo: AutomationRepository, watch: ReturnType<typeof subscribe>, limit: number) {
   assert.throws(() => repo.watches.batch(owner, watch.id, limit), {
     constructor: SourceHistoryError,
@@ -131,7 +112,7 @@ function assertRejectedBatch(repo: AutomationRepository, watch: ReturnType<typeo
 test('an inconsistent before observation refuses its change page and preserves the stored cursor', async t => {
   const h = harness(t);
   const seed = await sourceSnapshot(h.db, h.repo, { fixture: 'Before-side seed' }, { url });
-  const before = await inconsistentObservation(h, seed, 'Inconsistent before observation',
+  const before = await inconsistentSourceObservation(h.db, h.repo, seed, 'Inconsistent before observation',
     JSON.stringify({ fixture: 'Different retained before content' }));
   const watch = subscribe(h.repo, seed.id, before);
   assert.equal(watch.reviewedThrough, before);
@@ -149,7 +130,7 @@ for (const [label, valueJson] of [
     const start = await sourceSnapshot(h.db, h.repo, { fixture: 'After-side seed' }, { url });
     const watch = subscribe(h.repo, start.id, start.sequence);
     const verified = await sourceSnapshot(h.db, h.repo, { fixture: 'Verified first change' }, { url });
-    await inconsistentObservation(h, start, label, valueJson);
+    await inconsistentSourceObservation(h.db, h.repo, start, label, valueJson);
 
     const first = h.repo.watches.batch(owner, watch.id, 1);
     assert.equal(first.entries.length, 1);
@@ -158,3 +139,60 @@ for (const [label, valueJson] of [
     assertRejectedBatch(h.repo, watch, 2);
   });
 }
+
+test('watch HTTP list remains available when one detail refuses an inconsistent observation', async t => {
+  const { db, repo } = harness(t);
+  const damaged = await sourceSnapshot(db, repo, { fixture: 'Damaged source baseline' }, { url });
+  const healthyOptions = { url, cid: 999999992 };
+  const healthy = await sourceSnapshot(db, repo, { fixture: 'Healthy source baseline' }, healthyOptions);
+  const damagedWatch = subscribe(repo, damaged.id, damaged.sequence);
+  const healthyWatch = subscribe(repo, healthy.id, healthy.sequence);
+  await inconsistentSourceObservation(db, repo, damaged, 'Damaged change', '{"fixture":"Nonmatching content"}');
+  const verified = await sourceSnapshot(db, repo, { fixture: 'Healthy change' }, healthyOptions);
+
+  const app = express();
+  app.use((req, _res, next) => {
+    req.principal = { id: owner, roles: ['responder'], email: null, identityProvenance: 'fixture' };
+    next();
+  });
+  app.use('/api/memory', buildMemoryRouter(repo));
+  app.use(errorHandler);
+  const server = app.listen(0, '127.0.0.1');
+  try {
+    await new Promise<void>((resolve, reject) => {
+      server.once('listening', resolve);
+      server.once('error', reject);
+    });
+    const address = server.address();
+    assert.ok(address && typeof address !== 'string');
+    const endpoint = `http://127.0.0.1:${address.port}/api/memory/watches`;
+    const list = await fetch(endpoint);
+    assert.equal(list.status, 200);
+    assert.equal(list.headers.get('cache-control'), 'no-store');
+    const { watches } = await list.json();
+    assert.equal(watches.length, 2);
+    for (const watch of [damagedWatch, healthyWatch]) {
+      const summary = watches.find((row: { id: string }) => row.id === watch.id);
+      assert.equal(summary.changesSinceReview, 1);
+      assert.equal(summary.checksSinceReview, 1);
+      assert.equal('entries' in summary, false);
+    }
+
+    const failed = await fetch(`${endpoint}/${damagedWatch.id}`);
+    assert.equal(failed.status, 409);
+    const error = await failed.json();
+    assert.equal(error.error, 'source_history_error');
+    assert.equal('entries' in error, false);
+    assert.equal('through' in error, false);
+
+    const passed = await fetch(`${endpoint}/${healthyWatch.id}`);
+    assert.equal(passed.status, 200);
+    const batch = await passed.json();
+    assert.equal(batch.watch.id, healthyWatch.id);
+    assert.deepEqual(batch.entries.map((entry: { to: { sequence: number } }) => entry.to.sequence), [verified.sequence]);
+    assert.deepEqual(repo.watches.get(owner, damagedWatch.id), damagedWatch);
+    assert.deepEqual(repo.watches.get(owner, healthyWatch.id), healthyWatch);
+  } finally {
+    await new Promise<void>(resolve => server.close(() => resolve()));
+  }
+});

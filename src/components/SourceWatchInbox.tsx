@@ -29,17 +29,26 @@ export function SourceWatchInbox({initialId=''}:{initialId?:string}){
     setBatch(null);setComparison(null);
     void request(async()=>{
       const [p,r]=await Promise.all([api<{profile:SourceWatchProfile;collectionProfile:CollectionProfile}>('/api/memory/watches/profile'),api<{watches:SourceWatchSummary[]}>('/api/memory/watches')]);
-      const b=r.watches.some(w=>w.id===preferred)?await api<SourceWatchBatch>(`/api/memory/watches/${encodeURIComponent(preferred)}`):null;
-      return {p,r,b};
-    },({p,r,b})=>{
-      setProfile(p.profile);setCollectionProfile(p.collectionProfile);setWatches(r.watches);setSelected(b?.watch.id??'');setBatch(b);
+      const id = r.watches.some(w => w.id === preferred) ? preferred : '';
+      let b: SourceWatchBatch | null = null, batchError: unknown = null;
+      if (id) {
+        try { b = await readBatch(id); }
+        catch (e) { batchError = e; }
+      }
+      return {p,r,id,b,batchError};
+    },({p,r,id,b,batchError})=>{
+      setProfile(p.profile);setCollectionProfile(p.collectionProfile);setWatches(r.watches);
+      setSelected(id);setBatch(b);setError(batchError);
     });
   }
   useEffect(()=>{refresh(initialId);return ()=>{generation.current++;};},[]);
+  function readBatch(id: string) {
+    return api<SourceWatchBatch>(`/api/memory/watches/${encodeURIComponent(id)}`);
+  }
   function open(id:string){
     setSelected(id);setBatch(null);setComparison(null);
-    if(!id){generation.current++;setBusy(false);return;}
-    void request(()=>api<SourceWatchBatch>(`/api/memory/watches/${encodeURIComponent(id)}`),setBatch);
+    if(!id){generation.current++;setBusy(false);setError(null);return;}
+    void request(()=>readBatch(id),setBatch);
   }
   function update(kind:'read'|'enabled'){
     if(!batch)return;
@@ -47,7 +56,7 @@ export function SourceWatchInbox({initialId=''}:{initialId?:string}){
     setComparison(null);
     void request(async()=>{
       await api(`/api/memory/watches/${encodeURIComponent(id)}/${kind}`,body);
-      return Promise.all([api<SourceWatchBatch>(`/api/memory/watches/${encodeURIComponent(id)}`),api<{watches:SourceWatchSummary[]}>('/api/memory/watches')]);
+      return Promise.all([readBatch(id),api<{watches:SourceWatchSummary[]}>('/api/memory/watches')]);
     },([b,r])=>{setBatch(b);setWatches(r.watches);});
   }
   return <section id="source-watch-inbox" className={sectionClass} data-testid="source-watch-inbox" aria-busy={busy}>
@@ -56,7 +65,7 @@ export function SourceWatchInbox({initialId=''}:{initialId?:string}){
     <p className="text-sm">{L('introduction')}</p><p className="text-xs text-slate-600">{L('scope')}</p>
     {error!==null&&<p role="alert" className="text-red-800 break-words">{L('error')}: {errorText(error)}</p>}
     {busy&&<p role="status" className="text-sm">{L('loading')}</p>}
-    {!watches.length&&!busy&&<p>{L('empty')}</p>}
+    {!watches.length&&!busy&&error===null&&<p>{L('empty')}</p>}
     {!!watches.length&&<><p className="text-sm">{L('changes')}: {watches.filter(w=>w.enabled).reduce((sum,w)=>sum+w.changesSinceReview,0)}</p>
       <label className="block text-sm">{L('watch')}<select className={formClass} aria-label={L('watch')} value={selected} disabled={busy} onChange={e=>open(e.target.value)}>
         <option value="">{L('choose')}</option>{watches.map(w=><option key={w.id} value={w.id}>{w.substanceName} · {w.context.provider} · {w.context.kind} · {purpose(w.context.collection?.purpose??'unspecified')} · {w.contextHash.slice(0,8)} · {w.changesSinceReview} · {w.enabled?L('active'):L('paused')}</option>)}

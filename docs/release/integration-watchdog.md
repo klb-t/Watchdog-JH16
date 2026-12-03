@@ -8,9 +8,9 @@ Wiele wyników powstało na bazie `b8586a456cccb5ebd756fc533c22a14073510b00`, kt
 
 ## Stan i miejsce wznowienia
 
-Seria 01 została włączona do gałęzi prywatnej i czeka na niezależny przegląd. Przeszły 22 testy historii i obserwacji źródeł. Sprawdziły między innymi weryfikację obu zachowanych obserwacji, odmowę zwrócenia strony przy uszkodzonej obserwacji oraz zachowanie znacznika przeczytania. Użyto lokalnych danych syntetycznych.
+Pierwszy przegląd serii 01 wstrzymał stan `4387ce023cfb342742961ec2f9dd9902913a624c`. Jeden uszkodzony zapis blokował odczyt całej listy obserwowanych źródeł. Poprawka w gałęzi `integracja/watchdog-1203-c1` liczy zmiany na podstawie dziennika. Widok konkretnej zmiany nadal sprawdza oba zapisy. Odświeżenie listy zachowuje dostęp do sprawnych źródeł, także po błędzie wybranego źródła. Przeszły 23 testy historii i obserwacji, w tym test rzeczywistych tras odczytu. Test w rozmiarze telefonu potwierdził odświeżenie listy po błędzie, otwarcie sprawnego źródła i zachowanie obu znaczników przeczytania. Dane w testach były syntetyczne.
 
-Do wznowienia po przeglądzie serii 01. W serii 02 zmiana stronicowania po stronie serwera daje się zastosować do bazy. Widok i odzyskiwanie odczytu wymagają ustalenia pochodzenia oraz zakresu brakującego `config/ui/source-access.json`. Równolegle można sprawdzić zależności odczytu zapisanego planu w serii 03.
+Po ponownym dopuszczeniu serii 01 należy wznowić od serii 02. Sprawdzono na osobnym indeksie, że trzy zmiany tej serii nakładają się w kolejności z poniższej listy, jeśli przed zmianą widoku włączy się pięć powiązanych plików z dopuszczonego commitu językowego `bdf66ef380a035ada913f3a1f431a2c115f604a9`. Są to `src/pages/SourceAccess.tsx`, `src/lib/ui_text.ts`, `shared/ui_text.ts`, `config/ui/source-access.json` i `config/ui/common.json`. Dwa testy przeglądarkowe wymagają również dostępu do kontekstu konta, którego obecna baza nie eksportuje. Po dostosowaniu trzeba uruchomić testy stronicowania i ponawiania odczytu na tej bazie. Zmiana odczytu zapisanego planu w serii 03 nakłada się samodzielnie.
 
 ## Serie
 
