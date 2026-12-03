@@ -15,15 +15,19 @@ export function SourceWatchInbox({initialId=''}:{initialId?:string}){
   const [collectionProfile,setCollectionProfile]=useState<CollectionProfile|null>(null);
   const [selected,setSelected]=useState(''),[batch,setBatch]=useState<SourceWatchBatch|null>(null),[comparison,setComparison]=useState<SourceComparison|null>(null);
   const [busy,setBusy]=useState(false),[error,setError]=useState<unknown>(null);const generation=useRef(0),labels=(profile??defaults).labels;
+  const [notice,setNotice]=useState<'readSaved'|'watchSaved'|null>(null);
+  const [refreshErrors,setRefreshErrors]=useState<('batchUnavailable'|'summaryUnavailable')[]>([]);
   const {lang,errorText}=useUiText(text),h=useSourceHistoryText();
   /** Watch-profile labels are hashed server configuration (config/source-watch-ui.json); only their display is translated. */
   const L=(key:keyof typeof labels)=>configText(text,lang,'pl',`label_${key.replace(/[A-Z]/g,c=>`_${c.toLowerCase()}`)}`,labels[key]);
   const purpose=(id:string)=>h.purpose(id,collectionProfile?.purposes[id as keyof CollectionProfile['purposes']]?.label);
-  async function request<T>(work:()=>Promise<T>,apply:(value:T)=>void){
-    const token=++generation.current;setBusy(true);setError(null);
-    try{const value=await work();if(token===generation.current)apply(value);}
-    catch(e){if(token===generation.current)setError(e);}
-    finally{if(token===generation.current)setBusy(false);}
+  async function request<T>(work:(isCurrent:()=>boolean)=>Promise<T>,apply?:(value:T)=>void){
+    const token=++generation.current;
+    const isCurrent=()=>token===generation.current;
+    setBusy(true);setError(null);setNotice(null);setRefreshErrors([]);
+    try{const value=await work(isCurrent);if(isCurrent())apply?.(value);}
+    catch(e){if(isCurrent())setError(e);}
+    finally{if(isCurrent())setBusy(false);}
   }
   function refresh(preferred=selected){
     setBatch(null);setComparison(null);
@@ -47,22 +51,38 @@ export function SourceWatchInbox({initialId=''}:{initialId?:string}){
   }
   function open(id:string){
     setSelected(id);setBatch(null);setComparison(null);
-    if(!id){generation.current++;setBusy(false);setError(null);return;}
+    if(!id){generation.current++;setBusy(false);setError(null);setNotice(null);setRefreshErrors([]);return;}
     void request(()=>readBatch(id),setBatch);
   }
   function update(kind:'read'|'enabled'){
     if(!batch)return;
     const id=batch.watch.id,body=kind==='read'?{revision:batch.watch.revision,through:batch.through}:{revision:batch.watch.revision,enabled:!batch.watch.enabled};
     setComparison(null);
-    void request(async()=>{
+    void request(async isCurrent=>{
       await api(`/api/memory/watches/${encodeURIComponent(id)}/${kind}`,body);
-      return Promise.all([readBatch(id),api<{watches:SourceWatchSummary[]}>('/api/memory/watches')]);
-    },([b,r])=>{setBatch(b);setWatches(r.watches);});
+      if (!isCurrent()) return;
+      setBatch(null);
+      setNotice(kind === 'read' ? 'readSaved' : 'watchSaved');
+
+      const reportRefreshError = (key: 'batchUnavailable' | 'summaryUnavailable') => {
+        if (isCurrent()) setRefreshErrors(previous => [...previous, key]);
+      };
+      await Promise.all([
+        readBatch(id).then(next => {
+          if (isCurrent()) setBatch(next);
+        }, () => reportRefreshError('batchUnavailable')),
+        api<{watches:SourceWatchSummary[]}>('/api/memory/watches').then(result => {
+          if (isCurrent()) setWatches(result.watches);
+        }, () => reportRefreshError('summaryUnavailable')),
+      ]);
+    });
   }
   return <section id="source-watch-inbox" className={sectionClass} data-testid="source-watch-inbox" aria-busy={busy}>
     <div className="flex flex-wrap gap-3 items-center justify-between"><h2 className="font-semibold">{L('title')}</h2>
       <button className="underline text-sm" disabled={busy} onClick={()=>refresh()}>{L('refresh')}</button></div>
     <p className="text-sm">{L('introduction')}</p><p className="text-xs text-slate-600">{L('scope')}</p>
+    {notice&&<p role="status" className="text-sm">{L(notice)}</p>}
+    {refreshErrors.length>0&&<p role="alert" className="text-red-800 break-words">{refreshErrors.map(L).join(' ')}</p>}
     {error!==null&&<p role="alert" className="text-red-800 break-words">{L('error')}: {errorText(error)}</p>}
     {busy&&<p role="status" className="text-sm">{L('loading')}</p>}
     {!watches.length&&!busy&&error===null&&<p>{L('empty')}</p>}

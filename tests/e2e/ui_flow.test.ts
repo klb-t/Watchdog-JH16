@@ -277,6 +277,80 @@ test('source watch inbox keeps healthy changes selectable after a retained detai
   }
 });
 
+test('source watch inbox shows the saved read when the next batch fails verification', async () => {
+  const db = new Database(DB_PATH);
+  db.pragma('foreign_keys=ON');
+  const repo = new AutomationRepository(db, new LocalFileSystemStore(STORE_PATH));
+  const watched = { cid: 999999983, name: 'Źródło testowe z następną partią', url: `${baseUrl}/fixture/next-batch` };
+  const healthy = { cid: 999999984, name: 'Drugie źródło testowe', url: `${baseUrl}/fixture/other-watch` };
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+  try {
+    await context.route('**/*', route =>
+      new URL(route.request().url()).origin === baseUrl ? route.continue() : route.abort());
+    const mobile = await context.newPage();
+    const previousUnread = repo.watches.summaries('local-user')
+      .filter(watch => watch.enabled)
+      .reduce((sum, watch) => sum + watch.changesSinceReview, 0);
+    const first = await sourceSnapshot(db, repo, { fixture: 0 }, watched);
+    const other = await sourceSnapshot(db, repo, { fixture: 0 }, healthy);
+    const subscribe = (snapshot: typeof first) => repo.watches.subscribe(
+      'local-user', snapshot.id, snapshot.sequence, repo.history.contextAt(snapshot.id, snapshot.sequence).contextHash, 10,
+    );
+    const watch = subscribe(first);
+    const otherWatch = subscribe(other);
+    let lastVerified = first;
+    for (let change = 1; change <= 20; change++) {
+      lastVerified = await sourceSnapshot(db, repo, { fixture: change }, watched);
+    }
+    await inconsistentSourceObservation(db, repo, lastVerified, 'Unverified next change', '{"fixture":"Inconsistent content"}');
+    await sourceSnapshot(db, repo, { fixture: 1 }, healthy);
+
+    await mobile.goto(`${baseUrl}/memory`);
+    const inbox = mobile.getByTestId('source-watch-inbox');
+    const selector = inbox.getByLabel('Obserwowane źródło', { exact: true });
+    const markRead = inbox.getByRole('button', { name: 'Oznacz tę partię jako przeczytaną', exact: true });
+    const compare = inbox.getByRole('button', { name: 'Pokaż dokładne różnice', exact: true });
+    await selector.selectOption(watch.id);
+    await inbox.getByText('Są kolejne zmiany.', { exact: false }).waitFor();
+    assert.equal(await compare.count(), 20);
+    await inbox.getByText(`Nowe zmiany treści: ${previousUnread + 22}`, { exact: true }).waitFor();
+
+    const detailUrl = `${baseUrl}/api/memory/watches/${watch.id}`;
+    const saved = mobile.waitForResponse(r => r.url() === `${detailUrl}/read` && r.request().method() === 'POST');
+    const next = mobile.waitForResponse(r => r.url() === detailUrl && r.request().method() === 'GET');
+    await markRead.click();
+    assert.equal((await saved).status(), 200);
+    assert.equal((await next).status(), 409);
+    const alert = inbox.getByRole('alert');
+    await alert.waitFor();
+    assert.equal(await alert.innerText(), 'Nie udało się otworzyć zapisanych zmian tego źródła.');
+    await inbox.getByRole('status').filter({ hasText: 'Zapisano przeczytanie tej partii.' }).waitFor();
+    await inbox.getByText(`Nowe zmiany treści: ${previousUnread + 2}`, { exact: true }).waitFor();
+    assert.equal(await selector.inputValue(), watch.id);
+    assert.match(await selector.locator('option:checked').innerText(), / · 1 · /);
+    assert.equal(await markRead.count(), 0);
+    assert.equal(await compare.count(), 0);
+    const savedWatch = repo.watches.get('local-user', watch.id);
+    assert.equal(savedWatch.reviewedThrough, lastVerified.sequence);
+    assert.equal(savedWatch.revision, watch.revision + 1);
+
+    fs.mkdirSync('test-artifacts', { recursive: true });
+    const heading = inbox.getByRole('heading', { name: 'Obserwowane źródła — zmiany do przejrzenia' });
+    await heading.evaluate(el => el.scrollIntoView({ block: 'start' }));
+    await mobile.screenshot({ path: 'test-artifacts/source-watch-acknowledged-batch-mobile.png' });
+    await selector.selectOption(otherWatch.id);
+    await inbox.getByText('Nowe zmiany treści: 1 · Nowe powiązane sprawdzenia: 1', { exact: true }).waitFor();
+    assert.equal(await inbox.getByRole('alert').count(), 0);
+    assert.equal(await compare.count(), 1);
+    assert.deepEqual(repo.watches.get('local-user', otherWatch.id), otherWatch);
+    await compare.evaluate(el => el.scrollIntoView({ block: 'center' }));
+    await mobile.screenshot({ path: 'test-artifacts/source-watch-after-acknowledgement-other-source-mobile.png' });
+  } finally {
+    db.close();
+    await context.close();
+  }
+});
+
 test('E3.12: source catalog filters forums, persists access history and exports unsent requests without enabling adapters',async()=>{
   const errors:string[]=[];const onError=(e:Error)=>errors.push(e.message);page.on('pageerror',onError);
   try{

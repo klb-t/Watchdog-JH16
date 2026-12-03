@@ -15,7 +15,8 @@ export interface SourceWatchBatch {
 export type SourceWatchSummary=SourceWatch&Pick<SourceWatchBatch,'checksSinceReview'|'changesSinceReview'>;
 const labels=z.enum(['title','introduction','scope','ordering','subscribe','subscribed','openInbox',
   'empty','choose','watch','refresh','pause','resume','paused','active','pauseMeaning','changes',
-  'checks','unchanged','more','compare','markRead','readMeaning','loading','error','details','from','to']);
+  'checks','unchanged','more','compare','markRead','readMeaning','readSaved','watchSaved',
+  'batchUnavailable','summaryUnavailable','loading','error','details','from','to']);
 export const SourceWatchProfileSchema=z.object({
   version:z.literal('source-watch-ui-1'),rule:z.literal(SOURCE_WATCH_RULE),
   ordering:z.literal('journal_sequence'),labels:z.record(labels,z.string().min(1).max(2000)),
