@@ -18,7 +18,9 @@ Gałąź `integracja/watchdog-1203-c4-public-base` przenosi te trzy wcześniejsz
 
 Niezależny przegląd r3 (`d65c1d6918815033dc93cd84b30a20aabd843ac3`) dopuścił serię 01 w stanie `47c30b185b6f7d50013783c3604f31c78eb7b6ca`. Lokalny `main` został przesunięty do tego commitu, a SHA przekazano Ops do skanowania przed publikacją.
 
-Seria 02 łączy osobne strony ocen i szkiców oraz ponawianie odczytu katalogu. Dwa testy przeglądarkowe uruchamiają stronę z dostawcą kontekstu konta dostępnym na tej bazie. Przeszło 16 testów jednostkowych, integracyjnych i przeglądarkowych, sprawdzenie typów i budowa. Próba na lokalnym serwerze z bazą SQLite potwierdziła zapis oceny i niewysłanego szkicu, odczyt po przeładowaniu oraz pobranie tekstu na ekranie telefonu. Testy używały danych syntetycznych. Seria czeka na niezależny werdykt. Po ADMIT należy wznowić od serii 03.
+Seria 02 łączy osobne strony ocen i szkiców oraz ponawianie odczytu katalogu. Przeszło 16 testów jednostkowych, integracyjnych i przeglądarkowych, sprawdzenie typów i budowa. Próba na lokalnym serwerze z bazą SQLite potwierdziła zapis oceny i niewysłanego szkicu, odczyt po przeładowaniu oraz pobranie tekstu na ekranie telefonu. Testy używały danych syntetycznych. Niezależny przegląd (`45da27e30c13da084ee88d2daf6cf1d523ada9d7`) dopuścił serię w stanie `3b0a7f2625ae032ea08ec4e269f197cc2f8ddd3b`. Lokalny `main` został przesunięty do tego commitu, a SHA przekazano Ops przed skanowaniem koordynatora.
+
+Seria 03 dodaje odczyt zapisanego planu według pełnego identyfikatora, także gdy starszy plan wypadł z listy ostatnich 30. Test korzysta z mechanizmu sesji kont dostępnego na tej bazie. Przeszło 14 testów odczytu planu i ustawień na danych syntetycznych. Potwierdziły zachowanie treści, skrótu i potwierdzenia uruchomienia planu oraz odmowę odczytu bez odpowiednich uprawnień. Seria czeka na niezależny werdykt. Po ADMIT należy wznowić od serii 04, która dodaje wznawianie planu w kreatorze.
 
 ## Serie
 

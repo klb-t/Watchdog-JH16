@@ -75,6 +75,11 @@ export function buildSettingsRouter(repo: SettingsRepository, service: Assistant
   }));
   router.get('/generations', requireCapability('method.propose'), (req, res) => res.json({ generations: repo.generations(req.principal!.id) }));
   router.get('/plans', requireCapability('run.create'), (req, res) => res.json({ plans: repo.plans(req.principal!.id) }));
+  router.get('/plans/:id', requireCapability('run.create'), route((req, res) => {
+    const plan = repo.plan(req.principal!.id, req.params.id);
+    if (!plan) throw new AutomationError('Plan not found', 404);
+    res.json({ plan });
+  }));
   router.post('/plans', requireCapability('run.create'), route((req, res) => res.status(201).json({ plan: plans.prepare(req.principal!.id, req.body) })));
   router.post('/plans/:id/launch', requireCapability('run.create'), route((req, res) => {
     const b = z.object({ expectedHash: z.string(), approvedMethodHash: z.string().nullable(), consent: z.literal(true) }).strict().parse(req.body);
