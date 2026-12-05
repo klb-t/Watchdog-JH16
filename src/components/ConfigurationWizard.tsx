@@ -1,13 +1,17 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { AssistantTask, PersonalSettings, ResearchPlanInput, SettingsRecord } from '../../shared/settings';
 import { automationApi as api, formClass, buttonClass, sectionClass } from '../lib/automation_client';
+import { UiError } from '../lib/api_error';
 import { useAccess } from '../lib/access';
 import { useUiText } from '../lib/ui_text';
 import { ModelProfilesPanel } from './ModelProfilesPanel';
 import text from '../../config/ui/configuration-wizard.json';
 
 type Lang = keyof typeof text.languages;
+type RecentPlan = { id: string; createdAt: string; body: { name: string } };
+type SavedPlan = RecentPlan & { hash: string; body: any; launch: PlanLaunch | null };
+type PlanLaunch = { runId: string | null; extensionRunIds?: string[]; trendsRunIds?: string[] };
 const KNOWN = Object.keys(text.languages.en).filter(k => k.startsWith('known_')) as (keyof typeof text.languages.en)[];
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** A template with `{name}` slots as an anchored pattern, so a stored sentence can be recognised and its values kept. */
@@ -16,7 +20,11 @@ const PATTERNS = KNOWN.flatMap(key => (Object.keys(text.languages) as Lang[]).ma
 
 export function ConfigurationWizard() {
   const access = useAccess();
-  const { t, tCode, c, errorText } = useUiText(text);
+  return <PrincipalConfigurationWizard key={access.principalId} access={access} />;
+}
+
+function PrincipalConfigurationWizard({ access }: { access: ReturnType<typeof useAccess> }) {
+  const { t, tCode, c, date, errorText } = useUiText(text);
   /**
    * A fixed text stored in a plan/route record or sent by the server, in the reader's
    * language when it is one of the known sentences; anything else exactly as stored.
@@ -29,27 +37,180 @@ export function ConfigurationWizard() {
   const taskLabel = useCallback((task: { id: string; label: string }) => { const label = tCode('task_', task.id); return label === task.id ? task.label : label; }, [tCode]);
   const [data, setData] = useState<any>(null), [record, setRecord] = useState<SettingsRecord | null>(null), [value, setValue] = useState<PersonalSettings | null>(null);
   const [error, setError] = useState<unknown>(null), [busy, setBusy] = useState(false), [message, setMessage] = useState<keyof typeof text.languages.en | ''>(''), [key, setKey] = useState('');
-  const [keyProvider, setKeyProvider] = useState('openrouter'), [step, setStep] = useState(1), [plan, setPlan] = useState<any>(null), [approved, setApproved] = useState(false);
+  const [savedHash, setSavedHash] = useState<string | null>(null);
+  const [saveError, setSaveError] = useState<{ cause: unknown } | null>(null);
+  const [onboardingSaveError, setOnboardingSaveError] = useState<{ cause: unknown } | null>(null);
+  const [readFailed, setReadFailed] = useState(false);
+  const [keyProvider, setKeyProvider] = useState('openrouter'), [step, setStep] = useState(1), [plan, setPlan] = useState<SavedPlan | null>(null), [approved, setApproved] = useState(false);
+  const [recentPlans, setRecentPlans] = useState<RecentPlan[] | 'failed' | null>(null);
+  const [recentReload, setRecentReload] = useState(0);
+  const [recentId, setRecentId] = useState('');
+  const [pastedId, setPastedId] = useState('');
+  const planIdField = useId();
+  const [openError, setOpenError] = useState<'plan_id_invalid' | 'plan_unavailable' | 'plan_open_failed' | null>(null);
   const [options, setOptions] = useState<Omit<ResearchPlanInput, 'settingsHash'>>(() => ({ name: t('default_plan_name'), baseline: 'fixture', refreshMemory: true, scanPapers: true, dailyScan: false, paperScope: 'substances' }));
-  const [task, setTask] = useState<AssistantTask>('method_proposal'), [prompt, setPrompt] = useState(''), [proposal, setProposal] = useState<any>(null), [launch, setLaunch] = useState<any>(null);
-  const load = async () => { const next = await api('/api/settings'); setData(next); setRecord(next.settings); setValue(next.settings.value); };
-  useEffect(() => { let active = true; setData(null); setKey(''); setPlan(null); setProposal(null); setLaunch(null);
-    if (!access.principalId) return () => { active = false; };
-    api('/api/settings').then(next => { if (active) { setData(next); setRecord(next.settings); setValue(next.settings.value); } }).catch(e => active && setError(e));
+  const [task, setTask] = useState<AssistantTask>('method_proposal'), [prompt, setPrompt] = useState(''), [proposal, setProposal] = useState<any>(null);
+  const launch = plan?.launch;
+  const canUsePlans = !!access.principalId && access.capabilities.includes('run.create');
+  const { principalId, refresh } = access;
+  const mounted = useRef(false);
+  useLayoutEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
+  const showSettings = useCallback((next: any) => {
+    setData(next);
+    setRecord(next.settings);
+    setValue(next.settings.value);
+    setReadFailed(false);
+  }, []);
+  const load = async () => {
+    const next = await api('/api/settings');
+    if (mounted.current) showSettings(next);
+  };
+  useEffect(() => {
+    if (!access.principalId) return;
+    let active = true;
+    api('/api/settings').then(next => { if (active) showSettings(next); }).catch(e => { if (active) setError(e); });
     return () => { active = false; };
-  }, [access.principalId]);
+  }, [access.principalId, showSettings]);
+  const sameAccount = useCallback(async () => {
+    const { principal } = await api<{ principal: { id: string } }>('/api/auth/me');
+    if (!mounted.current) return false;
+    if (principal.id === principalId) return true;
+    refresh();
+    return false;
+  }, [principalId, refresh]);
+  useEffect(() => {
+    if (step !== 3 || !canUsePlans) return;
+    let active = true;
+    setRecentPlans(null);
+    setRecentId('');
+    void (async () => {
+      try {
+        const { plans } = await api<{ plans: RecentPlan[] }>('/api/settings/plans');
+        if (!active || !await sameAccount()) return;
+        if (active) setRecentPlans(plans);
+      } catch {
+        if (active) setRecentPlans('failed');
+      }
+    })();
+    return () => { active = false; };
+  }, [step, canUsePlans, recentReload, sameAccount]);
   const act = async (fn: () => Promise<any>, ok: keyof typeof text.languages.en | '' = '') => { setBusy(true); setError(null); setMessage(''); try { await fn(); setMessage(ok); } catch (e) { setError(e); } finally { setBusy(false); } };
   /** Server refusals: a labelled code first, then a known server sentence, then the server's own text. */
-  const errorShown = (e: unknown) => { const shown = errorText(e); return e instanceof Error && shown === e.message ? known(shown) : shown; };
-  const save = async (next = value!) => {
-    const response = await api('/api/settings', { value: next, expectedHash: record!.hash }); setRecord(response.settings); setValue(response.settings.value);
-    window.dispatchEvent(new Event('watchdog-settings-changed')); return response.settings as SettingsRecord;
+  const errorShown = (e: unknown) => {
+    if (e instanceof Error) {
+      const localized = known(e.message);
+      if (localized !== e.message) {
+        return errorText(e instanceof UiError ? new UiError(localized, e.code, e.vars, e.status) : new Error(localized));
+      }
+    }
+    return errorText(e);
+  };
+  const save = async (next = value!, expectedHash = record!.hash) => {
+    const { settings } = await api<{ settings: SettingsRecord }>('/api/settings', { value: next, expectedHash });
+    if (mounted.current) {
+      setRecord(settings);
+      setValue(settings.value);
+      window.dispatchEvent(new Event('watchdog-settings-changed'));
+    }
+    return settings;
+  };
+  const completeOnboarding = async (current?: SettingsRecord) => {
+    if (current?.value.onboardingComplete) return;
+    try {
+      const fresh = current ? undefined : await api<{ settings: SettingsRecord }>('/api/settings');
+      if (!mounted.current) return;
+      if (!await sameAccount()) return;
+      const latest = fresh?.settings ?? current!;
+      if (!latest.value.onboardingComplete) {
+        await save({ ...latest.value, onboardingComplete: true }, latest.hash);
+      } else if (fresh) {
+        showSettings(fresh);
+      }
+      if (mounted.current) setOnboardingSaveError(null);
+    } catch (cause) {
+      if (mounted.current) setOnboardingSaveError({ cause });
+    }
+  };
+  const refreshAfterSave = async () => {
+    setBusy(true);
+    try {
+      await load();
+    } catch {
+      if (mounted.current) setReadFailed(true);
+    } finally {
+      if (mounted.current) setBusy(false);
+    }
+  };
+  const saveManually = async () => {
+    setBusy(true);
+    setError(null);
+    setMessage('');
+    setSaveError(null);
+    setSavedHash(null);
+    let accepted: SettingsRecord;
+    try {
+      accepted = await save();
+    } catch (cause) {
+      if (mounted.current) {
+        setSaveError({ cause });
+        setBusy(false);
+      }
+      return;
+    }
+    if (!mounted.current) return;
+    setSavedHash(accepted.hash);
+    await refreshAfterSave();
   };
   if (!data || !value || !record) return <div className={sectionClass}>{error !== null ? <p role="alert" className="break-words">{errorShown(error)}</p> : <p>{t('loading')}</p>}</div>;
   const standard = value.mode !== 'simple', expert = ['expert', 'debug'].includes(value.mode);
   const patchAssistant = (update: any) => setValue({ ...value, assistant: { ...value.assistant, ...update } });
   const patchResearch = (update: any) => setValue({ ...value, research: { ...value.research, ...update } });
-  const prepare = () => act(async () => { const saved = await save(); const r = await api('/api/settings/plans', { ...options, settingsHash: saved.hash }); setPlan(r.plan); setApproved(false); setLaunch(null); setStep(3); });
+  const reviewPlan = (next: SavedPlan) => {
+    setPlan(next);
+    setApproved(false);
+    if (plan?.id !== next.id) setOnboardingSaveError(null);
+    setOpenError(null);
+    setStep(3);
+  };
+  const prepare = () => act(async () => {
+    const saved = await save();
+    if (!mounted.current) return;
+    const { plan } = await api<{ plan: SavedPlan }>('/api/settings/plans', { ...options, settingsHash: saved.hash });
+    if (mounted.current) reviewPlan(plan);
+  });
+  const openPlan = (input: string) => {
+    if (!canUsePlans || busy) return;
+    const id = input.trim();
+    if (!/^[a-f0-9]{64}$/.test(id)) {
+      setOpenError('plan_id_invalid');
+      return;
+    }
+    setOpenError(null);
+    return act(async () => {
+      try {
+        const { plan } = await api<{ plan: SavedPlan }>(`/api/settings/plans/${id}`);
+        if (mounted.current && await sameAccount()) reviewPlan(plan);
+      } catch (e) {
+        if (mounted.current) setOpenError(e instanceof UiError && e.status === 404 ? 'plan_unavailable' : 'plan_open_failed');
+      }
+    });
+  };
+  const launchPlan = () => {
+    if (!plan || !canUsePlans || busy || launch || (plan.body.baseline && !approved)) return;
+    return act(async () => {
+      const result = await api<{ launch: PlanLaunch }>(`/api/settings/plans/${plan.id}/launch`, {
+        expectedHash: plan.hash,
+        approvedMethodHash: plan.body.baseline?.methodHash ?? null,
+        consent: true,
+      });
+      if (!mounted.current) return;
+      setPlan({ ...plan, launch: result.launch });
+      await completeOnboarding(record);
+    });
+  };
   const steps: [number, keyof typeof text.languages.en][] = [[1, 'step_1'], [2, 'step_2'], [3, 'step_3']];
   const credStatus = (status: string) => status === 'present' ? t('cred_present') : status === 'invalid' ? t('cred_invalid') : t('cred_absent');
   return <section className="space-y-4 min-w-0" data-testid="configuration-wizard">
@@ -60,6 +221,15 @@ export function ConfigurationWizard() {
     </div>
     {error !== null && <p role="alert" className="p-3 bg-red-50 text-red-900 break-words">{errorShown(error)}</p>}
     {message && <p role="status" className="text-emerald-800">{t(message)}</p>}
+    {savedHash && <div role="status" className="p-3 bg-emerald-50 text-emerald-900">
+      <p>{t('settings_saved')}</p>
+      <p className="text-sm">{t('settings_saved_hash')} <code className="break-all">{savedHash}</code></p>
+    </div>}
+    {saveError && <p role="alert" className="p-3 bg-red-50 text-red-900 break-words">{t('settings_save_failed')} {errorShown(saveError.cause)}</p>}
+    {readFailed && <div className="p-3 bg-amber-50 text-amber-900">
+      <p role="alert">{t('settings_read_failed')}</p>
+      <button className="underline text-sm disabled:opacity-50" disabled={busy} onClick={refreshAfterSave}>{t('settings_read_retry')}</button>
+    </div>}
     {step === 1 && <div className={sectionClass}>
       {access.capabilities.includes('provider.view') && <>
         <h3 className="font-semibold">{t('own_connections')}</h3>
@@ -84,7 +254,7 @@ export function ConfigurationWizard() {
         <label className="min-w-0">{t('serp_daily_limit')}<input className={formClass} type="number" min={0} max={10000} value={value.searchDailyRequestLimit} onChange={e => setValue({ ...value, searchDailyRequestLimit: Number(e.target.value) })} /></label>
         <label className="min-w-0">{t('density')}<select aria-label={t('density')} className={formClass} value={value.density} onChange={e => setValue({ ...value, density: e.target.value as any })}><option value="comfortable">{t('density_comfortable')}</option><option value="compact">{t('density_compact')}</option></select></label>
         <label className="flex items-center gap-2 min-w-0"><input type="checkbox" checked={value.assistant.allowFree} onChange={e => patchAssistant({ allowFree: e.target.checked })} />{t('allow_free')}</label></div>}
-      <div className="flex flex-wrap gap-2"><button className={buttonClass} disabled={busy} data-testid="settings-save" onClick={() => act(async () => { await save(); await load(); }, 'settings_saved')}>{t('save_settings')}</button>
+      <div className="flex flex-wrap gap-2"><button className={buttonClass} disabled={busy} data-testid="settings-save" onClick={saveManually}>{t('save_settings')}</button>
         {access.capabilities.includes('provider.view') && <button className="underline text-sm" disabled={busy} onClick={() => act(async () => { await api('/api/settings/catalog/refresh', { consent: true }); await load(); }, 'catalog_refreshed')}>{t('refresh_catalog')}</button>}
         <button className="underline text-sm" onClick={() => setStep(2)}>{t('next_scope')}</button></div>
       <p className="text-xs">{t('budget_today', { usd: data.budget.reservedOrEstimatedUsd.toFixed(6) })}</p>
@@ -119,10 +289,52 @@ export function ConfigurationWizard() {
       <label className="block">{t('paper_scope')}<select className={formClass} value={options.paperScope} onChange={e => setOptions({ ...options, paperScope: e.target.value as any })}><option value="substances">{t('scope_substances')}</option><option value="all_science">{t('scope_all_science')}</option></select></label>
       <button className={buttonClass} disabled={busy || !access.capabilities.includes('run.create')} data-testid="prepare-research-plan" onClick={prepare}>{t('prepare')}</button>
     </div>}
+    {step === 3 && canUsePlans && <section className={sectionClass}>
+      <h3 className="font-semibold">{t('saved_plans')}</h3>
+      {recentPlans === null ? <p role="status" className="text-sm">{t('plans_loading')}</p>
+        : recentPlans === 'failed' ? <div>
+          <p role="alert" className="text-sm">{t('plans_load_failed')}</p>
+          <button type="button" className="underline text-sm" disabled={busy} onClick={() => setRecentReload(n => n + 1)}>{t('plans_retry')}</button>
+        </div>
+        : recentPlans.length ? <div className="flex flex-wrap items-end gap-2">
+          <label className="flex-1 min-w-0 text-sm">{t('recent_plans')}
+            <select className={formClass} value={recentId} disabled={busy} onChange={e => setRecentId(e.target.value)}>
+              <option value="">{t('choose_plan')}</option>
+              {recentPlans.map(p => <option key={p.id} value={p.id}>{t('recent_plan_item', { name: p.body.name, date: date(p.createdAt) })}</option>)}
+            </select>
+          </label>
+          <button type="button" className={buttonClass} disabled={busy || !recentId} onClick={() => void openPlan(recentId)}>{t('open_plan')}</button>
+        </div> : <p className="text-sm">{t('plans_empty')}</p>}
+      <form className="space-y-1" onSubmit={e => { e.preventDefault(); setPastedId(pastedId.trim()); void openPlan(pastedId); }}>
+        <label className="block text-sm" htmlFor={planIdField}>{t('full_plan_id')}</label>
+        <div className="flex flex-wrap items-end gap-2">
+          <input id={planIdField} className={`${formClass} flex-1 basis-32`} value={pastedId} disabled={busy} autoComplete="off" autoCapitalize="none" spellCheck={false}
+            onChange={e => setPastedId(e.target.value)} />
+          <button type="submit" className={buttonClass} disabled={busy || !pastedId.trim()}>{t('open_plan_id')}</button>
+        </div>
+      </form>
+      {openError && <p role="alert" className="text-sm text-red-900">{t(openError)}</p>}
+    </section>}
     {step === 3 && <div className={sectionClass}>
       <h3 className="font-semibold">{t('plan_title')}</h3>
       {!plan ? <p>{t('plan_missing')}</p> : <>
-        <p className="font-medium break-words">{plan.body.name}</p><p className="text-sm break-words">{t('plan_scope', { languages: plan.body.extensions.languages.join(', '), geographies: plan.body.extensions.geographies.join(', ') || t('areas_unspecified') })}</p>
+        <p className="font-medium break-words">{plan.body.name}</p>
+        <p className="text-xs">{t('full_plan_id')} <code className="break-all">{plan.id}</code></p>
+        {launch && <div className="space-y-2" data-testid="research-plan-launch-receipt">
+          <p role="status" className="font-medium text-emerald-800">{t('launched')}</p>
+          <p className="text-sm flex flex-wrap gap-y-1">
+            {launch.runId && <Link className="underline mr-3" to={`/runs/${launch.runId}/results`}>{t('link_results')}</Link>}
+            {(launch.extensionRunIds ?? []).map((r, i) => <Link key={r} className="underline mr-3" to={`/runs/${r}/results`}>{t('link_extension', { n: i + 1 })}</Link>)}
+            {(launch.trendsRunIds ?? []).map((r, i) => <Link key={r} className="underline mr-3" to={`/runs/${r}/results`}>{t('link_trends', { region: plan.body.trendsCalibration?.regions[i] ?? i + 1 })}</Link>)}
+            <Link className="underline mr-3" to="/automation">{t('link_queue')}</Link>
+            <Link className="underline" to="/memory">{t('link_memory')}</Link>
+          </p>
+          {onboardingSaveError && <div className="space-y-2">
+            <p role="alert" className="text-sm break-words p-2 bg-amber-50 text-amber-900">{t('onboarding_save_failed')} {errorShown(onboardingSaveError.cause)}</p>
+            <button type="button" className={buttonClass} disabled={busy} onClick={() => void act(() => completeOnboarding())}>{t('onboarding_save_retry')}</button>
+          </div>}
+        </div>}
+        <p className="text-sm break-words">{t('plan_scope', { languages: plan.body.extensions.languages.join(', '), geographies: plan.body.extensions.geographies.join(', ') || t('areas_unspecified') })}</p>
         <p className="text-sm break-words">{t('plan_jobs', { jobs: plan.body.jobs.map((j: any) => t('job_item', { kind: j.kind, max: j.maxRequests })).join(', ') || c('none'), daily: plan.body.dailyScan ? c('yes') : c('no') })}</p>
         {plan.body.baseline && <details open><summary>{t('method_summary', { queries: plan.body.baseline.plannedQueries })}</summary>
           <p className="text-sm my-2">{known(plan.body.baseline.attemptMeaning)}</p>
@@ -130,7 +342,7 @@ export function ConfigurationWizard() {
 
           {plan.body.baseline.mode !== 'fixture' && !data.credentials.some((cr: any) => cr.provider === 'serpapi' && cr.status === 'present') && <p role="alert" className="text-sm p-2 bg-amber-50 text-amber-900">{t('no_serpapi_key')}</p>}
           {plan.body.baseline.extension && <div className="text-sm my-2 break-words" data-testid="extension-variants"><b>{plan.body.baseline.extension.preset.label}</b><ul className="list-disc ml-5">{plan.body.baseline.extension.preset.variants.map((v: any) => <li key={v.variant_id}><code>{v.variant_id}</code>: {v.differences.join('; ')}</li>)}</ul><p className="text-xs">{t('unchanged_from_faithful', { list: plan.body.baseline.extension.preset.unchanged_from_faithful.join('; ') })}</p></div>}{plan.body.baseline.method.steps.map((s: any) => <p className="text-xs mb-2 break-words" key={s.id}><b>{s.id} · {s.primitive}</b> {s.rationale}</p>)}
-          <label className="flex gap-2 items-start text-sm"><input type="checkbox" checked={approved} onChange={e => setApproved(e.target.checked)} data-testid="approve-wizard-method" />{t('approve_method')}</label>
+          {!launch && <label className="flex gap-2 items-start text-sm"><input type="checkbox" checked={approved} onChange={e => setApproved(e.target.checked)} data-testid="approve-wizard-method" />{t('approve_method')}</label>}
         </details>}
         {plan.body.trendsCalibration && <div className="text-sm break-words" data-testid="trends-plan"><b>{t('trends_plan_title')}</b> {t('trends_plan', { id: plan.body.trendsCalibration.calibrationId, version: plan.body.trendsCalibration.calibrationVersion, regions: plan.body.trendsCalibration.regions.join(', '), requests: plan.body.trendsCalibration.plannedRequests, run: plan.body.trendsCalibration.comparedRunId ? plan.body.trendsCalibration.comparedRunId.slice(0, 8) : t('trends_no_run'), meaning: known(plan.body.trendsCalibration.meaning) })}</div>}
         {(() => { const need = (plan.body.baseline && plan.body.baseline.mode !== 'fixture' ? plan.body.baseline.plannedQueries : 0) + (plan.body.trendsCalibration?.plannedRequests ?? 0), left = value.searchDailyRequestLimit - (data.searchUsage?.usedToday ?? 0);
@@ -138,11 +350,7 @@ export function ConfigurationWizard() {
             {need > left && <b className="block text-amber-900"> {t('limit_insufficient')}</b>}</p>; })()}
         <p className="text-sm">{t('exploratory_note')}</p>
         <details><summary>{t('full_record')}</summary><pre className="text-xs whitespace-pre-wrap break-all max-h-80 overflow-auto">{JSON.stringify(plan, null, 2)}</pre></details>
-        <button className={buttonClass} disabled={busy || !!launch || !!plan.body.baseline && !approved} data-testid="launch-research-plan" onClick={() => act(async () => {
-          const result = await api(`/api/settings/plans/${plan.id}/launch`, { expectedHash: plan.hash, approvedMethodHash: plan.body.baseline?.methodHash ?? null, consent: true }); setLaunch(result.launch);
-          await save({ ...value, onboardingComplete: true });
-        }, 'launched')}>{t('launch')}</button>
-        {launch && <p className="text-sm flex flex-wrap gap-y-1">{launch.runId && <Link className="underline mr-3" to={`/runs/${launch.runId}/results`}>{t('link_results')}</Link>}{(launch.extensionRunIds ?? []).map((r: string, i: number) => <Link key={r} className="underline mr-3" to={`/runs/${r}/results`}>{t('link_extension', { n: i + 1 })}</Link>)}{(launch.trendsRunIds ?? []).map((r: string, i: number) => <Link key={r} className="underline mr-3" to={`/runs/${r}/results`}>{t('link_trends', { region: plan.body.trendsCalibration?.regions[i] ?? i + 1 })}</Link>)}<Link className="underline mr-3" to="/automation">{t('link_queue')}</Link><Link className="underline" to="/memory">{t('link_memory')}</Link></p>}
+        <button className={buttonClass} disabled={!canUsePlans || busy || !!launch || !!plan.body.baseline && !approved} data-testid="launch-research-plan" onClick={launchPlan}>{t('launch')}</button>
       </>}
     </div>}
     {standard && access.capabilities.includes('method.propose') && <details className={sectionClass}><summary>{t('assistant_summary')}</summary>

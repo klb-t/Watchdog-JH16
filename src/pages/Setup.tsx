@@ -36,6 +36,8 @@ interface Readiness {
   ready: { text_generate: boolean; live_acquisition: boolean };
 }
 
+type ReadinessState = { status: 'loading' | 'error' } | { status: 'ready'; data: Readiness };
+
 interface AuthConfig {
   mode: 'local' | 'oidc' | 'accounts';
   reason: string;
@@ -115,34 +117,52 @@ function providerCard(ui: Text, p: ProviderRow) {
 }
 
 export function Setup() {
-  const [readiness, setReadiness] = useState<Readiness | null>(null);
+  const [readinessState, setReadinessState] = useState<ReadinessState>({ status: 'loading' });
+  const [readinessAttempt, setReadinessAttempt] = useState(0);
   const [auth, setAuth] = useState<AuthConfig | null>(null);
   const [me, setMe] = useState<Me | null>(null);
-  const [error, setError] = useState<unknown>(null);
+  const [authError, setAuthError] = useState<unknown>(null);
   const ui = useUiText(text);
   const { t, c, errorText } = ui;
+  const readiness = readinessState.status === 'ready' ? readinessState.data : null;
 
-  const load = async () => {
+  const loadAccount = async () => {
+    setAuthError(null);
     try {
-      const [a, r] = await Promise.all([
-        fetch('/api/auth/config').then(x => x.json()),
-        fetch('/api/providers/readiness').then(async x => (x.ok ? x.json() : null)),
+      const [config, account] = await Promise.all([
+        fetch('/api/auth/config').then(r => r.json()),
+        fetch('/api/auth/me').then(r => r.ok ? r.json() : null),
       ]);
-      setAuth(a);
-      setReadiness(r);
-      const meRes = await fetch('/api/auth/me');
-      setMe(meRes.ok ? await meRes.json() : null);
+      setAuth(config);
+      setMe(account);
     } catch (e) {
-      setError(e);
+      setAuthError(e);
     }
   };
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => { void loadAccount(); }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const loadReadiness = async () => {
+      try {
+        const response = await fetch('/api/providers/readiness', { cache: 'no-store', signal: controller.signal });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data: Readiness | null = await response.json();
+        if (!data?.capabilities || !Array.isArray(data.sources)) throw new Error('Invalid readiness response');
+        if (!controller.signal.aborted) setReadinessState({ status: 'ready', data });
+      } catch {
+        if (!controller.signal.aborted) setReadinessState({ status: 'error' });
+      }
+    };
+    void loadReadiness();
+    return () => controller.abort();
+  }, [readinessAttempt]);
 
   const signOut = async () => {
     await fetch('/api/auth/signout', { method: 'POST',headers:{'Content-Type':'application/json'},body:'{}' });
     window.dispatchEvent(new Event('watchdog-session-changed'));
-    load();
+    void loadAccount();
   };
 
   return (
@@ -154,7 +174,7 @@ export function Setup() {
         </p>
       </div>
 
-      {error !== null && <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800 break-words">{errorText(error)}</div>}
+      {authError !== null && <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800 break-words">{errorText(authError)}</div>}
       {me && <ConfigurationWizard />}
 
       <section className="space-y-3">
@@ -196,6 +216,16 @@ export function Setup() {
         </div>
       </section>
 
+      {readinessState.status === 'loading' && <p role="status" className="text-sm text-slate-500">{t('readiness_loading')}</p>}
+      {readinessState.status === 'error' && (
+        <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+          <p role="alert">{t('readiness_error')}</p>
+          <button type="button" className="mt-2 font-medium underline" onClick={() => {
+            setReadinessState({ status: 'loading' });
+            setReadinessAttempt(attempt => attempt + 1);
+          }}>{t('readiness_retry')}</button>
+        </div>
+      )}
       {readiness && (
         <>
           <p className="text-sm text-slate-600">{t('operator_note')}</p>
