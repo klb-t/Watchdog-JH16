@@ -329,8 +329,10 @@ function PrincipalConfigurationWizard({ access }: { access: ReturnType<typeof us
             <Link className="underline mr-3" to="/automation">{t('link_queue')}</Link>
             <Link className="underline" to="/memory">{t('link_memory')}</Link>
           </p>
-          {onboardingSaveError && <div className="space-y-2">
-            <p role="alert" className="text-sm break-words p-2 bg-amber-50 text-amber-900">{t('onboarding_save_failed')} {errorShown(onboardingSaveError.cause)}</p>
+          {!record.value.onboardingComplete && <div className="space-y-2">
+            {onboardingSaveError
+              ? <p role="alert" className="text-sm break-words p-2 bg-amber-50 text-amber-900">{t('onboarding_save_failed')} {errorShown(onboardingSaveError.cause)}</p>
+              : <p role="status" className="text-sm">{t('onboarding_save_pending')}</p>}
             <button type="button" className={buttonClass} disabled={busy} onClick={() => void act(() => completeOnboarding())}>{t('onboarding_save_retry')}</button>
           </div>}
         </div>}

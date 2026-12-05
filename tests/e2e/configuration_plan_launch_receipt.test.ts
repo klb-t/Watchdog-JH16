@@ -12,13 +12,14 @@ import { chromium, type Browser } from 'playwright';
 import { PrincipalRepository } from '../../backend/watchdog_api/db/repositories/principals';
 import { SessionCodec } from '../../backend/watchdog_api/identity';
 import { principalIdFor, SESSION_COOKIE_NAME } from '../../backend/watchdog_api/identity/oidc';
+import wizardText from '../../config/ui/configuration-wizard.json';
 import type { PersonalSettings, SettingsRecord } from '../../shared/settings';
 import { resolveChromium } from '../helpers/browser';
 import { freePort, waitForServer } from '../helpers/server';
 
 type SettingsWrite = { value: PersonalSettings; expectedHash: string };
 
-test('accepted offline plan keeps its run links through a stale settings write and recovery', { timeout: 60_000 }, async () => {
+test('accepted offline plan keeps its run links and settings-only recovery after reopening', { timeout: 60_000 }, async () => {
   const port = await freePort();
   const base = `http://127.0.0.1:${port}`;
   const root = mkdtempSync(path.join(tmpdir(), 'wd-plan-launch-receipt-'));
@@ -94,7 +95,9 @@ test('accepted offline plan keeps its run links through a stale settings write a
     await page.getByLabel('Nazwa planu', { exact: true }).fill('Próba offline JH16');
     await page.getByLabel('Zasil kartoteki:', { exact: false }).uncheck();
     await page.getByLabel('Przejrzyj arXiv i Europe PMC', { exact: false }).uncheck();
+    const prepared = page.waitForResponse(res => res.url() === `${base}/api/settings/plans` && res.request().method() === 'POST');
     await page.getByTestId('prepare-research-plan').click();
+    const { plan } = await (await prepared).json();
     await page.getByTestId('approve-wizard-method').check();
 
     const launchButton = page.getByTestId('launch-research-plan');
@@ -134,6 +137,23 @@ test('accepted offline plan keeps its run links through a stale settings write a
     assert.equal(await launchButton.isDisabled(), true);
     assert.deepEqual(await readSettings(), changed);
 
+    const pl = wizardText.languages.pl;
+    const reopen = async () => {
+      await page.reload();
+      await page.getByRole('button', { name: pl.step_3, exact: true }).click();
+      await page.getByRole('combobox', { name: pl.recent_plans, exact: true }).selectOption(plan.id);
+      await page.getByRole('button', { name: pl.open_plan, exact: true }).click();
+      await confirmed.waitFor();
+      assert.deepEqual(await links(), runLinks);
+      assert.equal(await launchButton.isDisabled(), true);
+    };
+    const beforeReopen = settingsCalls.length;
+    await reopen();
+    assert.deepEqual(settingsCalls.slice(beforeReopen).filter(call => call.method === 'POST'), []);
+    assert.deepEqual(await readSettings(), changed);
+    const retry = receipt.getByRole('button', { name: pl.onboarding_save_retry, exact: true });
+    await retry.waitFor();
+
     const reportDir = process.env.WATCHDOG_TEST_REPORT_DIR;
     if (reportDir) {
       mkdirSync(reportDir, { recursive: true });
@@ -143,9 +163,9 @@ test('accepted offline plan keeps its run links through a stale settings write a
 
     const beforeRetry = settingsCalls.length;
     const saved = page.waitForResponse(res => res.url() === `${base}/api/settings` && res.request().method() === 'POST');
-    await receipt.getByRole('button', { name: 'Ponów zapis ustawienia', exact: true }).click();
+    await retry.click();
     assert.equal((await saved).status(), 200);
-    await warning.waitFor({ state: 'hidden' });
+    await retry.waitFor({ state: 'hidden' });
     const retryCalls = settingsCalls.slice(beforeRetry);
     assert.equal(retryCalls[0]?.method, 'GET', 'read latest settings before trying another write');
     const expectedValue = { ...changed.value, onboardingComplete: true };
@@ -154,8 +174,8 @@ test('accepted offline plan keeps its run links through a stale settings write a
     assert.deepEqual((await readSettings()).value, expectedValue);
     assert.equal(await page.evaluate(async () => (await (await fetch('/api/auth/me')).json()).principal.id), principalId);
     assert.equal(await confirmed.isVisible(), true);
-    assert.deepEqual(await links(), runLinks);
-    assert.equal(await launchButton.isDisabled(), true);
+    await reopen();
+    assert.equal(await retry.count(), 0);
     assert.deepEqual(planPosts, ['/api/settings/plans', new URL(launchResponse.url()).pathname], 'one preparation and one launch');
     assert.deepEqual(pageErrors, []);
 
@@ -168,7 +188,10 @@ test('accepted offline plan keeps its run links through a stale settings write a
       await delay(100);
     }
     assert.equal(runStatus, 'COMPLETED');
-    if (reportDir) await page.screenshot({ path: path.join(reportDir, 'watchdog-plan-zapisany.png') });
+    if (reportDir) {
+      await receipt.evaluate(node => node.scrollIntoView({ block: 'center' }));
+      await page.screenshot({ path: path.join(reportDir, 'watchdog-plan-zapisany.png') });
+    }
   } finally {
     releaseFirstWrite();
     try { await browser?.close(); } finally {
