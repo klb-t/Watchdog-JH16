@@ -1,10 +1,28 @@
 import type { Database } from 'better-sqlite3';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
+import { GcsError } from '../../storage/gcs';
 import type { ObjectStore } from '../../storage/object_store';
 import { canonicalHash, canonicalizeJson } from '../../domain/canonical';
 import { validateGeometryLayer, type GeometryLayerRecord } from '../../../../shared/geography';
 import { appendAudit } from './audit';
 import { WorkbenchError } from './workbench_error';
+
+interface GeometrySourceRow {
+  content_hash: string;
+  owner_principal_id: string;
+  visibility: GeometryLayerRecord['visibility'];
+  approved_hash: string | null;
+  approved_by: string | null;
+  approved_at: string | null;
+  object_uri: string | null;
+  raw_sha256: string | null;
+}
+
+function canReadGeometry(row: GeometrySourceRow, actor: string, review: boolean): boolean {
+  const owner = row.owner_principal_id === actor;
+  return (owner || row.visibility === 'shared_aggregate')
+    && (row.approved_hash === row.content_hash || (owner && review));
+}
 
 export class GeographyRepository {
   constructor(private readonly db: Database, private readonly store: ObjectStore) {}
@@ -23,15 +41,36 @@ export class GeographyRepository {
     return (await this.get(id, actor, true))!;
   }
   async get(id: string, actor: string, review = false): Promise<GeometryLayerRecord | null> {
-    const row = this.db.prepare('SELECT g.*,b.object_uri FROM geometry_layers g JOIN raw_blobs b ON b.id=g.raw_blob_id WHERE g.id=?').get(id) as any;
-    if (!row || row.owner_principal_id !== actor && row.visibility !== 'shared_aggregate') return null;
-    const document = validateGeometryLayer(JSON.parse((await this.store.get(row.object_uri)).toString()));
-    const live = this.db.prepare('SELECT * FROM geometry_layers WHERE id=?').get(id) as any;
-    if (!live || live.owner_principal_id !== actor && live.visibility !== 'shared_aggregate') return null;
-    const hash = canonicalHash(document);
-    if (hash !== live.content_hash) throw new WorkbenchError('Geometry source integrity mismatch.', 409);
+    const source = this.db.prepare<[string], GeometrySourceRow>(`
+      SELECT g.*, b.object_uri, b.sha256 AS raw_sha256
+      FROM geometry_layers g LEFT JOIN raw_blobs b ON b.id=g.raw_blob_id WHERE g.id=?
+    `);
+    const row = source.get(id);
+    if (!row || !canReadGeometry(row, actor, review)) return null;
+
+    const uri = row.object_uri;
+    const bytes = uri === null ? null : await this.store.get(uri).catch((error: unknown) => {
+      if ((error as NodeJS.ErrnoException | null)?.code === 'ENOENT') return null;
+      // GCS reports a missing object with a specific message on its shared error type.
+      if (error instanceof GcsError && error.message === `No object at ${uri}.`) return null;
+      throw error;
+    });
+    const live = source.get(id);
+    if (!live || !canReadGeometry(live, actor, review)) return null;
+    if (bytes === null || live.object_uri === null) throw new WorkbenchError('Geometry source bytes are missing.', 409);
+
+    const hash = createHash('sha256').update(bytes).digest('hex');
+    if (live.object_uri !== uri || hash !== live.raw_sha256 || hash !== live.content_hash)
+      throw new WorkbenchError('Geometry source integrity mismatch.', 409);
+
+    let document: GeometryLayerRecord['document'];
+    try {
+      document = validateGeometryLayer(JSON.parse(bytes.toString('utf8')));
+    } catch {
+      throw new WorkbenchError('Geometry source is not a valid stored layer.', 409);
+    }
+    if (canonicalHash(document) !== hash) throw new WorkbenchError('Geometry source integrity mismatch.', 409);
     const approved = live.approved_hash === hash;
-    if (!approved && !(review && live.owner_principal_id === actor)) return null;
     return { id, document, contentHash: hash, ownerId: live.owner_principal_id, visibility: live.visibility,
       approvalState: approved ? 'APPROVED' : 'PROPOSED', approvedHash: live.approved_hash, approvedBy: live.approved_by, approvedAt: live.approved_at };
   }
