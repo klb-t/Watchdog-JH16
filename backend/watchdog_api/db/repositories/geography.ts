@@ -79,15 +79,21 @@ export class GeographyRepository {
     const records = await Promise.all(rows.map(r => this.get(r.id, actor, review)));
     return records.filter((r): r is GeometryLayerRecord => Boolean(r));
   }
-  async approve(id: string, actor: string, expectedHash: string, share: boolean, requestId: string) {
+  async approve(id: string, actor: string, expectedHash: string, share: boolean, requestId: string): Promise<GeometryLayerRecord> {
     const current = await this.get(id, actor, true);
     if (!current || current.contentHash !== expectedHash) throw new WorkbenchError('Geometry is unavailable or its review hash changed.', 409);
     if (current.ownerId !== actor) throw new WorkbenchError('Only the geometry owner can change its approval or sharing.', 403);
+    const approvedAt = new Date().toISOString();
+    const visibility = share ? 'shared_aggregate' : 'private';
     this.db.transaction(() => {
-      this.db.prepare('UPDATE geometry_layers SET approved_hash=?,approved_by=?,approved_at=?,visibility=? WHERE id=?').run(expectedHash, actor, new Date().toISOString(), share ? 'shared_aggregate' : 'private', id);
+      const result = this.db.prepare(`
+        UPDATE geometry_layers SET approved_hash=?,approved_by=?,approved_at=?,visibility=?
+        WHERE id=? AND content_hash=? AND owner_principal_id=?
+      `).run(expectedHash, actor, approvedAt, visibility, id, expectedHash, actor);
+      if (result.changes !== 1) throw new WorkbenchError('Geometry is unavailable or its review hash changed.', 409);
       appendAudit(this.db, actor, 'geometry.approve', 'geometry_layer', id, requestId, { expectedHash, sharedAggregate: share });
     })();
-    return this.get(id, actor, true);
+    return { ...current, approvalState: 'APPROVED', visibility, approvedHash: expectedHash, approvedBy: actor, approvedAt };
   }
   async revoke(id: string, actor: string, requestId: string) {
     const current = await this.get(id, actor, true);

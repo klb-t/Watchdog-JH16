@@ -66,6 +66,43 @@ test('E5 geography: source deduplication preserves separate ownership, explicit 
   } finally { await h.close(); }
 });
 
+test('geometry approval returns the committed record even when a later source read fails integrity verification', async t => {
+  const h = await harness();
+  try {
+    const proposal = await h.repo.geography.import(testGeometry(), 'owner', 'fixture');
+    const storedGet = h.repo.store.get.bind(h.repo.store);
+    let reads = 0;
+    const get = t.mock.method(h.repo.store, 'get', async (uri: string) => {
+      const bytes = await storedGet(uri);
+      return ++reads === 1 ? bytes : Buffer.concat([bytes, Buffer.from('\n')]);
+    });
+
+    const response = await h.call(`/geometry-layers/${proposal.id}/approve`, {
+      expectedHash: proposal.contentHash, shareAggregate: true,
+    });
+    assert.equal(response.status, 200);
+    const { record } = await response.json();
+    assert.equal(record.approvalState, 'APPROVED');
+    assert.equal(record.approvedHash, proposal.contentHash);
+    assert.equal(record.approvedBy, 'owner');
+    assert.equal(record.visibility, 'shared_aggregate');
+    assert.equal(get.mock.callCount(), 1);
+    const audit = h.db.prepare<[string], { count: number }>(`
+      SELECT COUNT(*) AS count FROM audit_events WHERE action='geometry.approve' AND object_id=?
+    `).get(proposal.id);
+    assert.equal(audit?.count, 1);
+
+    h.principal('reader');
+    const badRead = await h.call('/geometry-layers');
+    assert.equal(badRead.status, 409);
+    assert.match((await badRead.json()).message, /source integrity mismatch/);
+    get.mock.restore();
+    const restored = await h.call('/geometry-layers');
+    assert.equal(restored.status, 200);
+    assert.deepEqual((await restored.json()).records, [record]);
+  } finally { await h.close(); }
+});
+
 test('E5 geography: exact boundary pins survive restore/export, independent verification rejects false joins and revocation blocks reuse', async () => {
   const h = await harness();
   try {

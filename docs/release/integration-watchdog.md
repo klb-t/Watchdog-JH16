@@ -30,6 +30,8 @@ Niezależny przegląd r2 (`8e5a24c38c4a152623bbed42211e3b7df2514c25`) dopuścił
 
 Seria 05 łączy przygotowanie importu granic, wyszukiwanie w wybranej wersji, wybór wersji o tej samej nazwie, potwierdzenie zatwierdzenia po błędzie odczytu i weryfikację zapisanego pliku. Testy ekranowe korzystają z mechanizmu dostępu publicznej bazy. Przeszło 14 testów na devboksie oraz budowa i 20 testów na Oracle ARM. Próby w przeglądarce używały danych syntetycznych oraz dołączonego pliku Natural Earth. Seria 05 czeka na niezależny przegląd. Po dopuszczeniu następna jest seria 06 o legendzie i dopasowaniu obszarów.
 
+Niezależny przegląd (`ae3ff332ac9915d94b7dc63b0f682a48831968b5`) wstrzymał serię 05 w stanie `2a3e081efb47cf345da754ca219b15e65c1ccd5f`. Zapis zatwierdzenia mógł się udać, po czym powtórny odczyt zwracał błąd. Odpowiedź korzysta teraz ze sprawdzonej wersji i wartości zapisanych w tej samej transakcji co zdarzenie audytu. Test lokalnego API potwierdził jeden zapis i zgodność odpowiedzi z późniejszym odczytem. Osobny odczyt nadal odrzuca zmienione bajty. Na hoście ARM przeszło 21 testów, sprawdzenie typów i budowa aplikacji. Próba w rozmiarze telefonu potwierdziła zachowanie potwierdzenia po przerwie w odczycie listy. Poprawiona seria czeka na niezależny przegląd r2.
+
 ## Serie
 
 ### 01. Spójność historii obserwowanych źródeł
