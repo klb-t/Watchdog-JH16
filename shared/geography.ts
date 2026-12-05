@@ -121,10 +121,10 @@ export function regionColorScale(document: DatasetDocument, spec: FigureSpec, co
   if (breaks.some((v, i) => !Number.isFinite(v) || i > 0 && v <= breaks[i - 1])) throw new WorkbenchInputError('Color classes cannot be distinguished at this numeric precision. Choose explicit class boundaries or a palette with fewer classes.');
   const index = (value: number) => breaks.filter(boundary => value >= boundary).length;
   const color = (value: number) => colors[!manual && min === max ? Math.floor(colors.length / 2) : index(value)];
-  const fmt = (v: number) => String(Number(v.toPrecision(6)));
-  const legend = !manual && !values.length ? [] : !manual && min === max ? [{ color: colors[Math.floor(colors.length / 2)], label: `All numeric source values = ${fmt(min!)}` }]
-    : colors.map((c, i) => ({ color: c, label: manual ? i === 0 ? `< ${fmt(breaks[0])}` : i === colors.length - 1 ? `≥ ${fmt(breaks[i - 1])}` : `${fmt(breaks[i - 1])} ≤ value < ${fmt(breaks[i])}`
-      : `${fmt(i === 0 ? min! : breaks[i - 1])} ≤ value ${i === colors.length - 1 ? '≤' : '<'} ${fmt(i === colors.length - 1 ? max! : breaks[i])}` }));
+  // Number interpolation uses the shortest decimal that round-trips to the classified boundary.
+  const legend = !manual && !values.length ? [] : !manual && min === max ? [{ color: colors[Math.floor(colors.length / 2)], label: `All numeric source values = ${min}` }]
+    : colors.map((c, i) => ({ color: c, label: manual ? i === 0 ? `< ${breaks[0]}` : i === colors.length - 1 ? `≥ ${breaks[i - 1]}` : `${breaks[i - 1]} ≤ value < ${breaks[i]}`
+      : `${i === 0 ? min : breaks[i - 1]} ≤ value ${i === colors.length - 1 ? '≤' : '<'} ${i === colors.length - 1 ? max : breaks[i]}` }));
   return { min, max, breaks, color, legend };
 }
 export function geometryBounds(features: RegionFeature[]): [number, number, number, number] {

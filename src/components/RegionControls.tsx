@@ -60,12 +60,19 @@ export function RegionInspector({ record, spec, profile, geometry, inspectedId, 
   onInspect: (row: DatasetRecord['document']['rows'][number]) => void; onSelect: (id: string) => void;
 }) {
   const { t } = useUiText(text), wt = useWorkbenchText();
+  const [rowQuery, setRowQuery] = useState('');
   if (!geometry) return null;
   let report: ReturnType<typeof regionJoinReport>;
   try { checkFigureProfile(spec, profile); checkFigureBindings(spec, record.document); checkGeographyBinding(spec, geometry); report = regionJoinReport(record.document, spec, geometry.document); } catch { return null; }
+  const rowNeedle = rowQuery.toLowerCase();
+  const hasUnmatchedRows = report.panels.some(panel => panel.unmatched.length > 0);
+  const diagnosticPanels = report.panels.map(panel => ({
+    panel,
+    visibleUnmatched: rowNeedle ? panel.unmatched.filter(row => row.rowId.toLowerCase().includes(rowNeedle)) : panel.unmatched,
+  }));
   const feature = geometry.document.features.find(f => f.id === inspectedId);
   const rows = new Map(record.document.rows.map(r => [r.id, r]));
-  const rowButton = (id: string) => <button className="field-button" key={id} onClick={() => onInspect(rows.get(id)!)}>{t('inspect_source', { id })}</button>;
+  const rowButton = (id: string) => <button type="button" className="field-button max-w-full whitespace-pre-wrap [overflow-wrap:anywhere]" key={id} onClick={() => onInspect(rows.get(id)!)}>{t('inspect_source', { id })}</button>;
   const facetLabel = (facet: unknown) => `${spec.channels.facet}: ${facet ?? t('facet_missing')}`;
   // The report's reasons are exported in English; the page words the two known reasons in the reader's language.
   const reason = (row: { region: string | number | null; reason: string }) =>
@@ -81,11 +88,33 @@ export function RegionInspector({ record, spec, profile, geometry, inspectedId, 
       </div>; })}
     </div>}
     <details><summary>{t('diagnostics', { count: report.panels.length })}</summary>
-      {report.panels.map((panel, i) => <div className="mt-3" key={i}><h3 className="font-semibold break-words">{spec.channels.facet ? facetLabel(panel.facet) : t('current_frame')}</h3>
-        <p className="text-sm">{t('diagnostic_counts', { numeric: panel.regions.filter(r => r.state === 'value').length, missing: panel.regions.filter(r => r.state === 'missing').length,
-          none: panel.regions.filter(r => r.state === 'no_observation').length, ambiguous: panel.regions.filter(r => r.state === 'ambiguous').length, unmatched: panel.unmatched.length })}</p>
-        {panel.unmatched.map(row => <div className="text-sm mt-2 break-words" key={row.rowId}>{reason(row)} · {rowButton(row.rowId)}</div>)}
-      </div>)}
+      {hasUnmatchedRows && <div className="my-2 flex flex-wrap items-end gap-2">
+        <label className="field-control min-w-0">
+          {t('unmatched_search_label')}
+          <input type="search" value={rowQuery} onChange={event => setRowQuery(event.target.value)} />
+        </label>
+        {rowQuery && <button type="button" className="field-button" onClick={() => setRowQuery('')}>{t('unmatched_search_clear')}</button>}
+      </div>}
+      {hasUnmatchedRows && rowNeedle && !diagnosticPanels.some(({ visibleUnmatched }) => visibleUnmatched.length > 0) &&
+        <p role="status" className="text-sm">{t('unmatched_search_no_match')}</p>}
+      {diagnosticPanels.map(({ panel, visibleUnmatched }, i) => {
+        const ambiguous = panel.regions.filter(region => region.state === 'ambiguous');
+        return <div className="mt-3" key={i}>
+          <h3 className="font-semibold break-words">{spec.channels.facet ? facetLabel(panel.facet) : t('current_frame')}</h3>
+          <p className="text-sm">{t('diagnostic_counts', { numeric: panel.regions.filter(r => r.state === 'value').length, missing: panel.regions.filter(r => r.state === 'missing').length,
+            none: panel.regions.filter(r => r.state === 'no_observation').length, ambiguous: ambiguous.length, unmatched: panel.unmatched.length })}</p>
+          {ambiguous.length > 0 && <>
+            <h4 className="mt-2 text-sm font-medium">{t('ambiguous_features')}</h4>
+            <ul className="space-y-2" role="list">
+              {ambiguous.map(region => <li key={region.featureId} className="text-sm">
+                <p className="whitespace-pre-wrap [overflow-wrap:anywhere]">{t('feature_identifier', { id: region.featureId })}</p>
+                <div className="flex flex-wrap gap-2 mt-1">{region.rowIds.map(rowButton)}</div>
+              </li>)}
+            </ul>
+          </>}
+          {visibleUnmatched.map(row => <div className="text-sm mt-2 break-words" key={row.rowId}>{reason(row)} · {rowButton(row.rowId)}</div>)}
+        </div>;
+      })}
     </details>
   </section>;
 }

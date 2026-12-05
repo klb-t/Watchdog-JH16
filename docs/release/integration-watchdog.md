@@ -32,6 +32,10 @@ Seria 05 łączy przygotowanie importu granic, wyszukiwanie w wybranej wersji, w
 
 Niezależny przegląd (`ae3ff332ac9915d94b7dc63b0f682a48831968b5`) wstrzymał serię 05 w stanie `2a3e081efb47cf345da754ca219b15e65c1ccd5f`. Zapis zatwierdzenia mógł się udać, po czym powtórny odczyt zwracał błąd. Odpowiedź korzysta teraz ze sprawdzonej wersji i wartości zapisanych w tej samej transakcji co zdarzenie audytu. Test lokalnego API potwierdził jeden zapis i zgodność odpowiedzi z późniejszym odczytem. Osobny odczyt nadal odrzuca zmienione bajty. Na hoście ARM przeszło 21 testów, sprawdzenie typów i budowa aplikacji. Próba w rozmiarze telefonu potwierdziła zachowanie potwierdzenia po przerwie w odczycie listy. Poprawiona seria czeka na niezależny przegląd r2.
 
+Niezależny przegląd r2 (`c20c7852842393f918094e42091dcaf8f7380036`) dopuścił serię 05 w stanie `365715b0aaee194ca6ba72d696bf33c82193fc7c`. Lokalny `main` został przesunięty do tego commitu, a SHA przekazano Ops przed skanowaniem koordynatora.
+
+Seria 06 zachowuje precyzję progów w legendzie, pokazuje wiersze przypisane do tego samego obszaru i pozwala wyszukać niedopasowane wiersze po identyfikatorze. Na hoście Oracle ARM przeszło 27 testów geografii i granic, sprawdzenie typów oraz budowa aplikacji. Próba w rozmiarze telefonu objęła zmianę podziału z dat na języki, odczyt dokładnych wierszy i sprawdzenie, że te czynności nie zmieniają zapisanych danych ani zaznaczenia na mapie. Testy korzystały z danych syntetycznych oraz dołączonego pliku Natural Earth. Seria czeka na niezależny przegląd. Po dopuszczeniu następna jest seria 07 o wierności importu CSV i TSV.
+
 ## Serie
 
 ### 01. Spójność historii obserwowanych źródeł

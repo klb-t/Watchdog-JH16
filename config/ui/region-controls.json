@@ -37,8 +37,13 @@
       "diagnostics": "Diagnostyka złączeń · panele: {count}",
       "current_frame": "Bieżąca klatka",
       "diagnostic_counts": "z wartością liczbową: {numeric} · brak wartości: {missing} · bez obserwacji: {none} · niejednoznaczne: {ambiguous} · niedopasowane wiersze: {unmatched}",
+      "ambiguous_features": "Regiony z wieloma obserwacjami",
+      "feature_identifier": "Identyfikator regionu: {id}",
       "unmatched_missing": "Brak identyfikatora regionu",
       "unmatched_no_match": "Brak dokładnie pasującej geometrii dla {region}",
+      "unmatched_search_label": "Szukaj w niedopasowanych wierszach po ID",
+      "unmatched_search_clear": "Wyczyść wyszukiwanie",
+      "unmatched_search_no_match": "Żaden niedopasowany wiersz nie ma pasującego ID.",
       "error_break_not_finite": "Każda granica klasy musi być jawnie podaną skończoną liczbą."
     },
     "en": {
@@ -76,8 +81,13 @@
       "diagnostics": "Join diagnostics · {count} panels",
       "current_frame": "Current frame",
       "diagnostic_counts": "{numeric} numeric · {missing} missing value · {none} no observation · {ambiguous} ambiguous · {unmatched} unmatched rows",
+      "ambiguous_features": "Regions with multiple observations",
+      "feature_identifier": "Region ID: {id}",
       "unmatched_missing": "Missing region identifier",
       "unmatched_no_match": "No exact geometry match for {region}",
+      "unmatched_search_label": "Find unmatched rows by ID",
+      "unmatched_search_clear": "Clear row search",
+      "unmatched_search_no_match": "No unmatched row IDs match your search.",
       "error_break_not_finite": "Every class boundary must be an explicit finite number."
     }
   }
