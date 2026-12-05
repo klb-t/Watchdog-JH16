@@ -42,6 +42,60 @@ function referenceHash(id: string, value: FixtureValue) {
   return canonicalHash({ id, provider: 'pubchem', kind: 'properties', value });
 }
 
+async function watchEndpoint(t: TestContext, repo: AutomationRepository) {
+  const app = express();
+  app.use(express.json(), (req, _res, next) => {
+    req.principal = { id: owner, roles: ['responder'], email: null, identityProvenance: 'fixture' };
+    next();
+  });
+  app.use('/api/memory', buildMemoryRouter(repo));
+  app.use(errorHandler);
+  const server = app.listen(0, '127.0.0.1');
+  t.after(() => new Promise<void>(resolve => server.close(() => resolve())));
+  await new Promise<void>((resolve, reject) => {
+    server.once('listening', resolve);
+    server.once('error', reject);
+  });
+  const address = server.address();
+  assert.ok(address && typeof address !== 'string');
+  return `http://127.0.0.1:${address.port}/api/memory/watches`;
+}
+
+test('subscribing from an older history starts at the latest observation in the validated context', async t => {
+  const { db, repo } = harness(t);
+  const start = await sourceSnapshot(db, repo, { fixture: 'Previously opened history' }, { url });
+  const { contextHash } = repo.history.contextAt(start.id, start.sequence);
+  await inconsistentSourceObservation(db, repo, start, 'Older inconsistent observation', '{"fixture":"Mismatched value"}');
+  const latest = await sourceSnapshot(db, repo, { fixture: 'Latest before subscribing' }, { url });
+  const otherUrl = `${url}-other`;
+  const other = await sourceSnapshot(db, repo, { fixture: 'Different context' }, { url: otherUrl });
+  const endpoint = await watchEndpoint(t, repo);
+  const subscribeAt = (hash: string) => fetch(endpoint, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ substanceId: start.id, anchor: start.sequence, contextHash: hash }),
+  });
+  const otherHash = repo.history.contextAt(other.id, other.sequence).contextHash;
+  assert.equal((await subscribeAt(otherHash)).status, 409);
+  assert.deepEqual(repo.watches.list(owner), []);
+
+  const created = await subscribeAt(contextHash);
+  assert.equal(created.status, 201);
+  const { watch } = await created.json();
+  assert.equal(watch.contextAnchor, start.sequence);
+  assert.equal(watch.reviewedThrough, latest.sequence);
+  const readBatch = async () => {
+    const response = await fetch(`${endpoint}/${watch.id}`);
+    assert.equal(response.status, 200);
+    return response.json();
+  };
+  assert.deepEqual((await readBatch()).entries, []);
+
+  const next = await sourceSnapshot(db, repo, { fixture: 'First change after subscribing' }, { url });
+  assert.deepEqual((await readBatch()).entries.map((entry: { from: { sequence: number }; to: { sequence: number } }) =>
+    [entry.from.sequence, entry.to.sequence]), [[latest.sequence, next.sequence]]);
+});
+
 function expectedObservation(snapshot: Snapshot, value: FixtureValue) {
   const contentHash = referenceHash(snapshot.id, value);
   const sha256 = createHash('sha256')

@@ -49,6 +49,12 @@ export class ReferenceHistoryRepository {
   contextAt(id:string,anchor:number){
     const ctx=context(this.row(id,anchor));return {context:ctx,contextHash:canonicalHash(ctx)};
   }
+  /** Starting a watch uses the journal position of its validated context. */
+  latestSequence(ctx: SourceContext): number {
+    const row = this.db.prepare(`SELECT MAX(o.sequence) AS sequence ${joins} WHERE ${contextWhere}`)
+      .get(...contextValues(ctx)) as { sequence: number };
+    return row.sequence;
+  }
   private changeContext(id: string, anchor: number, after: number) {
     const ctx = context(this.row(id, anchor));
     if (canonicalHash(context(this.row(id, after))) !== canonicalHash(ctx)) {

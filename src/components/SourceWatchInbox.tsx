@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import type {SourceWatchSummary,SourceWatchBatch,SourceWatchProfile} from '../../shared/source_watch';
+import type {SourceWatch,SourceWatchSummary,SourceWatchBatch,SourceWatchProfile} from '../../shared/source_watch';
 import type {SourceComparison} from '../../shared/source_history';
 import type {CollectionProfile} from '../../shared/collection';
 import defaults from '../../config/source-watch-ui.json';
@@ -14,12 +14,13 @@ export function SourceWatchInbox({initialId=''}:{initialId?:string}){
   const [profile,setProfile]=useState<SourceWatchProfile|null>(null),[watches,setWatches]=useState<SourceWatchSummary[]>([]);
   const [collectionProfile,setCollectionProfile]=useState<CollectionProfile|null>(null);
   const [selected,setSelected]=useState(''),[batch,setBatch]=useState<SourceWatchBatch|null>(null),[comparison,setComparison]=useState<SourceComparison|null>(null);
-  const [busy,setBusy]=useState(false),[error,setError]=useState<unknown>(null);const generation=useRef(0),labels=(profile??defaults).labels;
+  const [busy,setBusy]=useState(false),[error,setError]=useState<unknown>(null);const generation=useRef(0);
   const [notice,setNotice]=useState<'readSaved'|'watchSaved'|null>(null);
   const [refreshErrors,setRefreshErrors]=useState<('batchUnavailable'|'summaryUnavailable')[]>([]);
   const {lang,errorText}=useUiText(text),h=useSourceHistoryText();
   /** Watch-profile labels are hashed server configuration (config/source-watch-ui.json); only their display is translated. */
-  const L=(key:keyof typeof labels)=>configText(text,lang,'pl',`label_${key.replace(/[A-Z]/g,c=>`_${c.toLowerCase()}`)}`,labels[key]);
+  const L=(key:keyof typeof defaults.labels)=>configText(text,lang,'pl',`label_${key.replace(/[A-Z]/g,c=>`_${c.toLowerCase()}`)}`,profile?.labels[key]??defaults.labels[key]);
+  const selectedWatch=batch?.watch??watches.find(watch=>watch.id===selected);
   const purpose=(id:string)=>h.purpose(id,collectionProfile?.purposes[id as keyof CollectionProfile['purposes']]?.label);
   async function request<T>(work:(isCurrent:()=>boolean)=>Promise<T>,apply?:(value:T)=>void){
     const token=++generation.current;
@@ -55,13 +56,15 @@ export function SourceWatchInbox({initialId=''}:{initialId?:string}){
     void request(()=>readBatch(id),setBatch);
   }
   function update(kind:'read'|'enabled'){
-    if(!batch)return;
-    const id=batch.watch.id,body=kind==='read'?{revision:batch.watch.revision,through:batch.through}:{revision:batch.watch.revision,enabled:!batch.watch.enabled};
+    const watch=kind==='read'?batch?.watch:selectedWatch;
+    if(!watch||(kind==='read'&&!batch))return;
+    const id=watch.id,body=kind==='read'?{revision:watch.revision,through:batch?.through}:{revision:watch.revision,enabled:!watch.enabled};
     setComparison(null);
     void request(async isCurrent=>{
-      await api(`/api/memory/watches/${encodeURIComponent(id)}/${kind}`,body);
+      const saved=await api<{watch:SourceWatch}>(`/api/memory/watches/${encodeURIComponent(id)}/${kind}`,body);
       if (!isCurrent()) return;
       setBatch(null);
+      setWatches(previous=>previous.map(row=>row.id===id?{...row,...saved.watch}:row));
       setNotice(kind === 'read' ? 'readSaved' : 'watchSaved');
 
       const reportRefreshError = (key: 'batchUnavailable' | 'summaryUnavailable') => {
@@ -91,10 +94,12 @@ export function SourceWatchInbox({initialId=''}:{initialId?:string}){
         <option value="">{L('choose')}</option>{watches.map(w=><option key={w.id} value={w.id}>{w.substanceName} · {w.context.provider} · {w.context.kind} · {purpose(w.context.collection?.purpose??'unspecified')} · {w.contextHash.slice(0,8)} · {w.changesSinceReview} · {w.enabled?L('active'):L('paused')}</option>)}
       </select></label>
       {selected&&!batch&&!busy&&<button className="underline text-sm" onClick={()=>open(selected)}>{L('openInbox')}</button>}</>}
-    {batch&&<div className="space-y-3">
-      <div className="flex flex-wrap gap-3 items-center"><b>{batch.watch.substanceName}</b><span>{batch.watch.enabled?L('active'):L('paused')}</span>
-        <button className="underline text-sm" disabled={busy} onClick={()=>update('enabled')}>{batch.watch.enabled?L('pause'):L('resume')}</button></div>
+    {selectedWatch&&<div className="space-y-3">
+      <div className="flex flex-wrap gap-3 items-center"><b>{selectedWatch.substanceName}</b><span>{selectedWatch.enabled?L('active'):L('paused')}</span>
+        <button className="underline text-sm" disabled={busy} onClick={()=>update('enabled')}>{selectedWatch.enabled?L('pause'):L('resume')}</button></div>
       <p className="text-xs">{L('pauseMeaning')}</p>
+    </div>}
+    {batch&&<div className="space-y-3">
       <details><summary className="text-sm">{L('details')}</summary><pre className="text-xs whitespace-pre-wrap break-all">{JSON.stringify({watch:batch.watch,
         profileHash:profile?.contentHash,through:batch.through,latestSequence:batch.latestSequence,hasMore:batch.hasMore},null,2)}</pre></details>
       {batch.watch.enabled&&<>

@@ -228,7 +228,7 @@ test('source watch inbox keeps healthy changes selectable after a retained detai
   const repo = new AutomationRepository(db, new LocalFileSystemStore(STORE_PATH));
   const healthySource = { cid: 999999982, name: 'Źródło testowe ze zmianami', url: `${baseUrl}/fixture/healthy` };
   const brokenSource = { cid: 999999981, name: 'Źródło testowe z uszkodzonym zapisem', url: `${baseUrl}/fixture/damaged` };
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'pl-PL', serviceWorkers: 'block' });
   try {
     await context.route('**/*', route =>
       new URL(route.request().url()).origin === baseUrl ? route.continue() : route.abort());
@@ -262,6 +262,23 @@ test('source watch inbox keeps healthy changes selectable after a retained detai
     await heading.evaluate(el => el.scrollIntoView({ block: 'start' }));
     await mobile.screenshot({ path: 'test-artifacts/source-watch-unavailable-mobile.png' });
 
+    const endpoint = `${baseUrl}/api/memory/watches/${broken.watch.id}`;
+    const toggle = async (label: string, enabled: boolean) => {
+      const saved = mobile.waitForResponse(r => r.url() === `${endpoint}/enabled` && r.request().method() === 'POST');
+      const failed = mobile.waitForResponse(r => r.url() === endpoint && r.request().method() === 'GET');
+      await inbox.getByRole('button', { name: label, exact: true }).click();
+      assert.equal((await saved).status(), 200);
+      assert.equal((await failed).status(), 409);
+      await inbox.getByRole('status').filter({ hasText: 'Zapisano stan obserwowania.' }).waitFor();
+      await error.waitFor();
+      const current = repo.watches.get('local-user', broken.watch.id);
+      assert.equal(current.enabled, enabled);
+      assert.equal(current.reviewedThrough, broken.watch.reviewedThrough);
+    };
+    await toggle('Wstrzymaj obserwowanie', false);
+    await inbox.getByRole('button', { name: 'Wznów obserwowanie', exact: true }).evaluate(el => el.scrollIntoView({ block: 'center' }));
+    await mobile.screenshot({ path: 'test-artifacts/source-watch-paused-unavailable-mobile.png' });
+    await toggle('Wznów obserwowanie', true);
     await selector.selectOption(healthy.watch.id);
     await inbox.getByText('Nowe zmiany treści: 2 · Nowe powiązane sprawdzenia: 2', { exact: true }).waitFor();
     assert.equal(await error.count(), 0);
@@ -269,7 +286,7 @@ test('source watch inbox keeps healthy changes selectable after a retained detai
     assert.equal(await compare.count(), 2);
     await compare.first().evaluate(el => el.scrollIntoView({ block: 'center' }));
     await mobile.screenshot({ path: 'test-artifacts/source-watch-available-mobile.png' });
-    assert.deepEqual(repo.watches.get('local-user', broken.watch.id), broken.watch);
+    assert.equal(repo.watches.get('local-user', broken.watch.id).revision, broken.watch.revision + 2);
     assert.deepEqual(repo.watches.get('local-user', healthy.watch.id), healthy.watch);
   } finally {
     db.close();
@@ -283,7 +300,7 @@ test('source watch inbox shows the saved read when the next batch fails verifica
   const repo = new AutomationRepository(db, new LocalFileSystemStore(STORE_PATH));
   const watched = { cid: 999999983, name: 'Źródło testowe z następną partią', url: `${baseUrl}/fixture/next-batch` };
   const healthy = { cid: 999999984, name: 'Drugie źródło testowe', url: `${baseUrl}/fixture/other-watch` };
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'pl-PL', serviceWorkers: 'block' });
   try {
     await context.route('**/*', route =>
       new URL(route.request().url()).origin === baseUrl ? route.continue() : route.abort());

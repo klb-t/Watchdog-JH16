@@ -31,13 +31,13 @@ export class SourceWatchRepository {
   }
   subscribe(owner:string,substanceId:string,anchor:number,expectedContextHash:string,maxWatches:number):SourceWatch{
     return this.db.transaction(()=>{
-      const {contextHash}=this.history.contextAt(substanceId,anchor);
+      const {context,contextHash}=this.history.contextAt(substanceId,anchor);
       if(contextHash!==expectedContextHash)throw new SourceHistoryError('Source context changed; reload before watching');
       const existing=this.db.prepare('SELECT * FROM source_watches WHERE owner_principal_id=? AND context_hash=? ORDER BY created_at,id LIMIT 1').get(owner,contextHash);
       if(existing)return this.decode(existing);
       const count=this.db.prepare('SELECT COUNT(*) AS n FROM source_watches WHERE owner_principal_id=?').get(owner) as any;
       if(count.n>=maxWatches)throw new SourceHistoryError('Source watch limit reached');
-      const through=this.history.changes(substanceId,anchor,anchor,1).latestSequence,id=randomUUID(),now=new Date().toISOString();
+      const through=this.history.latestSequence(context),id=randomUUID(),now=new Date().toISOString();
       this.db.prepare('INSERT INTO source_watches VALUES (?,?,?,?,?,1,?,1,?,?)').run(id,owner,anchor,contextHash,SOURCE_WATCH_RULE,through,now,now);
       new AuditRepository(this.db).append(owner,'source_watch.subscribe','source_watch',id,'source-watch',{contextHash,through,rule:SOURCE_WATCH_RULE});
       return this.get(owner,id);
