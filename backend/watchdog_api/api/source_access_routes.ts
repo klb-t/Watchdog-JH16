@@ -8,6 +8,7 @@ import {tracer} from '../utils/tracer';
 
 export function buildSourceAccessRouter(service:SourceAccessService){
   const router=Router(),hash=z.string().regex(/^[a-f0-9]{64}$/);
+  const historyQuery = z.object({ historyCursor: z.string().uuid().optional(), draftCursor: z.string().uuid().optional() });
   router.use(requireCapability('provider.view'),sameOriginMutation);
   router.use((_req,res,next)=>{res.setHeader('Cache-Control','no-store');next();});
   const route=(fn:(req:Request,res:Response)=>unknown)=>(req:Request,res:Response,next:NextFunction)=>{
@@ -22,8 +23,11 @@ export function buildSourceAccessRouter(service:SourceAccessService){
     res.status(201).json({source:service.repo.addCandidate(req.principal!.id,input,service.profile.limits.customSources)});
   }));
   router.get('/:id/history',route((req,res)=>{
-    service.snapshot(req.principal!.id,req.params.id);
-    res.json(service.repo.history(req.principal!.id,req.params.id,service.profile.limits.history));
+    const owner = req.principal!.id, sourceId = req.params.id;
+    service.snapshot(owner, sourceId);
+    const cursors = historyQuery.safeParse(req.query);
+    if (!cursors.success) throw new SourceAccessError('Invalid source history cursor', 400);
+    res.json(service.repo.history(owner, sourceId, service.profile.limits.history, cursors.data));
   }));
   router.post('/:id/assessments',requireCapability('run.create'),route((req,res)=>{
     const b=z.object({sourceHash:hash,previousId:z.string().uuid().nullable(),decision:AccessDecisionSchema}).strict().parse(req.body);

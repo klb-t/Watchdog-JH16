@@ -23,6 +23,11 @@
       "label_access_filter": "Stan oceny",
       "label_all": "Wszystkie",
       "label_refresh": "Odśwież",
+      "overview_loading": "Wczytywanie przeglądu źródeł…",
+      "overview_load_failed": "Nie udało się wczytać przeglądu źródeł. {reason}",
+      "overview_retry": "Spróbuj ponownie wczytać przegląd",
+      "overview_empty": "Katalog nie zawiera źródeł.",
+      "overview_source_removed": "Źródło „{source}” nie jest już dostępne w katalogu.",
       "label_export": "Pobierz przegląd JSON",
       "label_empty": "Brak pasujących źródeł.",
       "label_source": "Źródło",
@@ -105,7 +110,11 @@
       "acq_not_implemented": "Adapter do dodania",
       "commercial_undecided": "Nierozstrzygnięty / do wyjaśnienia",
       "commercial_noncommercial": "Niekomercyjny",
-      "commercial_commercial": "Komercyjny"
+      "commercial_commercial": "Komercyjny",
+      "load_more_assessments": "Wczytaj starsze oceny",
+      "load_more_drafts": "Wczytaj starsze szkice",
+      "retry_history": "Spróbuj ponownie wczytać historię",
+      "page_load_failed": "Nie udało się wczytać strony historii. {reason}"
     },
     "en": {
       "label_title": "Data and access catalog",
@@ -128,6 +137,11 @@
       "label_access_filter": "Assessment state",
       "label_all": "All",
       "label_refresh": "Refresh",
+      "overview_loading": "Loading source overview…",
+      "overview_load_failed": "Could not load the source overview. {reason}",
+      "overview_retry": "Retry loading the overview",
+      "overview_empty": "The catalog contains no sources.",
+      "overview_source_removed": "The source “{source}” is no longer in the catalog.",
       "label_export": "Download overview JSON",
       "label_empty": "No matching sources.",
       "label_source": "Source",
@@ -210,7 +224,11 @@
       "acq_not_implemented": "Adapter to be added",
       "commercial_undecided": "Undecided / to be clarified",
       "commercial_noncommercial": "Non-commercial",
-      "commercial_commercial": "Commercial"
+      "commercial_commercial": "Commercial",
+      "load_more_assessments": "Load older assessments",
+      "load_more_drafts": "Load older drafts",
+      "retry_history": "Retry loading history",
+      "page_load_failed": "Could not load the history page. {reason}"
     }
   }
 }

@@ -31,10 +31,39 @@ export class SourceAccessRepository {
     const row=this.db.prepare('SELECT * FROM source_access_revisions WHERE owner_principal_id=? AND source_id=? ORDER BY sequence DESC LIMIT 1').get(owner,sourceId);
     return row?this.decode(row):null;
   }
-  history(owner:string,sourceId:string,limit:number){
-    const history=this.db.prepare('SELECT * FROM source_access_revisions WHERE owner_principal_id=? AND source_id=? ORDER BY sequence DESC LIMIT ?').all(owner,sourceId,limit+1);
-    const drafts=this.db.prepare('SELECT * FROM source_access_drafts WHERE owner_principal_id=? AND source_id=? ORDER BY created_at DESC,id DESC LIMIT ?').all(owner,sourceId,limit+1);
-    return {history:history.slice(0,limit).map(r=>this.decode<AccessRevision>(r)),drafts:drafts.slice(0,limit).map(r=>this.decode<AccessRequestDraft>(r)),moreHistory:history.length>limit,moreDrafts:drafts.length>limit};
+  history(owner: string, sourceId: string, limit: number, cursors: {historyCursor?: string; draftCursor?: string} = {}) {
+    return this.db.transaction(() => {
+      const scope = [owner, sourceId];
+      const revisionAnchor = cursors.historyCursor === undefined ? undefined : this.db.prepare(
+        'SELECT sequence FROM source_access_revisions WHERE owner_principal_id=? AND source_id=? AND id=?'
+      ).get(...scope, cursors.historyCursor) as {sequence: number} | undefined;
+      const draftAnchor = cursors.draftCursor === undefined ? undefined : this.db.prepare(
+        'SELECT created_at, id FROM source_access_drafts WHERE owner_principal_id=? AND source_id=? AND id=?'
+      ).get(...scope, cursors.draftCursor) as {created_at: string; id: string} | undefined;
+      if ((cursors.historyCursor !== undefined && !revisionAnchor) || (cursors.draftCursor !== undefined && !draftAnchor)) {
+        throw new SourceAccessError('Invalid source history cursor', 400);
+      }
+
+      const revisionRows = this.db.prepare(`
+        SELECT * FROM source_access_revisions WHERE owner_principal_id=? AND source_id=?
+        ${revisionAnchor ? 'AND sequence < ?' : ''}
+        ORDER BY sequence DESC LIMIT ?
+      `).all(...scope, ...(revisionAnchor ? [revisionAnchor.sequence] : []), limit + 1);
+      const draftRows = this.db.prepare(`
+        SELECT * FROM source_access_drafts WHERE owner_principal_id=? AND source_id=?
+        ${draftAnchor ? 'AND (created_at, id) < (?, ?)' : ''}
+        ORDER BY created_at DESC, id DESC LIMIT ?
+      `).all(...scope, ...(draftAnchor ? [draftAnchor.created_at, draftAnchor.id] : []), limit + 1);
+      const history = revisionRows.slice(0, limit).map(row => this.decode<AccessRevision>(row));
+      const drafts = draftRows.slice(0, limit).map(row => this.decode<AccessRequestDraft>(row));
+      const moreHistory = revisionRows.length > limit;
+      const moreDrafts = draftRows.length > limit;
+      return {
+        history, drafts, moreHistory, moreDrafts,
+        nextHistoryCursor: moreHistory ? history[history.length - 1].id : null,
+        nextDraftCursor: moreDrafts ? drafts[drafts.length - 1].id : null,
+      };
+    })();
   }
   decide(owner:string,source:SourceSnapshot,expectedSourceHash:string,previousId:string|null,input:unknown,now=new Date()):AccessRevision{
     const decision=AccessDecisionSchema.parse(input),sourceHash=canonicalHash(source);

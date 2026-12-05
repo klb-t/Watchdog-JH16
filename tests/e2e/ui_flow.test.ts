@@ -371,7 +371,7 @@ test('source watch inbox shows the saved read when the next batch fails verifica
 test('E3.12: source catalog filters forums, persists access history and exports unsent requests without enabling adapters',async()=>{
   const errors:string[]=[];const onError=(e:Error)=>errors.push(e.message);page.on('pageerror',onError);
   try{
-    await page.goto(`${baseUrl}/source-access`);await page.locator('[data-testid="source-access-page"]').waitFor();
+    await page.goto(`${baseUrl}/source-access`);await page.locator('[data-testid="source-stat-total"]').waitFor();
     assert.equal(await page.locator('[data-testid="source-stat-total"]').textContent(),'34');
     assert.equal(await page.locator('[data-testid="source-stat-implemented"]').textContent(),'5');
     await page.getByLabel('Rodzina źródeł',{exact:true}).first().selectOption('community');
@@ -396,6 +396,14 @@ test('E3.12: source catalog filters forums, persists access history and exports 
     assert.equal(await page.getByLabel('Nowy status',{exact:true}).inputValue(),'permission_needed');
     const overview=await (await fetch(`${baseUrl}/api/source-access`)).json(),reddit=overview.rows.find((r:any)=>r.source.entry.id==='reddit');
     assert.equal(reddit.acquisition,'not_implemented');assert.equal(reddit.draftCount,1);assert.equal(overview.stats.access.requested,0);
+    const sourceDetail=page.getByTestId('source-detail');
+    const historyLabel=page.getByText('Historia ocen i szkiców',{exact:true});
+    const history=sourceDetail.locator('details').filter({has:historyLabel});
+    await sourceDetail.getByText('Historia ocen i szkiców',{exact:true}).click();
+    await history.getByText('fictional-review-only',{exact:true}).waitFor();
+    await history.getByRole('button',{name:'Pobierz tekst prośby',exact:true}).waitFor();
+    await history.scrollIntoViewIfNeeded();
+    await page.screenshot({path:'test-artifacts/source-access-history-mobile.png'});
     await page.getByRole('button',{name:'Zamknij',exact:true}).click();
     await page.locator('summary').filter({hasText:'Dodaj własne źródło'}).click();
     await page.getByLabel('Nazwa źródła',{exact:true}).fill('FICTIONAL new forum');await page.getByLabel('Oficjalna strona HTTPS',{exact:true}).fill('https://fictional.example/forum');await page.getByLabel('Zakres i uwagi',{exact:true}).fill('FICTIONAL source with no live collection.');

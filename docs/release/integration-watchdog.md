@@ -16,7 +16,9 @@ Przegląd r2 wstrzymał `b818e54b8319aeb3475165715d3421c9dbe9a5f7`, ponieważ w�
 
 Gałąź `integracja/watchdog-1203-c4-public-base` przenosi te trzy wcześniejsze commity na aktualny publiczny `main` `b3642846e02494abffed61694193adc059373aa0` i dodaje poprawkę do przeglądu r3. Wcześniejsze gałęzie zachowują oryginalną historię serii. Rozwiązanie konfliktów w widoku zachowuje polski i angielski zestaw tekstów z publicznej wersji.
 
-Po dopuszczeniu serii 01 należy wznowić od serii 02. Jej zależność językowa `bdf66ef380a035ada913f3a1f431a2c115f604a9` jest już w publicznej bazie. Przed włączeniem serii trzeba zweryfikować dostęp do kontekstu konta w dwóch testach przeglądarkowych i uruchomić testy stronicowania oraz ponawiania odczytu.
+Niezależny przegląd r3 (`d65c1d6918815033dc93cd84b30a20aabd843ac3`) dopuścił serię 01 w stanie `47c30b185b6f7d50013783c3604f31c78eb7b6ca`. Lokalny `main` został przesunięty do tego commitu, a SHA przekazano Ops do skanowania przed publikacją.
+
+Seria 02 łączy osobne strony ocen i szkiców oraz ponawianie odczytu katalogu. Dwa testy przeglądarkowe uruchamiają stronę z dostawcą kontekstu konta dostępnym na tej bazie. Przeszło 16 testów jednostkowych, integracyjnych i przeglądarkowych, sprawdzenie typów i budowa. Próba na lokalnym serwerze z bazą SQLite potwierdziła zapis oceny i niewysłanego szkicu, odczyt po przeładowaniu oraz pobranie tekstu na ekranie telefonu. Testy używały danych syntetycznych. Seria czeka na niezależny werdykt. Po ADMIT należy wznowić od serii 03.
 
 ## Serie
 
