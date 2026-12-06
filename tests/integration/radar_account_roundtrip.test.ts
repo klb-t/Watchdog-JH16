@@ -205,5 +205,5 @@ if (process.argv[2] === '--fixture') {
   test('disposable application', t => roundTrip(t, process.argv[3] === 'enabled'));
 } else {
   test('disabled Radar denies authenticated access before paper, evidence or blob reads', () => isolatedRun('disabled'));
-  test('the mounted Radar shows the account-specific wait and retries only on user action', () => isolatedRun('enabled'));
+  test('the mounted Radar shows its per-account concurrency wait and retries only on user action', () => isolatedRun('enabled'));
 }

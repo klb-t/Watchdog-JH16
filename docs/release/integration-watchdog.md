@@ -100,17 +100,19 @@ Seria korzysta z mapowania kolumn i jawnych znaczników braków z `283024f9c8455
 
 ### 09. Wznowienie i dostępność radaru replikacji
 
-Wyniki przeglądów dostępności i wznawiania wskazują te same commity. Potwierdzić werdykty przed zaliczeniem któregokolwiek jako ADMIT.
-
 Wersja do przeglądu odtwarza silnik, odczyt archiwum, migracje i ekran z prywatnej podstawy Radaru `0646cf817ea8cb09831eec262919b6eb4ac02955`. Stosuje ograniczenia i anulowanie żądań z `65d7e00ba942a26d820fd54d4a01d8ad4caa2022` oraz ekran z poprawkami przejścia dalej, dostępności i cofnięcia uprawnień. Radar jest domyślnie wyłączony. Zwykły odczyt korzysta wyłącznie z zapisanych odpowiedzi właściciela.
 
-Test przeglądarkowy na tej bazie korzysta z istniejących sesji kont i limitu równoczesnych odczytów Radaru. Sprawdza oddzielne odczyty dwóch kont, komunikat z czasem czekania i ponowienie po decyzji użytkownika. Odpowiedź limitera całego API jest objęta testem obsługi komunikatu w interfejsie. Próba od przeglądarki do limitera całego API wymaga jego obecności w aplikacji.
+Przeglądy wstrzymały `e20f5763ff5cf8096f70faaaa527125990e1b5c6` z dwóch powodów. Test aktualizacji bazy kont kończył się na sprawdzeniu listy migracji. Lista testu obejmuje teraz 052 i 053, dzięki czemu test sprawdza też zachowanie zapisanych danych, uprawnień i sesji. Z kolei próba `q-wd-radar-middleware-test` (`b8586a456cccb5ebd756fc533c22a14073510b00`) pozostaje poza zakresem dopuszczenia serii 09. Wróci do przeglądu po dołączeniu wspólnego limitu API i uruchomieniu źródłowej próby na tej warstwie.
 
-Zależności z kolejki obejmują `q-wd-radar-accessibility-review` (poza spisem), `q-wd-radar-followup-review` (poza spisem), `q-wd-radar-independent-review` (poza spisem).
+Osobny test `radar_account_roundtrip.test.ts` sprawdza istniejące sesje kont i limit równoczesnych odczytów Radaru. Obejmuje oddzielne odczyty dwóch kont, komunikat z czasem czekania i ponowienie po decyzji użytkownika. Test jednostkowy sprawdza tekst odpowiedzi wspólnego limitu API. Niezależny przegląd poprawionej serii jest kolejnym krokiem.
 
+Na devboksie przeszło 61 testów Radaru i 13 testów aktualizacji kont oraz migracji. Próby na danych syntetycznych objęły także rzeczywistą trasę Radaru w Chromium, zachowanie danych i uprawnień starszych kont oraz bezpieczne cofanie migracji.
+
+- `q-wd-radar-independent-review` — `0b2a5a345847422dc369c3e1b226576a21c9f4b4` (przegląd źródła)
 - `q-wd-radar-followup-contract` — `38e62ff2675448946acbd4dda6ccf9c65ae45623`
+- `q-wd-radar-followup-review` — `38e62ff2675448946acbd4dda6ccf9c65ae45623` (przegląd źródła)
 - `q-wd-radar-accessibility` — `85282945764a79761bb7dc6f35ffcd2b4cf19260`
-- `q-wd-radar-middleware-test` — `b8586a456cccb5ebd756fc533c22a14073510b00`
+- `q-wd-radar-accessibility-review` — `85282945764a79761bb7dc6f35ffcd2b4cf19260` (przegląd źródła)
 - `q-wd-radar-withdrawn-access` — `38ed95cf4938a6ecac72ee31b85b60ec6bd8aa1c`
 - `q-wd-radar-archive-cancel` — `e979118244ae18e10f54432d966cfc42c1e23423`
 
