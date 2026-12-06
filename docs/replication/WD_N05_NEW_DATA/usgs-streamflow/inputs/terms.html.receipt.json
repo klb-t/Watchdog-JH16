@@ -1,0 +1,11 @@
+{
+  "requested": "https://www.usgs.gov/faqs/are-usgs-reportspublications-copyrighted",
+  "start_utc": "2026-11-30T21:04:19.484038+00:00",
+  "status": 200,
+  "final_url": "https://www.usgs.gov/faqs/are-usgs-reportspublications-copyrighted",
+  "content_type": "text/html; charset=utf-8",
+  "bytes": 187891,
+  "sha256": "48a6a96ce1ba899ce1da6163563f5851d099965debdaa78f896c3cc6bad4a476",
+  "wall_seconds": 2.2832601219415665,
+  "cpu_seconds": 0.021344015000000008
+}

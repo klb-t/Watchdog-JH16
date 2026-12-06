@@ -1,0 +1,48 @@
+{
+  "series": {
+    "method_id": 63744,
+    "name": "USGS:01031500:00060:00003",
+    "no_data": -999999.0,
+    "qualifiers": [
+      {
+        "network": "NWIS",
+        "qualifierCode": "e",
+        "qualifierDescription": "Value has been estimated.",
+        "qualifierID": 0,
+        "vocabulary": "uv_rmk_cd"
+      },
+      {
+        "network": "NWIS",
+        "qualifierCode": "A",
+        "qualifierDescription": "Approved for publication -- Processing and review completed.",
+        "qualifierID": 1,
+        "vocabulary": "uv_rmk_cd"
+      }
+    ],
+    "site_name": "Piscataquis River near Dover-Foxcroft, Maine",
+    "source_rows": 8917,
+    "unit": "ft3/s",
+    "variable_id": 45807197
+  },
+  "sha256": {
+    "inputs/access-guide.html": "ffeaeb7fda1217fd5a46165c5d738738a4da5c0ed7087f491b60d3d853dc1fa3",
+    "inputs/access-guide.html.receipt.json": "d3a9eb7f11f22d1dfa5fb146c375f476dcb315ba848b69f790e6fd30a433804d",
+    "inputs/daily.json": "c02e63442adba1a3fca7bde56f9233b94571de4fe6c0e43d4c8d2a06b951af89",
+    "inputs/daily.json.receipt.json": "3c86eb9198d43b9ae83d2984b3961f06d71754198d89c08096223e965b191052",
+    "inputs/data-access.html": "aca5f196a06e3a34c36a1180d0de3c3968fa0da0e0014249f320ce12fb7f5def",
+    "inputs/data-access.html.receipt.json": "4729c620b33ff39a8cfa6502f366557435c1065cf3ec0765b9bfa304cd468ebe",
+    "inputs/free-release.html.receipt.json": "6c2e33afafc47f16ed73f158916e4f27fe588301dd9e6c80ffbd829d27ba3b20",
+    "inputs/free.html.receipt.json": "c7c9e8b998b7d4f6204dddd50560bad7d7ac8dae6fc42cfd2ea18e46a5e176d7",
+    "inputs/gauge-legacy.html.receipt.json": "ef257a8cc62bcd8a3ec6c8d6c9a33d3e3de1536f8078d3bb990a53bcfb6255f9",
+    "inputs/gauge.html.receipt.json": "807fb44a9c7b04d5e3b115ee42ab131b23d63babc5c2102ad69871fc2339e692",
+    "inputs/historical.pdf": "6f74896bdeb0842fcfe857b8678bc9d737d99556cdd767553b0832345265bf25",
+    "inputs/historical.pdf.receipt.json": "d47ecb722805fe73d4277b6233ed9674944744a633ab222f55511b89bb1e7dc2",
+    "inputs/method.pdf": "7f3362608e0822e290c2dde40d1bd69fd550d78704e509a22f6d3dd3dc305b2b",
+    "inputs/method.pdf.receipt.json": "78637b96bcc3f246d7ee2444a806027ae5a6386f94b07d37aaeba57f3e4e289d",
+    "inputs/terms.html": "48a6a96ce1ba899ce1da6163563f5851d099965debdaa78f896c3cc6bad4a476",
+    "inputs/terms.html.receipt.json": "df6d624b42cd505f4ce42e0d723b3f397a3d1d88fa0e1bfeec0f8166ae46d7e4",
+    "inputs/warehouse.html": "1cc582b7672a59b85459ff1d7d292856f1106e42e7dc5d27a5fd362589651016",
+    "inputs/warehouse.html.receipt.json": "4aa7e11834901de5f04e716cb8bf34f2dce6f73da22cea27eae405a47b31efcb",
+    "protocol.json": "22eb53b263a1e60620817c362d86e4e43e1565f15260f0587bdd9af5fe44f016"
+  }
+}

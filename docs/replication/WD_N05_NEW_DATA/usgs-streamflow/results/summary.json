@@ -1,0 +1,20 @@
+{
+  "series": "USGS:01031500:00060:00003",
+  "valid_seasons": 25,
+  "missing_seasons": 0,
+  "expected_days": 3781,
+  "usable_days": 3781,
+  "approved_estimated_days": 2226,
+  "earliest": {
+    "day_of_year": 76,
+    "dates": [
+      "2016-03-16"
+    ]
+  },
+  "latest": {
+    "day_of_year": 114,
+    "dates": [
+      "2007-04-24"
+    ]
+  }
+}

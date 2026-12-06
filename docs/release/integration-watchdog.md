@@ -154,7 +154,9 @@ Seria niezależna od pilotażu Radaru. Na bazę dopuszczonej 9-r2 przeniesiono d
 
 Serię przeniesiono na dopuszczoną bazę 12. Dołączono wyłącznie zmiany NOAA z zależności `q-wd-radar-noaa-temperature` (`cd598308036aaf226161ef7be8bacc5c2a82abc3`, `b0ad5d117812249318c6d965d633e902cfa16525`, `e54ca0f52da8ec586034860ffe9f79e97ed71d52`) i cztery wyniki poniżej. Zachowano oryginalne bajty plików NOAA, wraz z odstępami w przypiętej instrukcji źródłowej.
 
-Testy na zachowanych danych przeszły import i odczyt 540 wierszy w lokalnym API, podgląd trzech stacji oraz odczyt wpisów w archiwum. Testy API korzystają z obecnej bramki dostępu i limitu treści żądania. Eksport propozycji jest sprawdzany przez oczekiwaną odmowę, a mapę rysuje właściwy moduł podglądu. Konta, magazyn i próby zmienionych danych są testowe. Seria czeka na niezależny przegląd.
+Testy na zachowanych danych przeszły import i odczyt 540 wierszy w lokalnym API, podgląd trzech stacji oraz odczyt wpisów w archiwum. Testy API korzystają z obecnej bramki dostępu i limitu treści żądania. Eksport propozycji jest sprawdzany przez oczekiwaną odmowę, a mapę rysuje właściwy moduł podglądu. Konta, magazyn i próby zmienionych danych są testowe.
+
+Niezależny przegląd (`b86d0016ea1e9039a778b418ab2aa4392f748aa5`) dopuścił serię w stanie `4ed35b1b06e75eb19da6e3f7dc4067fb7d9c6b41`. Lokalny `main` został przesunięty do tego commitu. Przegląd odnotował błąd opisu pod legendą liczbową we wspólnym module mapy z wcześniejszej wersji.
 
 - `q-wd-noaa-workbench-import` — `95345ea860126368bbc29bee6ec5d357b2b75b00`
 - `q-wd-noaa-reference-evidence` — `79902f9b04031b86629db527ad5ac43b15fc48d2`
@@ -163,7 +165,9 @@ Testy na zachowanych danych przeszły import i odczyt 540 wierszy w lokalnym API
 
 ### 14. Dane przepływu USGS i odczyt pomiarów
 
-Zależności z kolejki obejmują `q-wd-radar-usgs-streamflow` (poza spisem).
+Seria dołącza zamrożony zbiór przepływów USGS z zadania `q-wd-radar-usgs-streamflow` (`8e7217b87ff7a28f73511d79b3b1648bfd981c7a`, `598ab2c8d1bbb53b39cc4105ad7a0bd95f82c6d3`, `65ad612357623764fa824f5a2a15bad4450f07e6`) oraz wyniki poniżej. Sprawdzono zgodność bajtów archiwum z gałęzią źródłową.
+
+Na devboksie przeszło 16 testów i sprawdzenie typów. Import lokalnego API zapisał 25 sezonów i 152 dni sezonu 2024 jako prywatne propozycje. Odczyt po dacie odnalazł oryginalny wpis z 29 lutego i sprawdził jego powiązanie z archiwum. Zmienione bajty powodowały odmowę odczytu. Próby API korzystały z obecnej bramki dostępu i podpisanych sesji. Konta, lokalna baza i uszkodzone kopie były syntetyczne. Seria czeka na niezależny przegląd. Następna seria dotyczy dojazdów ze spisu i geografii ACS.
 
 - `q-wd-usgs-season-evidence` — `6adb1ce8995485e834c2c71a249ec3dbe723a03f`
 - `q-wd-usgs-season-workbench` — `bab98d26cecd3d980275921afb90dff8abdc3874`

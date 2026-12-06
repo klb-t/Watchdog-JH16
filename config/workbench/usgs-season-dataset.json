@@ -1,0 +1,23 @@
+{
+  "dataset": {
+    "key": "usgs-piscataquis-seasonal-midpoints",
+    "name": "Winter–spring streamflow midpoints on the Piscataquis River",
+    "description": "One retained result per January–May season, with station-local dates and counts of expected, usable and approved estimated daily observations.",
+    "providerProfileId": "manual-table",
+    "measure": "First local date when cumulative daily discharge reaches half the seasonal total, and its one-based calendar day of year.",
+    "normalization": "none",
+    "languageMeaning": "unknown"
+  },
+  "license": "USGS-produced data are in the US public domain; credit USGS.",
+  "evidenceTier": "CURATED_SECONDARY",
+  "noUnavailableReason": "The archive reports a midpoint for this season and leaves the unavailable reason empty.",
+  "columns": [
+    { "key": "year", "label": "Season year", "type": "number", "unit": "year", "semanticType": "dimension", "description": "Calendar year of the station-local season." },
+    { "key": "expected_days", "label": "Expected days", "type": "number", "unit": "days", "semanticType": "count", "description": "Number of local calendar days in the registered season, including leap day when applicable." },
+    { "key": "usable_days", "label": "Usable days", "type": "number", "unit": "days", "semanticType": "count", "description": "Number of days with a usable discharge observation under the registered rules." },
+    { "key": "approved_estimated_days", "label": "Approved estimated days", "type": "number", "unit": "days", "semanticType": "count", "description": "Usable days whose discharge was marked as estimated and approved by the source." },
+    { "key": "center_date", "label": "Center-of-volume date", "type": "date", "unit": null, "semanticType": "dimension", "description": "Recorded station-local midpoint date." },
+    { "key": "day_of_year", "label": "Midpoint day of year", "type": "number", "unit": "day of year", "semanticType": "dimension", "description": "One-based day of year for the recorded midpoint, with no leap-year normalization." },
+    { "key": "unavailable", "label": "Reason midpoint unavailable", "type": "text", "unit": null, "semanticType": "dimension", "description": "Exact reason field from the seasonal result when the midpoint is unavailable." }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "archive": "docs/replication/WD_N05_NEW_DATA/usgs-streamflow",
+  "compute_receipt": "results/compute.receipt.json",
+  "compute_receipt_sha256": "f04d07e9d601cb2e0f6ee6c6c8d36069c590479bb4c0d29e226b5af0e362885d"
+}

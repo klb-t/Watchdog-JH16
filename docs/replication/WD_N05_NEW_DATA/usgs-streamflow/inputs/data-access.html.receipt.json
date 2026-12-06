@@ -1,0 +1,11 @@
+{
+  "requested": "https://www.usgs.gov/mission-areas/water-resources/gage-greatness",
+  "start_utc": "2026-11-30T21:05:16.122422+00:00",
+  "status": 200,
+  "final_url": "https://www.usgs.gov/mission-areas/water-resources/gage-greatness",
+  "content_type": "text/html; charset=utf-8",
+  "bytes": 102610,
+  "sha256": "aca5f196a06e3a34c36a1180d0de3c3968fa0da0e0014249f320ce12fb7f5def",
+  "wall_seconds": 4.569498514058068,
+  "cpu_seconds": 0.022117010999999992
+}

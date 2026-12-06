@@ -1,0 +1,11 @@
+{
+  "requested": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=01031500&startDT=2001-01-01&endDT=2025-05-31&parameterCd=00060&statCd=00003&siteStatus=all",
+  "start_utc": "2026-11-30T21:04:19.390571+00:00",
+  "status": 200,
+  "final_url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=01031500&startDT=2001-01-01&endDT=2025-05-31&parameterCd=00060&statCd=00003&siteStatus=all",
+  "content_type": "application/json",
+  "bytes": 659797,
+  "sha256": "c02e63442adba1a3fca7bde56f9233b94571de4fe6c0e43d4c8d2a06b951af89",
+  "wall_seconds": 15.118052344070747,
+  "cpu_seconds": 0.03148325300000002
+}

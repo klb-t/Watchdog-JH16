@@ -1,0 +1,32 @@
+{
+  "publication": "Hodgkins, Dudley and Huntington (2003), Journal of Hydrology 278, 244-252. DOI 10.1016/S0022-1694(03)00155-0, USGS Publications Warehouse 70025464",
+  "population_rule": "Use the individual gauge illustrated for annual winter/spring center-of-volume dates in Figure 2 of USGS FS 2005-3019 (the agency summary of the named paper). Take every calendar year after that example's 1903-2000 series through the last full calendar year preceding this 2026 registration. No substitutions based on data availability, direction or significance.",
+  "original_scope": "Annual January-May and October-December timing at 27 rural unregulated New England gages. The illustrated Piscataquis series ends in 2000. No original observations will enter the new computation.",
+  "new_scope": "Same gauging station and season, independent observation interval. One winter/spring timing series only. Target is seasonality, not the paper's regional trend, original significance tests, climate attribution or a new determination of regulation status.",
+  "site": "01031500",
+  "site_name": "Piscataquis River near Dover-Foxcroft, Maine",
+  "agency": "USGS",
+  "parameter": "00060",
+  "statistic": "00003",
+  "unit": "ft3/s",
+  "first_year": 2001,
+  "last_year": 2025,
+  "season_start": "01-01",
+  "season_end": "05-31",
+  "inclusion": "One approved finite nonnegative daily mean on every station-local calendar date in the inclusive season, including Feb 29. Retain approved estimated daily means with counts. Preserve raw qualifiers. Provisional, explicit no-data, missing, duplicate, nonnumeric or negative observations invalidate that entire season. Zero is a valid daily mean; an all-zero season has no center. Output an explicit row and reason for every target year.",
+  "transformation": "Sum daily mean discharge as equal one-day volumes. Multiplication by 86400 seconds per nominal day cancels in the ratio. Report the first calendar date for which twice cumulative discharge is at least the seasonal total. Exact base-10 arithmetic; no interpolation, smoothing, rounding of the threshold or imputation. Report ISO date and 1-based day of year; no leap-year normalization. The date is resolved to the observed day, not the instant of crossing.",
+  "summary": "Give number of valid/missing seasons and earliest/latest calendar-year dates by day of year among valid seasons, listing all ties. No trend test or new eligibility label.",
+  "access": "Anonymous official USGS public data download, no account, key or payment. USGS-produced data are in the US public domain; credit USGS. The publisher's journal PDF is outside this acquisition. Keep raw gauge bytes and first-party method evidence. Meter acquisition and offline processing separately on the existing CPU.",
+  "locators": {
+    "paper": "https://pubs.usgs.gov/publication/70025464",
+    "method": "https://pubs.usgs.gov/fs/2005/3019/pdf/FS2005_3019.pdf",
+    "method_locator": "Section Changes in Streamflow Timing in New England, seasonal definition and Figure 2",
+    "historical_scope": "https://pubs.usgs.gov/of/2009/1115/pdf/ofr2009-1115-508.pdf",
+    "historical_locator": "Caption for annual winter-spring center-of-volume dates, Piscataquis River 1903-2000; table 2 for station number",
+    "gauge": "https://waterdata.usgs.gov/monitoring-location/USGS-01031500/",
+    "free_access": "https://www.usgs.gov/faqs/what-usgs-policy-release-scientific-data-are-any-usgs-products-restricted",
+    "terms": "https://www.usgs.gov/faqs/are-usgs-reportspublications-copyrighted",
+    "daily": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=01031500&startDT=2001-01-01&endDT=2025-05-31&parameterCd=00060&statCd=00003&siteStatus=all"
+  },
+  "freeze": "Commit this selection before downloading target discharges. Freeze dated receipt, concrete series ID, method/page and raw input SHA-256 before deriving any seasonal value. USGS endpoint migration may change transport only, never site, dates, statistic or decisions above."
+}

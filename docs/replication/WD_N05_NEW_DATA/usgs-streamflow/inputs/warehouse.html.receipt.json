@@ -1,0 +1,11 @@
+{
+  "requested": "https://pubs.usgs.gov/publication/70025464",
+  "start_utc": "2026-11-30T21:04:19.358566+00:00",
+  "status": 200,
+  "final_url": "https://pubs.usgs.gov/publication/70025464",
+  "content_type": "text/html; charset=utf-8",
+  "bytes": 63894,
+  "sha256": "1cc582b7672a59b85459ff1d7d292856f1106e42e7dc5d27a5fd362589651016",
+  "wall_seconds": 0.44244918087497354,
+  "cpu_seconds": 0.023904721000000004
+}

@@ -1,0 +1,8 @@
+{
+  "requested": "https://waterdata.usgs.gov/nwis/uv?legacy=1&site_no=01031500",
+  "start_utc": "2026-11-30T21:04:55.793485+00:00",
+  "error": "HTTP Error 403: Forbidden",
+  "status": 403,
+  "wall_seconds": 0.04038552986457944,
+  "cpu_seconds": 0.019460049000000007
+}

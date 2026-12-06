@@ -1,0 +1,16 @@
+{
+  "keyPrefix": "usgs-piscataquis-daily-midpoint",
+  "name": "Daily evidence for the Piscataquis River midpoint",
+  "description": "Station-local days in the selected January–May season, with the original daily mean observations and the registered midpoint evidence.",
+  "measure": "Daily mean discharge and exact cumulative shares before and after each day.",
+  "columns": [
+    { "key": "date", "label": "Station-local day", "type": "date", "unit": null, "semanticType": "dimension", "description": "Local calendar day in the registered season." },
+    { "key": "observed_at", "label": "Source timestamp", "type": "date", "unit": null, "semanticType": "dimension", "description": "Original observation timestamp with its recorded UTC offset." },
+    { "key": "raw_value", "label": "Daily mean discharge", "type": "text", "unit": null, "semanticType": "dimension", "description": "Original discharge value as recorded by USGS." },
+    { "key": "qualifiers", "label": "Source qualifiers", "type": "text", "unit": null, "semanticType": "dimension", "description": "USGS qualifier codes in source order, encoded as a JSON array." },
+    { "key": "inclusion", "label": "Midpoint evidence status", "type": "text", "unit": null, "semanticType": "dimension", "description": "Included when the registered season has a midpoint. Otherwise shows the archived season-level reason counts." },
+    { "key": "share_before", "label": "Share before this day", "type": "text", "unit": null, "semanticType": "proportion", "description": "Exact cumulative fraction before this day, as numerator/denominator." },
+    { "key": "share_after", "label": "Share through this day", "type": "text", "unit": null, "semanticType": "proportion", "description": "Exact cumulative fraction including this day, as numerator/denominator." },
+    { "key": "is_midpoint", "label": "Midpoint day", "type": "text", "unit": null, "semanticType": "dimension", "description": "Whether this local day matches the center date returned by the registered evidence helper." }
+  ]
+}

@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent and Automation Integration Guide</title>
+<meta name="description" content="Machine-readable entry points for automated consumers of this site: the llms.txt index, Markdown page copies, the apis.json catalog, and API keys.">
+<link rel="canonical" href="https://api.waterdata.usgs.gov/docs/agents/">
+
+<meta property="og:title" content="Agent and Automation Integration Guide">
+<meta property="og:description" content="Machine-readable entry points for automated consumers of this site: the llms.txt index, Markdown page copies, the apis.json catalog, and API keys.">
+<meta property="og:url" content="https://api.waterdata.usgs.gov/docs/agents/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Water Data APIs">
+<meta property="og:image" content="https://api.waterdata.usgs.gov/assets/img/featured-background.jpg">
+<meta property="og:image:alt" content="Isometric illustration of a laptop, cloud upload icons, and network hardware on a dark blue background">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1261">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agent and Automation Integration Guide">
+<meta name="twitter:description" content="Machine-readable entry points for automated consumers of this site: the llms.txt index, Markdown page copies, the apis.json catalog, and API keys.">
+<link rel="alternate" type="text/markdown" href="https://api.waterdata.usgs.gov/docs/agents/index.html.md">
+<link rel="describedby" type="text/markdown" href="https://api.waterdata.usgs.gov/llms.txt">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"Agent and Automation Integration Guide","headline":"Agent and Automation Integration Guide","description":"Machine-readable entry points for automated consumers of this site: the llms.txt index, Markdown page copies, the apis.json catalog, and API keys.","url":"https://api.waterdata.usgs.gov/docs/agents/","inLanguage":"en-US","publisher":{"@type":"GovernmentOrganization","name":"U.S. Geological Survey","alternateName":"USGS","url":"https://usgs.gov"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Water Data APIs","item":"https://api.waterdata.usgs.gov/"},{"@type":"ListItem","position":2,"name":"Agent and Automation Integration Guide","item":"https://api.waterdata.usgs.gov/docs/agents/"}]}</script>
+
+
+
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/favicon_device_specific/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon_device_specific/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon_device_specific/favicon-16x16.png">
+<link rel="manifest" href="/assets/img/favicon_device_specific/site.webmanifest">
+<link rel="shortcut icon" href="/assets/img/favicon_device_specific/favicon.ico">
+<link rel="mask-icon" href="/assets/img/favicon_device_specific/safari-pinned-tab.svg" color="#007150">
+
+<link rel="preload" as="font" type="font/woff2" crossorigin="" href="/assets/fonts/source-sans-pro/sourcesanspro-regular-webfont.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin="" href="/assets/fonts/source-sans-pro/sourcesanspro-bold-webfont.woff2">
+
+<meta name="msapplication-TileColor" content="#2b5797">
+<meta name="msapplication-config" content="/assets/img/favicon_device_specific/browserconfig.xml">
+<meta name="theme-color" content="#ffffff">
+
+<script src="/assets/uswds-init.min.js"></script>
+
+<link rel="stylesheet" href="/assets/main.css">
+<!-- Google Tag Manager -->
+  <!-- Below: WDFN Analytics Tag -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-TTF8M2Z');</script>
+ <!-- Below: USGS Analytics Tag -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-TKQR8KP');</script>
+  <!-- End Google Tag Manager -->
+</head>
+
+  <body id="api-tutorials" >
+    <!-- Below: WDFN Analytics Tag -->
+<noscript><iframe sandbox src="https://www.googletagmanager.com/ns.html?id=GTM-TTF8M2Z" height="0" width="0"
+    style="display:none;visibility:hidden"></iframe></noscript>
+<!-- Below: USGS Analytics Tag -->
+<noscript><iframe sandbox src="https://www.googletagmanager.com/ns.html?id=GTM-TKQR8KP" height="0" width="0"
+    style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="usa-skipnav" href="#main-content">Skip to main content</a>
+
+<section
+  class="usa-banner"
+  aria-label="Official website of the United States government"
+>
+  <div class="usa-accordion">
+    <header class="usa-banner__header">
+      <div class="usa-banner__inner">
+        <div class="grid-col-auto">
+          <img
+            aria-hidden="true"
+            class="usa-banner__header-flag"
+            src="/assets/img/us_flag_small.png"
+            alt=""
+          />
+        </div>
+        <div class="grid-col-fill tablet:grid-col-auto" aria-hidden="true">
+          <p class="usa-banner__header-text">
+            An official website of the United States government
+          </p>
+          <p class="usa-banner__header-action">Here’s how you know</p>
+        </div>
+        <button
+          type="button"
+          class="usa-accordion__button usa-banner__button"
+          aria-expanded="false"
+          aria-controls="gov-banner-default"
+        >
+          <span class="usa-banner__button-text">Here’s how you know</span>
+        </button>
+      </div>
+    </header>
+    <div
+      class="usa-banner__content usa-accordion__content"
+      id="gov-banner-default"
+    >
+      <div class="grid-row grid-gap-lg">
+        <div class="usa-banner__guidance tablet:grid-col-6">
+          <img
+            class="usa-banner__icon usa-media-block__img"
+            src="/assets/img/icon-dot-gov.svg"
+            role="img"
+            alt=""
+            aria-hidden="true"
+          />
+          <div class="usa-media-block__body">
+            <p>
+              <strong>Official websites use .gov</strong><br />A
+              <strong>.gov</strong> website belongs to an official government
+              organization in the United States.
+            </p>
+          </div>
+        </div>
+        <div class="usa-banner__guidance tablet:grid-col-6">
+          <img
+            class="usa-banner__icon usa-media-block__img"
+            src="/assets/img/icon-https.svg"
+            role="img"
+            alt=""
+            aria-hidden="true"
+          />
+          <div class="usa-media-block__body">
+            <p>
+              <strong>Secure .gov websites use HTTPS</strong><br />A
+              <strong>lock</strong> (
+              <span class="icon-lock"
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="52"
+                  height="64"
+                  viewBox="0 0 52 64"
+                  class="usa-banner__lock-image"
+                  role="img"
+                  aria-labelledby="banner-lock-description-default"
+                  focusable="false"
+                >
+                  <title id="banner-lock-title-default">Lock</title>
+                  <desc id="banner-lock-description-default">Locked padlock icon</desc>
+                  <path
+                    fill="#000000"
+                    fill-rule="evenodd"
+                    d="M26 0c10.493 0 19 8.507 19 19v9h3a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V32a4 4 0 0 1 4-4h3v-9C7 8.507 15.507 0 26 0zm0 8c-5.979 0-10.843 4.77-10.996 10.712L15 19v9h22v-9c0-6.075-4.925-11-11-11z"
+                  />
+                </svg> </span
+              >) or <strong>https://</strong> means you’ve safely connected to
+              the .gov website. Share sensitive information only on official,
+              secure websites.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="usa-overlay"></div>
+<header class="usa-header usa-header--extended usgs-header" role="banner">
+  <div class="usgs-header-container">
+    <div class="usa-navbar">
+      <div class="usa-logo" id="extended-logo">
+        <a href="https://www.usgs.gov">
+          <img alt="USGS Home" src="/assets/img/USGS_logo.svg" />
+        </a>
+      </div>
+      <button type="button" class="usa-menu-btn">Menu</button>
+    </div>
+  </div>
+
+  <nav aria-label="Primary navigation" role="navigation" class="usa-nav">
+    <div class="usa-nav__inner">
+      <button class="usa-nav__close">
+        <img src="/assets/img/usa-icons/close.svg" role="img" alt="Close" />
+      </button>
+      <ul class="usa-nav__primary usa-accordion">
+        
+        <li class="usa-nav__primary-item">
+          
+          <a href="/" class="usa-nav__link ">
+            <span>Water Data APIs</span>
+          </a>
+          
+        </li>
+        
+        <li class="usa-nav__primary-item">
+          
+          <a href="/docs/" class="usa-nav__link ">
+            <span>Documentation</span>
+          </a>
+          
+        </li>
+        
+        <li class="usa-nav__primary-item">
+          
+          <a href="https://waterdata.usgs.gov/" class="usa-nav__link ">
+            <span>Water Data Home</span>
+          </a>
+          
+        </li>
+        
+        <li class="usa-nav__primary-item">
+          
+          
+          <button type="button"
+            class="usa-accordion__button usa-nav__link "
+            aria-expanded="false" aria-controls="nav-connect">
+            <span>Connect</span>
+          </button>
+          <ul id="nav-connect" class="usa-nav__submenu">
+            
+            <li class="usa-nav__submenu-item">
+              <a href="https://www.instagram.com/usgs_water/">USGS Water Resources Instagram</a>
+            </li>
+            
+            <li class="usa-nav__submenu-item">
+              <a href="https://www.facebook.com/USGSWater/">USGS Water Resources Facebook</a>
+            </li>
+            
+            <li class="usa-nav__submenu-item">
+              <a href="https://waterdata.usgs.gov/questions-comments/?referrerUrl=https://api.waterdata.usgs.gov">Questions or Comments</a>
+            </li>
+            
+            <li class="usa-nav__submenu-item">
+              <a href="https://waterdata.usgs.gov/blog/">Water Data for the Nation Blog</a>
+            </li>
+            
+          </ul>
+          
+        </li>
+        
+        <li class="usa-nav__primary-item">
+          
+          <a href="/signup/" class="usa-nav__link ">
+            <span>Get an API Key</span>
+          </a>
+          
+        </li>
+        
+      </ul>
+      <div class="usa-nav__secondary">
+        
+      </div>
+    </div>
+  </nav>
+</header>
+
+    <div class="grid-row">
+      <div class="tablet:grid-col-2 margin-bottom-4 tablet:margin-bottom-0">
+        <nav aria-label="Side Navigation">
+          
+          <ul class="usa-sidenav">
+              
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+              
+                
+              
+              
+              
+                
+                
+                
+              
+              
+              
+            
+            <li class="usa-sidenav__item">
+              <a  href="/docs/">Home</a>
+              <ul class="usa-sidenav__sublist">
+                
+                  
+              </ul>
+            </li>
+            
+            <li class="usa-sidenav__item">
+              <a  href="/docs/ogcapi/">OGC APIs</a>
+              <ul class="usa-sidenav__sublist">
+                
+                  
+                <li class="usa-sidenav__item">
+                  <a  href="/docs/ogcapi/keys/">Using API Keys with USGS water data APIs</a>
+                </li>
+                <li class="usa-sidenav__item">
+                  <a  href="/docs/ogcapi/efficiency/">Making efficient queries</a>
+                </li>
+                <li class="usa-sidenav__item">
+                  <a  href="/docs/ogcapi/complex-queries/">Making more complex queries using CQL2</a>
+                </li>
+                <li class="usa-sidenav__item">
+                  <a  href="/docs/ogcapi/gis/">Access USGS water data with QGIS</a>
+                </li>
+                <li class="usa-sidenav__item">
+                  <a  href="/docs/ogcapi/migration/">Migrating to modernized APIs</a>
+                </li>
+                <li class="usa-sidenav__item">
+                  <a  href="/docs/ogcapi/versioning/">API Versioning</a>
+                </li>
+                <li class="usa-sidenav__item">
+                  <a  href="/docs/ogcapi/metrics/">Metrics</a>
+                </li>
+                <li class="usa-sidenav__item">
+                  <a  href="/status/">Status</a>
+                </li>
+                <li class="usa-sidenav__item">
+                  <a  href="https://api.waterdata.usgs.gov/ogcapi/v1/openapi">SwaggerUI Documentation</a>
+                </li>
+                <li class="usa-sidenav__item">
+                  <a  href="/download/">Download data</a>
+                </li>
+              </ul>
+            </li>
+            
+            <li class="usa-sidenav__item">
+              <a  href="/docs/stac/">STAC</a>
+              <ul class="usa-sidenav__sublist">
+                
+                  
+                <li class="usa-sidenav__item">
+                  <a  href="/status/">Status</a>
+                </li>
+              </ul>
+            </li>
+            
+            <li class="usa-sidenav__item">
+              <a  href="https://api.waterdata.usgs.gov/samples-data/docs">USGS Water Quality API</a>
+              <ul class="usa-sidenav__sublist">
+                
+                  
+              </ul>
+            </li>
+            
+            <li class="usa-sidenav__item">
+              <a  href="https://www.waterqualitydata.us/beta/webservices_documentation/">Water Quality Portal APIs</a>
+              <ul class="usa-sidenav__sublist">
+                
+                  
+              </ul>
+            </li>
+            
+            <li class="usa-sidenav__item">
+              <a  href="/docs/nims/">National Imagery Management System (NIMS)</a>
+              <ul class="usa-sidenav__sublist">
+                
+                  
+                <li class="usa-sidenav__item">
+                  <a  href="/docs/nims/overview/">About NIMS</a>
+                </li>
+                <li class="usa-sidenav__item">
+                  <a  href="/docs/nims/hivis/">Hydrologic Imagery Visualization and Information System (HIVIS)</a>
+                </li>
+                <li class="usa-sidenav__item">
+                  <a  href="https://api.waterdata.usgs.gov/nims/v0/docs">Swagger UI Documentation</a>
+                </li>
+              </ul>
+            </li>
+            
+            <li class="usa-sidenav__item">
+              <a  href="/download/statistics/">Download statistics</a>
+              <ul class="usa-sidenav__sublist">
+                
+                  
+              </ul>
+            </li>
+            
+            <li class="usa-sidenav__item">
+              <a  href="https://waterservices.usgs.gov/docs/">Legacy Water Services</a>
+              <ul class="usa-sidenav__sublist">
+                
+                  
+              </ul>
+            </li>
+            
+            <li class="usa-sidenav__item">
+              <a  href="/signup/">Get an API Key</a>
+              <ul class="usa-sidenav__sublist">
+                
+                  
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <main id="main-content" class="grid-col-12 tablet:grid-col-9 desktop:grid-col-8 margin-top-2 padding-left-3">
+        <h1 id="agent-integration-guide" tabindex="-1">Agent integration guide</h1>
+<p>This site documents the USGS water data APIs, and it publishes a small set of machine-readable surfaces alongside that documentation so an automated consumer does not have to reverse-engineer the HTML. Every surface described here is produced by the static build, so a plain HTTP GET is enough to read all of it. Nothing on this page requires you to execute JavaScript.</p>
+<p>Two things are worth knowing before you start. Documentation lives on this site; data lives on the API endpoints this site documents. And bulk retrieval belongs on those endpoints with an API key, not on these documentation pages.</p>
+<h2 id="start-with-the-llms.txt-index" tabindex="-1">Start with the llms.txt index</h2>
+<p>The orientation index is published at <a href="/llms.txt"><code>/llms.txt</code></a>. It is a small UTF-8 Markdown document that names the site, summarizes it in one blockquote, and then lists every resource worth fetching under five headings, in this order: <code>Start here</code>, <code>Documentation</code>, <code>API endpoints</code>, <code>Machine-readable indexes</code>, and <code>Optional</code>.</p>
+<p>Each entry is a single line holding a Markdown link with an absolute <code>https</code> URL, then a colon, then a short description. Where a page has a Markdown copy, the entry links to that copy rather than to the HTML. Fetching this one file tells you what else is worth fetching, which makes it the cheapest first request against the site.</p>
+<h2 id="markdown-copies-of-documentation-pages" tabindex="-1">Markdown copies of documentation pages</h2>
+<p>Most documentation pages are published twice: once as HTML for people, and once as Markdown for automated readers. The naming rule is to append <code>.md</code> to the rendered page URL. Because rendered page URLs end in a slash, the Markdown copy of a page at <code>/docs/agents/</code> is published at <a href="/docs/agents/index.html.md"><code>/docs/agents/index.html.md</code></a>, and the general shape is <code>&lt;page URL&gt;index.html.md</code>.</p>
+<p>Each copy opens with a three-line preamble followed by one blank line: the page title as a level-one Markdown heading, then a line reading <code>Canonical URL: </code> followed by the absolute canonical URL of the HTML page, then the page description as a blockquote. The authored body of the page follows, with the YAML front matter and the site's curly-brace attribute annotations removed and everything else left as authored. There is no modification-date line and no other metadata.</p>
+<p>Every HTML page that has a Markdown copy advertises it in the document head as <code>&lt;link rel=&quot;alternate&quot; type=&quot;text/markdown&quot;&gt;</code>, so you can discover the copy from the page itself. A few pages have no Markdown copy, because their bodies are embedded scripts rather than prose; the index links to those at their canonical HTML URLs instead.</p>
+<p>Every page also carries <code>&lt;link rel=&quot;describedby&quot; type=&quot;text/markdown&quot;&gt;</code> pointing at <code>/llms.txt</code>, so any single page you land on tells you where the index is.</p>
+<h2 id="the-api-catalog" tabindex="-1">The API catalog</h2>
+<p>The machine-readable catalog of the APIs documented here is published at <a href="/apis.json"><code>/apis.json</code></a>. It is a JSON object rather than a bare array, carrying a feed <code>version</code>, the site <code>name</code> and <code>description</code>, an entry <code>count</code>, and a <code>services</code> array in ascending publication order.</p>
+<p>Each service entry carries an <code>id</code> of lowercase letters, digits, and hyphens, a <code>name</code>, a <code>description</code>, a <code>documentationUrl</code>, and a <code>links</code> array whose entries each carry a <code>label</code> and an <code>href</code>. Every <code>href</code> is an absolute <code>https</code> URL, and <code>documentationUrl</code> repeats the one link a reader should follow first. The feed <code>version</code> is an integer, and it increments only when a property is renamed or removed, so you can detect a contract change without diffing the whole document.</p>
+<h2 id="structured-data-on-every-page" tabindex="-1">Structured data on every page</h2>
+<p>Every rendered page carries <code>schema.org</code> structured data as one or more <code>application/ld+json</code> script blocks, each holding a single top-level object rather than a graph.</p>
+<ul>
+<li>The primary block is a <code>TechArticle</code> on documentation pages, meaning any page under <code>/docs/</code>, and a <code>WebPage</code> everywhere else. It declares <code>name</code>, <code>headline</code>, <code>description</code>, <code>url</code>, <code>inLanguage</code>, and a <code>GovernmentOrganization</code> publisher.</li>
+<li>Documentation pages carry a second <code>BreadcrumbList</code> block whose <code>itemListElement</code> entries run from the site root to the current page, numbered consecutively from 1, with every <code>item</code> an absolute URL on this site.</li>
+<li>The landing page carries an <code>ItemList</code> block of <code>WebAPI</code> entries built from the same catalog that produces <code>/apis.json</code>, so the two agree by construction.</li>
+</ul>
+<p>The primary block's <code>url</code> is always the page's canonical URL, which is also its <code>og:url</code> value and the <code>href</code> of its <code>link rel=&quot;canonical&quot;</code>. A page declares <code>dateModified</code> only where the source file records a modification date, so the absence of that property means the date is unknown rather than recent.</p>
+<h2 id="the-sitemap" tabindex="-1">The sitemap</h2>
+<p>The sitemap is published at <a href="/sitemap.xml"><code>/sitemap.xml</code></a> and is also announced by the <code>Sitemap:</code> directive in <a href="/robots.txt"><code>/robots.txt</code></a>. It lists the rendered HTML pages of the site and nothing else: the Markdown copies, <code>/llms.txt</code>, and <code>/apis.json</code> are deliberately absent from it, because they are alternate representations and indexes rather than separate pages. Use <code>/llms.txt</code> to enumerate the machine-readable surfaces and the sitemap to enumerate the pages.</p>
+<h2 id="getting-and-sending-an-api-key" tabindex="-1">Getting and sending an API key</h2>
+<p>API keys are managed by <a href="https://api.data.gov/">api.data.gov</a>, and a key raises your rate limits well above the anonymous allowance. Request one from the <a href="/signup/">signup page</a>; the key is emailed to the address you provide. Keys are free and no approval step is involved.</p>
+<p>There are two ways to send a key with a request. Pass it as the <code>api_key</code> query parameter:</p>
+<pre><code>https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?limit=1&amp;api_key=YOUR_API_KEY
+</code></pre>
+<p>Or send it in the <code>X-Api-Key</code> request header, which keeps it out of logged URLs:</p>
+<pre><code>curl -H 'X-Api-Key: YOUR_API_KEY' 'https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?limit=1'
+</code></pre>
+<p><code>YOUR_API_KEY</code> is a placeholder in both examples. Substitute the key you were sent; this page publishes no real credential. For rate-limit details and error responses, see <a href="/docs/ogcapi/keys/">Using API keys with USGS water data APIs</a>.</p>
+<h2 id="paths-this-site-asks-automated-consumers-not-to-retrieve" tabindex="-1">Paths this site asks automated consumers not to retrieve</h2>
+<p><a href="/robots.txt"><code>/robots.txt</code></a> carries a single <code>User-agent: *</code> stanza. Four of its directives cover the service endpoints rather than documentation, and a compliant consumer does not retrieve the paths they name:</p>
+<ul>
+<li><code>/ogcapi/*/collections/*/items*</code></li>
+<li><code>/samples-data/*</code></li>
+<li><code>/squid/*</code></li>
+<li><code>/statistics/*</code></li>
+</ul>
+<p>These are the unbounded query surfaces, where a crawler following links can generate a very large number of expensive requests. The documentation for those same services is explicitly permitted by the companion <code>Allow: /samples-data/docs*</code>, <code>Allow: /squid/docs*</code>, and <code>Allow: /statistics/docs*</code> directives, so you can read how a service works without crawling its data.</p>
+<p>None of this makes the data closed. Query those endpoints deliberately, with an API key and the filters your task needs, as described in the <a href="/docs/ogcapi/">OGC API documentation</a>. What the policy asks you to avoid is reaching them by crawling.</p>
+<h2 id="the-applications-that-require-javascript" tabindex="-1">The applications that require JavaScript</h2>
+<p>Three pages on this site are client-rendered applications rather than documents. The <a href="/download/">download tool</a> builds and runs queries against the OGC API collections, the <a href="/download/statistics/">statistics download tool</a> builds queries against the Statistics API and returns a CSV of normals or intervals, and the <a href="/stac-explorer/">STAC Explorer</a> browses STAC collections and items. All fetch their content in the browser, so a consumer that does not execute JavaScript receives a page shell with no data in it.</p>
+<p>Retrieve data from the documented API endpoints instead. The download tool is a query builder over the endpoints described in the <a href="/docs/ogcapi/">OGC API documentation</a>, and the STAC Explorer is a browser view over the service described in the <a href="/docs/stac/">STAC API documentation</a>. Anything either application shows you can be requested directly.</p>
+<p>Both applications do keep their state in the URL, though, and both URL grammars are documented below. That makes a configured view shareable, and it lets you read a URL someone sends you without running the application that produced it.</p>
+<h3 id="the-download-tool's-query-parameters" tabindex="-1">The download tool's query parameters</h3>
+<p>The download tool holds its whole form selection in the query string of <code>/download/</code>. It owns exactly seven parameters, reads only those on load, and rewrites only those as you change the form; any other parameter in the URL is preserved in place and ignored.</p>
+<ul>
+<li><code>collections</code> is a comma-separated list of the collections to download from, using the same identifiers the OGC API uses, such as <code>continuous</code>, <code>daily</code>, <code>field-measurements</code>, <code>channel-measurements</code>, and <code>peaks</code>. At least one is needed before the form will run a query.</li>
+<li><code>monitoring_location_id</code> is a comma-separated list of monitoring location identifiers, each an agency prefix and a location number joined by a hyphen, as in <code>USGS-01435000</code>. The form accepts up to 100 of them; past that it asks you to query the endpoints directly, which is also the better choice for a large batch.</li>
+<li><code>parameter_code</code> is a comma-separated list of five-digit USGS parameter codes, as in <code>00060</code> for discharge. Leave it empty to request every parameter available at the selected locations.</li>
+<li><code>temporal_argument</code> selects which of the two temporal forms applies, and is either <code>interval</code> or <code>duration</code>. Any other value is discarded and the form's own default stands.</li>
+<li><code>start_date</code> and <code>end_date</code> express an interval and are read when the temporal argument is <code>interval</code>. Both are calendar dates in <code>YYYY-MM-DD</code> form; a value in any other form, including the <code>MM/DD/YYYY</code> form the form fields display, is discarded in favor of the default. Omitting <code>end_date</code> leaves the interval open at the recent end.</li>
+<li><code>duration</code> expresses a period counted back from today and is read when the temporal argument is <code>duration</code>. Its form is <code>P</code>, then a whole number, then a unit of <code>D</code>, <code>W</code>, <code>M</code>, or <code>Y</code>: <code>P30D</code> is the last 30 days and <code>P1Y</code> the last year. A value that does not match that shape is discarded.</li>
+</ul>
+<p>A configured interval query reads like this:</p>
+<pre><code>/download/?collections=daily&amp;monitoring_location_id=USGS-01435000&amp;parameter_code=00060&amp;temporal_argument=interval&amp;start_date=2024-01-01&amp;end_date=2024-01-31
+</code></pre>
+<p>And the same selection over the most recent 30 days:</p>
+<pre><code>/download/?collections=continuous&amp;monitoring_location_id=USGS-01435000&amp;parameter_code=00060&amp;temporal_argument=duration&amp;duration=P30D
+</code></pre>
+<p>Both URLs configure the form rather than returning data. The tool turns a selection into an OGC API request in the browser, so if you want the data itself, compose the equivalent endpoint request described in the <a href="/docs/ogcapi/">OGC API documentation</a> instead.</p>
+<p>The <code>agent-guide-download-parameters</code> section above matches the <code>/download/</code> pathname exactly and is unaffected by the statistics tool; the statistics tool owns its own, separate set of parameters, described next.</p>
+<h3 id="the-statistics-download-tool's-query-parameters" tabindex="-1">The statistics download tool's query parameters</h3>
+<p>The statistics download tool at <code>/download/statistics/</code> holds its form selection in the query string, reads only the parameters it owns on load, and rewrites only those as you change the form. Any other parameter is preserved and ignored. Multi-value parameters are sent as repeated pairs, never comma-joined, matching how the Statistics API accepts them.</p>
+<ul>
+<li><code>statistics</code> selects the endpoint and is either <code>normals</code> or <code>intervals</code>; any other value falls back to <code>normals</code>.</li>
+<li><code>monitoring_location_id</code>, <code>parameter_code</code>, <code>parent_time_series_id</code>, <code>site_type_code</code>, <code>state_code</code>, and <code>county_code</code> are repeated list filters. At least one of <code>monitoring_location_id</code>, <code>parent_time_series_id</code>, <code>state_code</code>, or <code>county_code</code> is required so the query is not unbounded. <code>state_code</code> and <code>county_code</code> are mutually exclusive in the submitted request: when any county is selected the tool sends <code>county_code</code> and omits <code>state_code</code>, otherwise it sends the selected <code>state_code</code> values; a county implies its state.</li>
+<li><code>computation_type</code> repeats one or more of <code>arithmetic_mean</code>, <code>maximum</code>, <code>median</code>, <code>minimum</code>, and <code>percentile</code>.</li>
+<li><code>normal_type</code> repeats one or more of <code>DOY</code> and <code>MOY</code> and applies to normals; it defaults to both when none is present, and both-selected is sent to the Statistics API by omitting the parameter. <code>interval_type</code> repeats one or more of <code>M</code>, <code>CY</code>, and <code>WY</code> and applies to intervals.</li>
+<li><code>normals_start_date</code> and <code>normals_end_date</code> are <code>MM-DD</code> time-of-year bounds for normals; <code>intervals_start_date</code> and <code>intervals_end_date</code> are <code>YYYY-MM-DD</code> bounds for intervals.</li>
+</ul>
+<p>A configured normals query reads like this:</p>
+<pre><code>/download/statistics/?statistics=normals&amp;monitoring_location_id=USGS-01432160&amp;computation_type=median&amp;computation_type=percentile
+</code></pre>
+<p>The tool composes the equivalent Statistics API request in the browser, so to retrieve the data directly, query the Statistics API at <code>https://api.waterdata.usgs.gov/statistics/v0/docs</code> instead.</p>
+<h3 id="the-stac-explorer's-hash-routes" tabindex="-1">The STAC Explorer's hash routes</h3>
+<p>The STAC Explorer carries its location in the fragment of <code>/stac-explorer/</code>, and it has five route shapes. They are written here with the parameter names the application's router uses:</p>
+<ul>
+<li><code>#/</code> is the entry view. It is also the fallback: a hash matching no route redirects here.</li>
+<li><code>#/collections</code> is the list of collections the STAC API publishes.</li>
+<li><code>#/collections/:id</code> is one collection, where <code>:id</code> is a collection identifier such as <code>ratings</code>.</li>
+<li><code>#/collections/:id/items</code> is that collection's item list.</li>
+<li><code>#/collections/:collectionId/items/:itemId</code> is a single item, where <code>:itemId</code> is an item identifier such as <code>USGS-16238500.exsa.rdb</code>.</li>
+</ul>
+<p>The item list is paginated 20 items at a time, and the page is carried as a query parameter appended to the hash path, so <code>#/collections/ratings/items?page=3</code> is the third page of that collection's items. Page 1 is written without the parameter, and a <code>page=</code> value that is not a whole number of 1 or greater falls back to page 1.</p>
+<p>Every view above is a rendering of a STAC API response. The <a href="/docs/stac/">STAC API documentation</a> describes the equivalent requests, which return the same collections and items without a browser.</p>
+<h2 id="content-types-and-cache-lifetime" tabindex="-1">Content types and cache lifetime</h2>
+<p>The agent-facing artifacts are served as text with a cache lifetime of 86,400 seconds, which is 24 hours:</p>
+<ul>
+<li>Markdown copies, published at <code>&lt;page URL&gt;index.html.md</code>, are served as <code>text/markdown</code>.</li>
+<li>The orientation index at <code>/llms.txt</code> is served as a <code>text/</code> type.</li>
+<li>The API catalog at <code>/apis.json</code> is served as <code>application/json</code>.</li>
+</ul>
+<p>A day-long cache lifetime is appropriate because these are documentation surfaces rather than real-time data sources. Treat them as a description of what the APIs offer, refreshed daily at most. Current observations, current monitoring location metadata, and everything else that changes come from the documented API endpoints, which carry their own caching behavior.</p>
+
+      </main>
+    </div>
+    <footer class="usa-footer usa-footer--slim disclaimer-footer" role="contentinfo">
+  <div class="disclaimer-container">
+    <div class="disclaimer">Any use of trade, firm, or product names is for descriptive purposes only and does not imply endorsement by the U.S. Government. Although this information product, for the most part, is in the public domain, it also may contain copyrighted materials as noted in the text. Permission to reproduce copyrighted items must be secured from the copyright owner.</div>
+  </div>
+</footer>
+    <footer class="usa-footer usa-footer--slim" role="contentinfo">
+    <nav class="usgs-footer-container" aria-label="Footer Navigation">
+        <div class="usgs-footer-nav">
+            <a class="usgs-footer-link" href="https://www.doi.gov/privacy">DOI Privacy Policy</a> |
+            <a class="usgs-footer-link" href="https://www.usgs.gov/legal">Legal</a> |
+            <a class="usgs-footer-link" href="https://www.usgs.gov/accessibility">Accessibility</a> |
+            <a class="usgs-footer-link" href="https://www.usgs.gov/sitemap">Site Map</a> |
+            <a class="usgs-footer-link" href="https://answers.usgs.gov/">Contact USGS</a>
+            <div class="social-media-links">
+                <span>Follow</span>
+                <a href="https://twitter.com/usgs" title="USGS Twitter" target="_blank" rel="noopener">
+                    <svg class="usa-icon usa-icon--size-3" aria-label="USGS Twitter" role="img">
+                        <use href="/assets/img/sprite.svg#x"></use>
+                    </svg>
+                </a>
+                <a href="https://facebook.com/usgeologicalsurvey" title="USGS Facebook" target="_blank" rel="noopener">
+                    <svg class="usa-icon usa-icon--size-3" aria-label="USGS Facebook"  role="img">
+                        <use href="/assets/img/sprite.svg#facebook"></use>
+                    </svg>
+                </a>
+                <a href="https://github.com/DOI-USGS" title="USGS Github" target="_blank" rel="noopener">
+                    <svg class="usa-icon usa-icon--size-3" aria-label="USGS Github" role="img">
+                        <use href="/assets/img/sprite.svg#github"></use>
+                    </svg>
+                </a>
+                <a href="https://flickr.com/usgeologicalsurvey" title="USGS Flickr" target="_blank" rel="noopener">
+                    <svg class="usa-icon usa-icon--size-3" aria-label="USGS Flickr" role="img">
+                        <use href="/assets/img/sprite.svg#flickr"></use>
+                    </svg>
+                </a>
+                <a href="https://youtube.com/usgs" title="USGS You Tube" target="_blank" rel="noopener">
+                    <svg class="usa-icon usa-icon--size-3" aria-label="USGS You Tube" role="img">
+                        <use href="/assets/img/sprite.svg#youtube"></use>
+                    </svg>
+                </a>
+                <a href="https://instagram.com/usgs/" title="USGS Instagram" target="_blank" rel="noopener">
+                    <svg class="usa-icon usa-icon--size-3" aria-label="USGS Instagram" role="img">
+                        <use href="/assets/img/sprite.svg#instagram"></use>
+                    </svg>
+                </a>
+            </div>
+        </div>
+        <div class="usgs-footer-nav">
+            <a class="usgs-footer-link" href="https://www.doi.gov/">U.S. Department of the Interior</a> |
+            <a class="usgs-footer-link" href="https://www.doioig.gov/">DOI Inspector General</a> |
+            <a class="usgs-footer-link" href="https://www.whitehouse.gov/">White House</a> |
+            <a class="usgs-footer-link" href="https://www.whitehouse.gov/omb/management/egov/">E-gov</a> |
+            <a class="usgs-footer-link" href="https://www.doi.gov/pmb/eeo/no-fear-act">No Fear Act</a> |
+            <a class="usgs-footer-link" href="https://www.usgs.gov/foia">FOIA</a>
+        </div>
+    </nav>
+</footer>
+<script src="/assets/wdfnviz.umd.js"></script>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TKQR8KP"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/default.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+  </body>
+</html>

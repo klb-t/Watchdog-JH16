@@ -1,0 +1,11 @@
+{
+  "requested": "https://pubs.usgs.gov/of/2009/1115/pdf/ofr2009-1115-508.pdf",
+  "start_utc": "2026-11-30T21:04:19.464128+00:00",
+  "status": 200,
+  "final_url": "https://pubs.usgs.gov/of/2009/1115/pdf/ofr2009-1115-508.pdf",
+  "content_type": "application/pdf",
+  "bytes": 3774809,
+  "sha256": "6f74896bdeb0842fcfe857b8678bc9d737d99556cdd767553b0832345265bf25",
+  "wall_seconds": 1.4743156610056758,
+  "cpu_seconds": 0.08725985
+}

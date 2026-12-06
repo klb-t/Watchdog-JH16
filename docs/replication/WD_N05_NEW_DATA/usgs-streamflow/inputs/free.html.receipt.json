@@ -1,0 +1,8 @@
+{
+  "requested": "https://www.usgs.gov/faqs/what-usgs-policy-release-scientific-data-are-any-usgs-products-restricted",
+  "start_utc": "2026-11-30T21:04:19.408436+00:00",
+  "error": "HTTP Error 403: Forbidden",
+  "status": 403,
+  "wall_seconds": 11.997149620903656,
+  "cpu_seconds": 0.021232231000000004
+}

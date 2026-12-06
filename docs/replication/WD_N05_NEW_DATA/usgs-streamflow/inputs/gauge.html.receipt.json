@@ -1,0 +1,8 @@
+{
+  "requested": "https://waterdata.usgs.gov/monitoring-location/USGS-01031500/",
+  "start_utc": "2026-11-30T21:04:19.450873+00:00",
+  "error": "HTTP Error 403: Forbidden",
+  "status": 403,
+  "wall_seconds": 0.07814914989285171,
+  "cpu_seconds": 0.020862668000000015
+}
