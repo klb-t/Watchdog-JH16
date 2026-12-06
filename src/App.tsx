@@ -20,6 +20,7 @@ import { Study } from './pages/Study';
 import { MethodReview } from './pages/MethodReview';
 import { Results } from './pages/Results';
 import { Replications, ReplicationTarget } from './pages/Replications';
+import { ReplicationRadar } from './pages/ReplicationRadar';
 import { Diagnostics } from './pages/Diagnostics';
 import { Workbench } from './pages/Workbench';
 import { Responder } from './pages/Responder';
@@ -61,6 +62,7 @@ export default function App() {
         <Route path="requests" element={<AccessBoundary capability="run.create"><TextRequestsPage /></AccessBoundary>} />
         <Route path="requests/:id" element={<AccessBoundary capability="run.view"><TextRequestPage /></AccessBoundary>} />
         <Route path="replications" element={<AccessBoundary capability="run.view"><Replications /></AccessBoundary>} />
+        <Route path="replications/radar" element={<AccessBoundary capability="run.create"><ReplicationRadar /></AccessBoundary>} />
         <Route path="replications/:id" element={<AccessBoundary capability="run.view"><ReplicationTarget /></AccessBoundary>} />
         <Route path="diagnostics" element={<AccessBoundary capability="diagnostics.view"><Diagnostics /></AccessBoundary>} />
         <Route path="workbench" element={<AccessBoundary capability="workbench.view"><Workbench /></AccessBoundary>} />

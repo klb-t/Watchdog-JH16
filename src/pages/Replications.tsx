@@ -42,9 +42,11 @@ const short = (id: string) => id.slice(0, 8);
 export function Replications() {
   const [targets, setTargets] = useState<any[] | null>(null), [error, setError] = useState<unknown>(null);
   const { t, errorText } = usePageText();
+  const { capabilities } = useAccess();
   useEffect(() => { getJson('/api/replications').then(d => setTargets(d.targets)).catch(setError); }, []);
   return <div className="p-4 sm:p-8 max-w-5xl mx-auto space-y-6" data-testid="replications-page">
     <div><h1 className="text-2xl font-semibold">{t('title')}</h1><p className="text-sm text-slate-600">{t('intro')}</p></div>
+    {capabilities.includes('run.create') && <Link to="/replications/radar" className="inline-block underline" data-testid="replication-radar-link">{t('radar_link')}</Link>}
     {error !== null && <p role="alert" className="text-red-900 break-words">{errorText(error)}</p>}
     {targets?.length === 0 && <p>{t('empty')}</p>}
     {targets?.map(x => <Link key={x.target_id} to={`/replications/${x.target_id}`} className={`${card} block hover:border-indigo-300 break-words`} data-testid={`replication-${x.target_id}`}>

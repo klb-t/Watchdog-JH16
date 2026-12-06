@@ -30,6 +30,8 @@ import { buildErrorEnvelope } from './backend/watchdog_api/utils/errors';
 import { ExtractionDatasetService } from './backend/watchdog_api/services/extraction_dataset';
 import { buildIdentity, assertAuthSafeForEnvironment, readAuthConfig } from './backend/watchdog_api/identity';
 import { buildAuthRouter, principalMiddleware, requireInstallationAccess } from './backend/watchdog_api/api/auth_routes';
+import { OwnerPaperRepository, FrozenFetchRepository } from './backend/watchdog_api/db/repositories/radar_inputs';
+import { buildRadarMount } from './backend/watchdog_api/services/radar_wiring';
 import { PrincipalRepository } from './backend/watchdog_api/db/repositories/principals';
 import { db, sqlite, dbPath } from './backend/watchdog_api/db/client';
 import { assertStorageSafeForEnvironment } from './backend/watchdog_api/storage/durability';
@@ -146,6 +148,11 @@ export async function configureApp() {
   // The accounts-mode cross-site guard above still applies.
   app.post(CLIENT_ERRORS_PATH, ...buildClientErrorHandlers(clientErrorLimitsFromEnv()));
   app.use('/api', requireInstallationAccess);
+  app.use('/api/replication-radar', buildRadarMount({
+    papers: new OwnerPaperRepository(sqlite),
+    frozen: new FrozenFetchRepository(sqlite),
+    store,
+  }));
   if (admission && mail) app.use('/api/access',buildAccessRouter(admission,mail));
   app.use('/api/search', buildSearchRouter(new SearchRepository(sqlite, store)));
   app.use('/api/projects', buildResearchProjectsRouter(new ResearchProjectsService(new ResearchProjectsRepository(sqlite), store)));

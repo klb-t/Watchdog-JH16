@@ -102,6 +102,10 @@ Seria korzysta z mapowania kolumn i jawnych znaczników braków z `283024f9c8455
 
 Wyniki przeglądów dostępności i wznawiania wskazują te same commity. Potwierdzić werdykty przed zaliczeniem któregokolwiek jako ADMIT.
 
+Wersja do przeglądu odtwarza silnik, odczyt archiwum, migracje i ekran z prywatnej podstawy Radaru `0646cf817ea8cb09831eec262919b6eb4ac02955`. Stosuje ograniczenia i anulowanie żądań z `65d7e00ba942a26d820fd54d4a01d8ad4caa2022` oraz ekran z poprawkami przejścia dalej, dostępności i cofnięcia uprawnień. Radar jest domyślnie wyłączony. Zwykły odczyt korzysta wyłącznie z zapisanych odpowiedzi właściciela.
+
+Test przeglądarkowy na tej bazie korzysta z istniejących sesji kont i limitu równoczesnych odczytów Radaru. Sprawdza oddzielne odczyty dwóch kont, komunikat z czasem czekania i ponowienie po decyzji użytkownika. Odpowiedź limitera całego API jest objęta testem obsługi komunikatu w interfejsie. Próba od przeglądarki do limitera całego API wymaga jego obecności w aplikacji.
+
 Zależności z kolejki obejmują `q-wd-radar-accessibility-review` (poza spisem), `q-wd-radar-followup-review` (poza spisem), `q-wd-radar-independent-review` (poza spisem).
 
 - `q-wd-radar-followup-contract` — `38e62ff2675448946acbd4dda6ccf9c65ae45623`

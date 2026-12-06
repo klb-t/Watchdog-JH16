@@ -1,0 +1,7 @@
+{
+  "_note": "How a screened paper is tied to ALREADY ARCHIVED search.records responses. A response belongs to a paper only when its recorded request parameter equals the paper field named here; no link means no evidence (explicit missing data in the radar, never a guess). This is a preset, not a scientific method: the owner may change it. It is read only when the radar is enabled in radar.json.",
+  "providerId": "serpapi_google_scholar",
+  "links": [
+    { "parameter": "q", "paperField": "doi" }
+  ]
+}

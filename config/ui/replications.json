@@ -4,6 +4,7 @@
   "languages": {
     "pl": {
       "title": "Replikacje",
+      "radar_link": "Radar replikacji",
       "intro": "Każda praca zarejestrowana w konfiguracji z kryteriami ustalonymi przed danymi. Wyniki, rozbieżności i projekt pracy powstają z zapisanych przebiegów.",
       "empty": "Brak zarejestrowanych prac.",
       "runs_here": "{n} przebiegów w tej instalacji",
@@ -280,6 +281,7 @@
     },
     "en": {
       "title": "Replications",
+      "radar_link": "Replication radar",
       "intro": "Every paper registered in the configuration with criteria fixed before the data. Results, discrepancies and the manuscript draft are built from stored runs.",
       "empty": "No registered papers.",
       "runs_here": "{n} runs in this installation",

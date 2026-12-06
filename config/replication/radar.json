@@ -1,0 +1,18 @@
+{
+  "enabled": false,
+  "concurrency": { "maxPerOwner": 2, "maxGlobal": 8, "retryAfterSeconds": 1 },
+  "limits": { "maxPapers": 500, "maxEvidenceBytes": 67108864, "maxDurationMs": 20000 },
+  "dimensions": [
+    { "id": "reproducibility", "source": { "field": ["reproducibility"], "contentKind": "observation" }, "reducer": "single", "function": { "kind": "affine", "scale": 1, "offset": 0 } },
+    { "id": "feasibility", "source": { "field": ["feasibility"], "contentKind": "observation" }, "reducer": "single", "function": { "kind": "affine", "scale": 1, "offset": 0 } },
+    { "id": "credibility", "source": { "field": ["credibility"], "contentKind": "observation" }, "reducer": "single", "function": { "kind": "affine", "scale": 1, "offset": 0 } },
+    { "id": "significance", "source": { "field": ["significance"], "contentKind": "observation" }, "reducer": "single", "function": { "kind": "affine", "scale": 1, "offset": 0 } },
+    { "id": "cost", "source": { "field": ["cost"], "contentKind": "observation" }, "reducer": "single", "function": { "kind": "affine", "scale": 1, "offset": 0 } },
+    { "id": "novelty", "source": { "field": ["novelty"], "contentKind": "observation" }, "reducer": "single", "function": { "kind": "affine", "scale": 1, "offset": 0 } },
+    { "id": "expected_information", "source": { "field": ["expected_information"], "contentKind": "observation" }, "reducer": "single", "function": { "kind": "affine", "scale": 1, "offset": 0 } }
+  ],
+  "queue": null,
+  "queuePresets": [
+    { "kind": "weighted_ratio", "numerator": [{ "dimension": "expected_information", "weight": 1 }], "denominator": "cost" }
+  ]
+}
