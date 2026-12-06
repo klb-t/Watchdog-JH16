@@ -4,7 +4,7 @@ import { mapCsvTable } from '../../shared/csv_mapping';
 import { validateDataset, type DatasetDocument, type WorkbenchProfile } from '../../shared/workbench';
 import text from '../../config/ui/dataset-import.json';
 import { useUiText } from '../lib/ui_text';
-import { clientError } from '../lib/api_error';
+import { clientError, UiError } from '../lib/api_error';
 import { useWorkbenchText } from '../lib/workbench_text';
 
 const FIELD_KEYS = { name: 'field_name', description: 'field_description', measure: 'field_measure', comparisonScope: 'field_comparison_scope' } as const;
@@ -22,6 +22,7 @@ export function DatasetImport({ profile, onImport, busy }: { profile: WorkbenchP
   const raw = draft?.rawInput;
   const fresh = raw?.text === csv && raw.separator === separator && raw.headerRecord === header;
   const canUseDraft = fresh && reading !== 'csv';
+  const fileError = error instanceof UiError && error.code?.startsWith('file_');
 
   function editInput(kind: 'csv' | 'json', value: string) {
     // A textarea displays normalized newlines. Keep the file text when that display is unchanged.
@@ -36,7 +37,7 @@ export function DatasetImport({ profile, onImport, busy }: { profile: WorkbenchP
     setReading(null);
     if (!file) return;
     if (file.size > 1_000_000) {
-      setError(clientError('file_too_large', 'File exceeds the 1 MB import limit.'));
+      setError(clientError('file_too_large', 'File exceeds the 1 MB import limit.', { name: file.name }));
       return;
     }
     const name = file.name.toLowerCase();
@@ -44,13 +45,22 @@ export function DatasetImport({ profile, onImport, busy }: { profile: WorkbenchP
     setReading(kind);
     setError(null);
     try {
-      // The parser ignores a UTF-8 BOM, while the saved source retains it.
-      const content = kind === 'csv'
-        ? new TextDecoder('utf-8', { ignoreBOM: true }).decode(await file.arrayBuffer())
-        : await file.text();
+      const input = kind === 'csv' ? await file.arrayBuffer() : await file.text();
       if (readId.current !== id) return;
-      if (kind === 'csv') setCsvInput(current => ({ csv: content, separator: name.endsWith('.tsv') ? '\t' : current.separator }));
-      else setJson(content);
+      if (typeof input === 'string') {
+        setJson(input);
+        return;
+      }
+
+      let content: string;
+      try {
+        // Retain the BOM and reject invalid UTF-8 before changing the source or separator.
+        content = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(input);
+      } catch {
+        setError(clientError('file_invalid_utf8', 'The selected table is not valid UTF-8.', { name: file.name }));
+        return;
+      }
+      setCsvInput(current => ({ csv: content, separator: name.endsWith('.tsv') ? '\t' : current.separator }));
     } catch {
       if (readId.current === id) setError(clientError('file_read_failed', 'The selected file could not be read.', { name: file.name }));
     } finally {
@@ -80,6 +90,7 @@ export function DatasetImport({ profile, onImport, busy }: { profile: WorkbenchP
       e.currentTarget.value = '';
       void readFile(file);
     }} /></label>
+    {fileError && <p className="field-error" role="alert">{errorText(error)}</p>}
     <p className="text-sm mt-1">{t('file_tsv_separator')}</p>
     {reading && <p role="status">{t('file_loading')}</p>}
     <div className="grid md:grid-cols-2 gap-4 mt-4"><div className="min-w-0">
@@ -113,6 +124,6 @@ export function DatasetImport({ profile, onImport, busy }: { profile: WorkbenchP
       <button type="button" className="field-button mr-2" disabled={!canUseDraft} onClick={() => editInput('json', JSON.stringify(draft, null, 2))}>{t('copy_to_json')}</button>
       <button className="field-button primary" disabled={busy || !canUseDraft}>{t('import_reviewed')}</button>
     </form>}
-    {error != null && <p className="field-error" role="alert">{errorText(error)}</p>}
+    {error != null && !fileError && <p className="field-error" role="alert">{errorText(error)}</p>}
   </details>;
 }

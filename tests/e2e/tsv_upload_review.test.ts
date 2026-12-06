@@ -174,7 +174,31 @@ test('Workbench reviews a TSV and saves its exact source as one private proposal
   await separator.selectOption('\t');
   await prepare.click();
   assert.ok(await submit.isEnabled());
+  const alert = page.getByRole('alert');
+  await upload('za-duzy.csv', Buffer.alloc(1_000_001, 0x31));
+  await alert.filter({ hasText: 'Nie wczytano pliku „za-duzy.csv”, ponieważ przekracza limit importu 1 MB.' }).waitFor();
+  assert.match(await alert.innerText(), /pochodzą z wcześniejszych danych/);
+  assert.equal(await csv.inputValue(), tsv.replaceAll('\r\n', '\n'));
+  assert.equal(await separator.inputValue(), '\t');
+  assert.ok(await submit.isEnabled());
+  await screenshot(alert, 'odrzucony-za-duzy-plik.png');
+
+  const invalidUtf8 = Buffer.concat([Buffer.from('Miejsce,Liczba\n'), Buffer.from([0xa3]), Buffer.from('odz,3\n')]);
+  // Use a comma separator before trying a TSV so the rejection must also preserve the selection.
+  await separator.selectOption(',');
+  for (const name of ['inne-kodowanie.csv', 'inne-kodowanie.tsv']) {
+    await upload(name, invalidUtf8);
+    await alert.filter({ hasText: `Nie wczytano pliku „${name}”. Zapisz tabelę w kodowaniu UTF-8` }).waitFor();
+    assert.match(await alert.innerText(), /pochodzą z wcześniejszych danych/);
+    assert.equal(await csv.inputValue(), tsv.replaceAll('\r\n', '\n'));
+    assert.equal(await separator.inputValue(), ',');
+    assert.ok(await submit.isDisabled());
+  }
+  await screenshot(alert, 'odrzucone-kodowanie-pliku.png');
   assert.deepEqual(writes, []);
+  await separator.selectOption('\t');
+  await prepare.click();
+  assert.ok(await submit.isEnabled());
   await screenshot(submit, 'mapowanie-gotowe.png');
   assert.deepEqual(await readDatasets(), []);
   const [response] = await Promise.all([

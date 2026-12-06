@@ -40,6 +40,8 @@ Niezależny przegląd (`4250db3a510f4259f0e0f9cf6017c7d2ff38b535`) dopuścił se
 
 Seria 07 łączy import plików CSV i TSV, zachowanie pustych rekordów i dokładnego zapisu liczb oraz ponowne sprawdzenie mapowania po zmianie źródła lub separatora. Na hoście Oracle ARM przeszły sprawdzenie typów, budowa aplikacji i 40 testów na danych syntetycznych. Próba w rozmiarze telefonu potwierdziła zapis jednej prywatnej propozycji w SQLite, odczyt po przeładowaniu, odtworzenie oryginalnej treści oraz rozróżnienie między zerem, pustą komórką i wskazanym brakiem. Stan w gałęzi `codex-fala/q-integracja-watchdog-1203-c12` jest przeznaczony do niezależnego przeglądu. Kolejna jest seria 08 o spójności wartości obserwacji w bazie.
 
+Niezależny przegląd `fb26152ea1664b9e603ef27f35410cc819559ae9` wstrzymał serię 07 w stanie `0e171ae6c0a463a40314282916549867d9d5ce7e`. Poprawka `c13` pokazuje przy wyborze pliku, dlaczego import odrzucono i że formularz nadal zawiera wcześniejsze dane. Plik CSV lub TSV z błędnym kodowaniem UTF-8 jest odrzucany przed zmianą treści lub separatora. Na hoście Oracle ARM ponownie przeszły sprawdzenie typów, budowa aplikacji i 40 testów. Próba w rozmiarze telefonu objęła plik większy niż 1 MB, oba formaty z błędnym kodowaniem i zapis jednej prywatnej propozycji z oryginalną treścią poprawnego pliku TSV. Seria w gałęzi `codex-fala/q-integracja-watchdog-1203-c13` czeka na ponowny niezależny przegląd 07 r2 przed przejściem do serii 08.
+
 ## Serie
 
 ### 01. Spójność historii obserwowanych źródeł
@@ -81,7 +83,7 @@ Zależności z kolejki obejmują `q-wd-saved-setup-plan-read-api` (03).
 
 ### 07. Wierność importu CSV i TSV
 
-Seria korzysta z mapowania kolumn i jawnych znaczników braków z `283024f9c84557fe5b16cdc3a40b784ee80e6124`. Limit pliku pozostaje równy 1 MB. Odczyt tabeli zachowuje jej oryginalną treść, w tym początkowy znacznik UTF-8 i zakończenia wierszy. Kolumny zawierające wyłącznie wartości utajnione zachowują powody braków.
+Seria korzysta z mapowania kolumn i jawnych znaczników braków z `283024f9c84557fe5b16cdc3a40b784ee80e6124`. Limit pliku pozostaje równy 1 MB. Odczyt poprawnego pliku UTF-8 zachowuje jego oryginalną treść, w tym początkowy znacznik UTF-8 i zakończenia wierszy. Odrzucenie pliku z powodu rozmiaru lub kodowania pozostawia poprzednie dane i separator w formularzu. Kolumny zawierające wyłącznie wartości utajnione zachowują powody braków.
 
 - `q-wd-csv-number-fidelity` — `241e89e41fee673b54f7350bf16ffec5df1421f6`
 - `q-wd-csv-draft-freshness` — `33c911c3e2082e0080da7a695ab0663fd80fffba`
