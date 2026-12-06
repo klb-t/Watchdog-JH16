@@ -1,0 +1,4260 @@
+{
+  "edition": "2026-12-01",
+  "title": "RPP and SSRP study-pair eligibility in retained source reports and historical curation",
+  "replay": {
+    "requires": "Python 3, Ghostscript gs with txtwrite; restored checkpoint and two prior cards. Offline and read-only. PDF pages, text lines, SVG options and CSV data records are numbered from 1. CSV numbering excludes the header.",
+    "example": "python3 docs/replication/rpp_ssrp_eligibility_20261201.py --checkpoint ~/devbox-agent/admin/project-sessions/watchdog/blind-replication-20261106 --cards /var/lib/claude-inbox",
+    "limits": "The script replays source hashes, named memberships, ambiguities, identifier groups and passage locators. The edition digest detects transcription drift in the accompanying interpretation. Determining scientific validity still requires reading the cited evidence."
+  },
+  "sources": {
+    "osc": {
+      "root": "checkpoint",
+      "path": "tester-astra-ultra/meta-replication-crisis/OSC-2015-PUBLIC-PAPER.pdf",
+      "bytes": 662364,
+      "sha256": "f9145c02065ade2178ddba31084d7965953d45b36741c2c293ad56d5da72bf4f",
+      "kind": "public project report",
+      "version": "Science 349 (6251), aac4716, 28 August 2015. Retained mirrored typeset PDF.",
+      "doi": "10.1126/science.aac4716",
+      "url": "https://gwern.net/doc/statistics/bias/2015-opensciencecollaboration.pdf",
+      "acquired_utc": "2026-11-06T21:41:56.970Z",
+      "receipt": "osc_receipt"
+    },
+    "osc_receipt": {
+      "root": "checkpoint",
+      "path": "tester-astra-ultra/meta-replication-crisis/OSC_PDF_DOWNLOAD_RECEIPT.json",
+      "bytes": 257,
+      "sha256": "80e7abf8b258225b3621151419fb0323ea2e709d4612cbf2e801b7132740477d",
+      "kind": "historical acquisition receipt"
+    },
+    "osc_ms": {
+      "root": "checkpoint",
+      "path": "meta1-continuation-20261110/continuation9-robustness/source-verification4/OSC2015-author-copy-Edinburgh.pdf",
+      "bytes": 2872429,
+      "sha256": "f5e15d809399ad7f43e72e24fc09371d32a9a060a61a3916dac212a3766aafcc",
+      "kind": "public project report",
+      "version": "Edinburgh Research Explorer author manuscript, including the report directory and supplemental appendices, 85 PDF pages.",
+      "doi": "10.1126/science.aac4716",
+      "url": "https://www.pure.ed.ac.uk/ws/portalfiles/portal/21474290/RPP.pdf",
+      "acquired_utc": "2026-11-10T13:22:07.555389+00:00",
+      "receipt": "osc_ms_receipt"
+    },
+    "osc_ms_receipt": {
+      "root": "checkpoint",
+      "path": "meta1-continuation-20261110/continuation9-robustness/source-verification4/PUBLIC-FETCH.json",
+      "bytes": 456,
+      "sha256": "9fda60f0bf0acddc78656414bba0194a840dc05d18e1441f8ae003aa712f4e0e",
+      "kind": "historical acquisition receipt"
+    },
+    "camerer": {
+      "root": "checkpoint",
+      "path": "tester-astra-ultra/meta-replication-crisis/SSRP-2018-PUBLIC-PAPER.pdf",
+      "bytes": 277453,
+      "sha256": "47fef897f5bb082089f551321de7937d7f6f03f6311b014beed5ca045fde8ff3",
+      "kind": "public project report",
+      "version": "Nature Human Behaviour letter and reporting summary, accepted 6 July 2018. The retained PDF has an unfilled publication-date field.",
+      "doi": "10.1038/s41562-018-0399-z",
+      "url": "https://gwern.net/doc/statistics/bias/2018-camerer.pdf",
+      "acquired_utc": "2026-11-06T21:42:24.309Z",
+      "receipt": "camerer_receipt"
+    },
+    "camerer_receipt": {
+      "root": "checkpoint",
+      "path": "tester-astra-ultra/meta-replication-crisis/SSRP_PDF_DOWNLOAD_RECEIPT.json",
+      "bytes": 241,
+      "sha256": "a3cd3a2aaf0a1bec37ddc73bec2c45c23f7dc295a04f47e13ebb03a61fc4f687",
+      "kind": "historical acquisition receipt"
+    },
+    "camerer_text": {
+      "root": "checkpoint",
+      "path": "tester-astra-ultra/meta-replication-crisis/SSRP-TEXT-CONVERTED-BY-WATCHDOG.txt",
+      "bytes": 57859,
+      "sha256": "10ccffbd7b71692f0f84a35e722ef99d8935f6ee23bfb8541c968c00ca0e3b47",
+      "kind": "retained text rendering of camerer",
+      "parent": "camerer"
+    },
+    "csv": {
+      "root": "checkpoint",
+      "path": "tester-astra-ultra/meta-replication-crisis/RPROJECTS-RUNIVERSE-SOURCE-EXPORT.csv",
+      "bytes": 32351,
+      "sha256": "7a4faa3131bab1c2bb6d0c8d1ce93208d530dc35d39441dcdf878331d6dcb532",
+      "kind": "public secondary curation",
+      "version": "ReplicationSuccess 1.3.4, RProjects, native CSV",
+      "url": "https://crsuzh.r-universe.dev/ReplicationSuccess/data/RProjects/csv",
+      "acquired_utc": "2026-11-06T21:34:36.414Z",
+      "receipt": "csv_receipt"
+    },
+    "csv_receipt": {
+      "root": "checkpoint",
+      "path": "tester-astra-ultra/meta-replication-crisis/RPROJECTS_DOWNLOAD_RECEIPT.json",
+      "bytes": 571,
+      "sha256": "b7ab6d3384668fd0323c713c1acf223a720e0deb0b18d32d51e719940ac4c2b5",
+      "kind": "historical acquisition receipt"
+    },
+    "manual": {
+      "root": "checkpoint",
+      "path": "meta1-continuation-20261110/continuation10-plan-b-readiness/sources/ReplicationSuccess-1.3.4-manual.html",
+      "bytes": 270756,
+      "sha256": "ee07e68f723f89671f4bc158216d442d91144d4ece27edaf19cf24f7b5a5d88c",
+      "kind": "public curator documentation",
+      "version": "ReplicationSuccess 1.3.4",
+      "url": "https://crsuzh.r-universe.dev/ReplicationSuccess/doc/manual.html",
+      "receipt": "manual_receipt"
+    },
+    "manual_receipt": {
+      "root": "checkpoint",
+      "path": "meta1-continuation-20261110/continuation10-plan-b-readiness/sources/FETCH.json",
+      "bytes": 515,
+      "sha256": "196f5a626b9df907b78b9ae378cd8077e3087faec3ce08d70ccf75427cc6e737",
+      "kind": "historical acquisition receipt"
+    },
+    "manual_text": {
+      "root": "checkpoint",
+      "path": "meta1-continuation-20261110/continuation10-plan-b-readiness/sources/ReplicationSuccess-manual-readable.txt",
+      "bytes": 94272,
+      "sha256": "6eb7129c765b2219a5995a0fb7b809af9c46d56ff35a1cfeb85aa1d59c9b000f",
+      "kind": "retained text rendering of manual",
+      "parent": "manual"
+    },
+    "registry": {
+      "root": "checkpoint",
+      "path": "tester-astra-ultra/meta-replication-crisis/SOURCE-VERIFICATION-ROWS.md",
+      "bytes": 35674,
+      "sha256": "4b92698e8ad175d7185c4c3d528ee1c5679739730fbf25961ee596ee721f7a61",
+      "kind": "historical corrected curation registry"
+    },
+    "plan_b": {
+      "root": "checkpoint",
+      "path": "meta1-continuation-20261110/continuation10-plan-b-readiness/CLARIFICATION-BEFORE-FIRST-B.md",
+      "bytes": 3296,
+      "sha256": "3337ea6889d0ff56f554eacc7036f8f87fbfbf8ca46dafb3e640f4aa29f789c8",
+      "kind": "historical eligibility clarification"
+    },
+    "limits": {
+      "root": "checkpoint",
+      "path": "meta1-continuation-20261110/continuation10-plan-b-readiness/SEARCH-LIMITS.json",
+      "bytes": 848,
+      "sha256": "904757d0da2064a4b7a091e3dc7ac1598794eb4baccbd7bee9e2cb4031582135",
+      "kind": "dated access observations"
+    },
+    "earlier_access": {
+      "root": "checkpoint",
+      "path": "tester-astra-ultra/meta-replication-crisis/source-verification3-rpp/ACCESS-AND-VERSION-REGISTER.json",
+      "bytes": 2756,
+      "sha256": "5356a951e5ade9597bcca836ad4a377fef6980dd13ab06036168845c5b76fe9e",
+      "kind": "dated access observations"
+    },
+    "later_access": {
+      "root": "checkpoint",
+      "path": "meta1-continuation-20261110/continuation9-robustness/source-verification4/SOURCE-SEARCH-READBACK.json",
+      "bytes": 2125,
+      "sha256": "dbec6abec1b5db33833f859d43c9f4895ac0fadbc7b17eefc7d5c0eb746df5e5",
+      "kind": "historical bibliography and locators"
+    },
+    "roelofs": {
+      "root": "checkpoint",
+      "path": "tester-astra-ultra/meta-replication-crisis/source-verification3-rpp/RPP01-Roelofs-2008-author-copy.pdf",
+      "bytes": 291754,
+      "sha256": "ef11dedb3455bd7581de88bfffc77fcc8ad6e4308bb2b770b646d1c54b884e26",
+      "kind": "public original study article",
+      "version": "2008 author-hosted, typeset, journal pagination 353–368",
+      "url": "https://www.ardiroelofsscience.nl/Roelofs_JEPLMC_2008.pdf",
+      "doi": "10.1037/0278-7393.34.2.353"
+    },
+    "roelofs_notes": {
+      "root": "checkpoint",
+      "path": "tester-astra-ultra/meta-replication-crisis/source-verification3-rpp/RPP01-PRIMARY-EVIDENCE.json",
+      "bytes": 1985,
+      "sha256": "031909bd12f015ee66e195ae6fb28db7adbc6fdc872dd54c2b54c30e7a750f54",
+      "kind": "prior source reading"
+    },
+    "two_rpp": {
+      "root": "checkpoint",
+      "path": "tester-astra-ultra/meta-replication-crisis/source-verification3-rpp/ROW-VERIFICATION-ADDENDUM.json",
+      "bytes": 2355,
+      "sha256": "7c303776616c2c6e9b4e955390f32bd19e01f43d89ec1f0103dd677bddeb4e1e",
+      "kind": "prior row-level source check"
+    },
+    "rpp01_access": {
+      "root": "checkpoint",
+      "path": "tester-astra-ultra/meta-replication-crisis/source-verification3-rpp/RPP01-osf-report-state.txt",
+      "bytes": 83,
+      "sha256": "76834e2b887a433f137570244bce59506529644ef2c8f37da1aa9140ca7e6ad3",
+      "kind": "dated response for this locator only"
+    },
+    "rpp02_access": {
+      "root": "checkpoint",
+      "path": "tester-astra-ultra/meta-replication-crisis/source-verification3-rpp/RPP02-osf-report-state.txt",
+      "bytes": 83,
+      "sha256": "5334b753ed865c09df0ddf74b121513ac2d64d79faa30ce1d0bfa8bc0a3c503f",
+      "kind": "dated response for this locator only"
+    },
+    "master_access": {
+      "root": "checkpoint",
+      "path": "tester-astra-ultra/meta-replication-crisis/source-verification3-rpp/RPP-aggregate-table-state.txt",
+      "bytes": 83,
+      "sha256": "f7b146dafb9ab31657e3ed72fc078f8f2b4a2433a75efc1eb15712b14b40a4df",
+      "kind": "dated response for this locator only"
+    },
+    "tester": {
+      "root": "cards",
+      "path": "WYNIK_CODEX_FALA_watchdog-tester-slepy.md",
+      "bytes": 24608,
+      "sha256": "41ffbf41ce1d285df395cf083f3dfc3a97a3ff21c4765cbd987095813189f6c3",
+      "kind": "dated prior work card"
+    },
+    "meta1": {
+      "root": "cards",
+      "path": "WYNIK_CODEX_FALA_watchdog-meta1-c.md",
+      "bytes": 6838,
+      "sha256": "e9167bc372f688aaad50248d503d66a7d65b136ada49f8f9426d6d2c9091fff3",
+      "kind": "dated prior work card"
+    },
+    "rpp_included": {
+      "root": "checkpoint",
+      "path": "tester-astra-ultra/meta-replication-crisis/continuation7/A05-eligible.svg",
+      "bytes": 96779,
+      "sha256": "0c4d1a70dd85c453271f98068ec4b7b21ca9c6fb56841fc8015f856f5a0d4e86",
+      "kind": "historical named Plan A inclusion points"
+    },
+    "rpp_excluded": {
+      "root": "checkpoint",
+      "path": "tester-astra-ultra/meta-replication-crisis/continuation7/A07-excluded-original-p.svg",
+      "bytes": 23955,
+      "sha256": "619eeaaf00719dedc12b37b04d2aefa06d23dcb7fea4fdc6712e4c47b55f217a",
+      "kind": "historical named Plan A original-p exclusion points"
+    },
+    "rpp_counts": {
+      "root": "checkpoint",
+      "path": "tester-astra-ultra/meta-replication-crisis/continuation7/RPP-COUNTS-STAGE-CHECKPOINT.json",
+      "bytes": 451,
+      "sha256": "9b8e587f083c2a240a14962a40fd1f726e15f4165782ed671199198ba38bda30",
+      "kind": "historical counts"
+    },
+    "rpp_report": {
+      "root": "checkpoint",
+      "path": "tester-astra-ultra/meta-replication-crisis/continuation7/REPORT-CONT7-RPP-AND-PLAN-A-SHARES.md",
+      "bytes": 12828,
+      "sha256": "ade9da82c50d154e34b84a2f7a00961ec083b073377954f36b18fe09eeb19929",
+      "kind": "historical curation report"
+    },
+    "ssrp_included": {
+      "root": "checkpoint",
+      "path": "tester-astra-ultra/meta-replication-crisis/continuation6/A05-eligible.svg",
+      "bytes": 41656,
+      "sha256": "c36e084c164cac2e558cb7d0bacad690aa848b6f6bea1129b36124f2bc67052c",
+      "kind": "historical named Plan A inclusion points"
+    },
+    "ssrp_excluded": {
+      "root": "checkpoint",
+      "path": "tester-astra-ultra/meta-replication-crisis/continuation6/A07-excluded-original-p.svg",
+      "bytes": 14223,
+      "sha256": "c760f762eea94ab4593800cf1b83694f020395611de55b602e4d337bc3bdc703",
+      "kind": "historical named Plan A original-p exclusion points"
+    },
+    "ssrp_counts": {
+      "root": "checkpoint",
+      "path": "tester-astra-ultra/meta-replication-crisis/continuation6/SSRP-STAGE-CHECKPOINT.json",
+      "bytes": 767,
+      "sha256": "f8eff7b2e633ca16b13edb22f66f67f18d753b9b2c1f1ceea0fec22dfaf286b4",
+      "kind": "historical counts"
+    },
+    "ssrp_report": {
+      "root": "checkpoint",
+      "path": "tester-astra-ultra/meta-replication-crisis/continuation6/REPORT-CONTINUATION6-SSRP-PLAN-A.md",
+      "bytes": 7408,
+      "sha256": "76bd85fd43c438bea87fa0133daf85f1a3a7b048105c1c1a31e793ea7e52d0d7",
+      "kind": "historical curation report"
+    },
+    "excluded_labels": {
+      "root": "checkpoint",
+      "path": "tester-astra-ultra/meta-replication-crisis/continuation7/A07-excluded-ui-point-labels.json",
+      "bytes": 3240,
+      "sha256": "8cf03951088037ff45e3c0184ed3df7fa7f7e5749158d1f7a5a69d1746b4450e",
+      "kind": "historical named exclusions and literal p fields"
+    }
+  },
+  "interpretation": {
+    "rpp": "Each directory row identifies a named original-author label and a report locator in the 100 completed replications. Matching labels give bibliographic candidates. Exact target and report contents require further evidence. A label absent from the CSV carries no individual exclusion reason. Multiple project rows for a label remain distinct even when URLs repeat.",
+    "ssrp": "Each article is linked to its final project replication by the named figure row and numbered original citation. Separate final-report versions, primary article methods and per-study participant exclusions were not verified in these retained materials.",
+    "all": "For every curator row the independent unit, direction, comparable scale, original and replication estimates, transformations and both corresponding uncertainties remain unverified against the individual primary reports. The CSV and SVG preserve the earlier curator fields; no substitute statistics were derived.",
+    "missing": "A null exact target, separate report version, numeric master ID or Plan B denominator means unverified in this edition. An empty candidate list means no matching curator label. An empty stage-evidence list means the cited stage paragraph does not individually name that reference for a change of status.",
+    "join": "RPP uses the full author label after whitespace, soft-hyphen, case and diacritic normalization. Every matching CSV record remains a candidate if either side repeats the label. Join directory.curator_record_candidates to curator_rows.csv_record; for SSRP, join rows.record to that same key. SVG options use all 15 curator fields to identify records with the same authors."
+  },
+  "cohorts": {
+    "RPP": {
+      "collection": "Psychology",
+      "version": "ReplicationSuccess 1.3.4",
+      "source_records": 73,
+      "plan_a_included": 65,
+      "plan_a_excluded": 8,
+      "plan_a_successes": 21,
+      "denominator_unit": "one curated pair",
+      "historical_checkpoint": "rpp_counts",
+      "points": {
+        "included": "rpp_included",
+        "excluded_original_p": "rpp_excluded"
+      },
+      "plan_b_denominator": null
+    },
+    "SSRP": {
+      "collection": "Social Sciences",
+      "version": "ReplicationSuccess 1.3.4",
+      "source_records": 21,
+      "plan_a_included": 21,
+      "plan_a_excluded": 0,
+      "plan_a_successes": 13,
+      "denominator_unit": "one curated pair",
+      "historical_checkpoint": "ssrp_counts",
+      "points": {
+        "included": "ssrp_included",
+        "excluded_original_p": "ssrp_excluded"
+      },
+      "plan_b_denominator": null
+    }
+  },
+  "historical_plan_a": {
+    "eligibility": "Within the stated collection: finite ro/rr in [-1,1], ro nonzero, po/pr in [0,1] and original two-sided po < 0.05. Outcome also required pr < 0.05 and concordant nonzero sign. Every retained eligibility decision is read from the named A05/A07 option. The eight exclusions are supported by the separate named A07 list.",
+    "passages": [
+      "rpp_report lines 22–43",
+      "ssrp_report lines 9–34"
+    ],
+    "boundary_checks": "Both dated reports document empty po=.05, pr=.05, nonpositive ro, and rr=0 checks, and zero missing/out-of-axis in the reported views. These explain use of inclusive UI range filters. The eight RPP cutoff exclusions have no established correspondence to the four marginal OSC results."
+  },
+  "prior_work": [
+    {
+      "source": "tester",
+      "lines": [
+        33,
+        33
+      ],
+      "anchor": "143 UI rows and 15 mapped columns",
+      "finding": "Previous staging readback reproduced the secondary export."
+    },
+    {
+      "source": "tester",
+      "lines": [
+        47,
+        52
+      ],
+      "anchor": "complete per-study inclusion/exclusion rationale",
+      "finding": "The tester saw aggregate receipts and could not locate the named figures in the supplied materials. The full restored checkpoint contains those historical figures. They identify curator classifications only."
+    },
+    {
+      "source": "meta1",
+      "lines": [
+        48,
+        53
+      ],
+      "anchor": "114/114 package files",
+      "finding": "Restored checkpoint 20261122T201248Z-007 and CSV byte identity. This earlier result establishes delivery and integrity."
+    },
+    {
+      "source": "manual_text",
+      "lines": [
+        1791,
+        1802
+      ],
+      "anchor": "73 out of 100 study pairs",
+      "finding": "The curators retained RPP pairs with computable Fisher-z SE and recalculated sample sizes from those SE. Effective no/nr do not establish participant counts. Two-sided p values use the normal approximation."
+    },
+    {
+      "source": "manual_text",
+      "lines": [
+        1804,
+        1810
+      ],
+      "anchor": "generated \"final\" object",
+      "finding": "The curators attribute RPP standard errors to final and the remaining fields to MASTER. The original objects have not been independently replayed."
+    },
+    {
+      "source": "manual_text",
+      "lines": [
+        1819,
+        1827
+      ],
+      "anchor": "D3 - ReplicationResults.csv",
+      "finding": "SSRP used stage 1 for targets stopping there and both stages combined for continued targets. D6 supplies prediction beliefs only."
+    },
+    {
+      "source": "plan_b",
+      "lines": [
+        5,
+        14
+      ],
+      "anchor": "niezerowe fiso",
+      "finding": "The retained clarification allows a conditional secondary analysis after product verification of pairing, collection, duplicates, both finite estimates, nonzero original Fisher z, positive finite SE, method, validation and acceptance. Its eligible rows and denominator were not established here."
+    }
+  ],
+  "rpp": {
+    "directory_source": "osc_ms",
+    "directory": [
+      {
+        "pdf_page": 38,
+        "printed_page": 37,
+        "page_row": 1,
+        "author_label": "A Roelofs",
+        "final_report": "https://osf.io/janu3/",
+        "r_script": "https://osf.io/64pz8/",
+        "replication_project_doi": "10.17605/OSF.IO/SPTYB",
+        "curator_record_candidates": [
+          1
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "historical_403"
+      },
+      {
+        "pdf_page": 38,
+        "printed_page": 37,
+        "page_row": 2,
+        "author_label": "AL Alter, DM Oppenheimer",
+        "final_report": "https://osf.io/jym7h/",
+        "r_script": "https://osf.io/5axfe/",
+        "replication_project_doi": "10.17605/OSF.IO/8EW6S",
+        "curator_record_candidates": [],
+        "curator_link_basis": "no_matching_curator_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 38,
+        "printed_page": 37,
+        "page_row": 3,
+        "author_label": "AL Morris, ML Still",
+        "final_report": "https://osf.io/5f42t/",
+        "r_script": "https://osf.io/qg9j7/",
+        "replication_project_doi": "10.17605/OSF.IO/6XJQM",
+        "curator_record_candidates": [
+          2
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "historical_403"
+      },
+      {
+        "pdf_page": 38,
+        "printed_page": 37,
+        "page_row": 4,
+        "author_label": "B Dessalegn, B Landau",
+        "final_report": "https://osf.io/83n4z/",
+        "r_script": "https://osf.io/qmupg/",
+        "replication_project_doi": "10.17605/OSF.IO/4KR6E",
+        "curator_record_candidates": [
+          43
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 38,
+        "printed_page": 37,
+        "page_row": 5,
+        "author_label": "B Eitam, RR Hassin, Y Schul",
+        "final_report": "https://osf.io/x75fq/",
+        "r_script": "https://osf.io/bvgyq/",
+        "replication_project_doi": "10.17605/OSF.IO/NMRJG",
+        "curator_record_candidates": [
+          44
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 38,
+        "printed_page": 37,
+        "page_row": 6,
+        "author_label": "B Liefooghe, P Barrouillet, A Vandierendonck, V Camos",
+        "final_report": "https://osf.io/2h4vx/",
+        "r_script": "https://osf.io/69b27/",
+        "replication_project_doi": "10.17605/OSF.IO/AVY86",
+        "curator_record_candidates": [
+          3
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 38,
+        "printed_page": 37,
+        "page_row": 7,
+        "author_label": "B Monin, PJ Sawyer, MJ Marquez",
+        "final_report": "https://osf.io/a4fmg/",
+        "r_script": "https://osf.io/27gpt/",
+        "replication_project_doi": "10.17605/OSF.IO/SUYFC",
+        "curator_record_candidates": [],
+        "curator_link_basis": "no_matching_curator_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 38,
+        "printed_page": 37,
+        "page_row": 8,
+        "author_label": "BC Storm, EL Bjork, RA Bjork",
+        "final_report": "https://osf.io/byxjr/",
+        "r_script": "https://osf.io/xsmzb/",
+        "replication_project_doi": "10.17605/OSF.IO/7UFYV",
+        "curator_record_candidates": [
+          4
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 38,
+        "printed_page": 37,
+        "page_row": 9,
+        "author_label": "BK Payne, MA Burkley, MB Stokes",
+        "final_report": "https://osf.io/79y8g/",
+        "r_script": "https://osf.io/u23g9/",
+        "replication_project_doi": "10.17605/OSF.IO/TYS7B",
+        "curator_record_candidates": [
+          23
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 38,
+        "printed_page": 37,
+        "page_row": 10,
+        "author_label": "C Farris, TA Treat, RJ Viken, RM McFall",
+        "final_report": "https://osf.io/5u4km/",
+        "r_script": "https://osf.io/ihcrs/",
+        "replication_project_doi": "10.17605/OSF.IO/WMBP2",
+        "curator_record_candidates": [
+          45
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 38,
+        "printed_page": 37,
+        "page_row": 11,
+        "author_label": "C Janiszewski, D Uy",
+        "final_report": "https://osf.io/ehjdm/",
+        "r_script": "https://osf.io/8qc4x/",
+        "replication_project_doi": "10.17605/OSF.IO/HPK2M",
+        "curator_record_candidates": [
+          46
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 38,
+        "printed_page": 37,
+        "page_row": 12,
+        "author_label": "C McKinstry, R Dale, MJ Spivey",
+        "final_report": "https://osf.io/pu9nb/",
+        "r_script": "https://osf.io/8hurj/",
+        "replication_project_doi": "10.17605/OSF.IO/WZXQ9",
+        "curator_record_candidates": [
+          47
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 38,
+        "printed_page": 37,
+        "page_row": 13,
+        "author_label": "C Mitchell, S Nash, G Hall",
+        "final_report": "https://osf.io/beckg/",
+        "r_script": "https://osf.io/n539q/",
+        "replication_project_doi": "10.17605/OSF.IO/A9VRQ",
+        "curator_record_candidates": [
+          5
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 38,
+        "printed_page": 37,
+        "page_row": 14,
+        "author_label": "CJ Berry, DR Shanks, RN Henson",
+        "final_report": "https://osf.io/yc2fe/",
+        "r_script": "https://osf.io/9ivaj/",
+        "replication_project_doi": "10.17605/OSF.IO/CBWGJ",
+        "curator_record_candidates": [
+          6
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 38,
+        "printed_page": 37,
+        "page_row": 15,
+        "author_label": "CJ Soto, OP John, SD Gosling, J Potter",
+        "final_report": "https://osf.io/6zdct/",
+        "r_script": "https://osf.io/3y9sj/",
+        "replication_project_doi": "10.17605/OSF.IO/U3X7S",
+        "curator_record_candidates": [],
+        "curator_link_basis": "no_matching_curator_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 38,
+        "printed_page": 37,
+        "page_row": 16,
+        "author_label": "CP Beaman, I Neath, AM Surprenant",
+        "final_report": "https://osf.io/a6mje/",
+        "r_script": "https://osf.io/pmhd7/",
+        "replication_project_doi": "10.17605/OSF.IO/Q7HM4",
+        "curator_record_candidates": [
+          7
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 38,
+        "printed_page": 37,
+        "page_row": 17,
+        "author_label": "CR Cox, J Arndt, T Pyszczynski, J Greenberg, A Abdollahi, S Solomon",
+        "final_report": "https://osf.io/uhnd2/",
+        "r_script": "https://osf.io/fg2u9/",
+        "replication_project_doi": "10.17605/OSF.IO/853UE",
+        "curator_record_candidates": [
+          24
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 38,
+        "printed_page": 37,
+        "page_row": 18,
+        "author_label": "CS Dodson, J Darragh, A Williams",
+        "final_report": "https://osf.io/b9dpu/",
+        "r_script": "https://osf.io/dctav/",
+        "replication_project_doi": "10.17605/OSF.IO/49XEA",
+        "curator_record_candidates": [
+          8
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 38,
+        "printed_page": 37,
+        "page_row": 19,
+        "author_label": "D Albarracín, IM Handley, K Noguchi, KC McCulloch, H Li, J Leeper, RD Brown, A Earl, WP Hart",
+        "final_report": "https://osf.io/2pbaf/",
+        "r_script": "https://osf.io/gtewj/",
+        "replication_project_doi": "10.17605/OSF.IO/36DR5",
+        "curator_record_candidates": [
+          25
+        ],
+        "curator_link_basis": "ambiguous_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 38,
+        "printed_page": 37,
+        "page_row": 20,
+        "author_label": "D Albarracín, IM Handley, K Noguchi, KC McCulloch, H Li, J Leeper, RD Brown, A Earl, WP Hart",
+        "final_report": "https://osf.io/tarp4/",
+        "r_script": "https://osf.io/256xy/",
+        "replication_project_doi": "10.17605/OSF.IO/CTVEJ",
+        "curator_record_candidates": [
+          25
+        ],
+        "curator_link_basis": "ambiguous_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 39,
+        "printed_page": 38,
+        "page_row": 1,
+        "author_label": "D Ganor-Stern, J Tzelgov",
+        "final_report": "https://osf.io/7mgwh/",
+        "r_script": "https://osf.io/s5e3w/",
+        "replication_project_doi": "10.17605/OSF.IO/693JY",
+        "curator_record_candidates": [
+          9
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 39,
+        "printed_page": 38,
+        "page_row": 2,
+        "author_label": "D Mirman, JS Magnuson",
+        "final_report": "https://osf.io/r57hu/",
+        "r_script": "https://osf.io/tjzqr/",
+        "replication_project_doi": "10.17605/OSF.IO/PK952",
+        "curator_record_candidates": [
+          10
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 39,
+        "printed_page": 38,
+        "page_row": 3,
+        "author_label": "DA Armor, C Massey, AM Sackett",
+        "final_report": "https://osf.io/8u5v2/",
+        "r_script": "https://osf.io/esa3j/",
+        "replication_project_doi": "10.17605/OSF.IO/WBS96",
+        "curator_record_candidates": [
+          48
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 39,
+        "printed_page": 38,
+        "page_row": 4,
+        "author_label": "DB Centerbar, S Schnall, GL Clore, ED Garvin",
+        "final_report": "https://osf.io/wcgx5/",
+        "r_script": "https://osf.io/g29pw/",
+        "replication_project_doi": "10.17605/OSF.IO/NGXYE",
+        "curator_record_candidates": [
+          26
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 39,
+        "printed_page": 38,
+        "page_row": 5,
+        "author_label": "DM Amodio, PG Devine, E Harmon-Jones",
+        "final_report": "https://osf.io/ysxmf/",
+        "r_script": "https://osf.io/9gky5/",
+        "replication_project_doi": "10.17605/OSF.IO/DQYBC",
+        "curator_record_candidates": [
+          27
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 39,
+        "printed_page": 38,
+        "page_row": 6,
+        "author_label": "DR Addis, AT Wong, DL Schacter",
+        "final_report": "https://osf.io/9ayxi/",
+        "r_script": "https://osf.io/gfn65/",
+        "replication_project_doi": "10.17605/OSF.IO/E89GH",
+        "curator_record_candidates": [
+          49
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 39,
+        "printed_page": 38,
+        "page_row": 7,
+        "author_label": "E Harmon-Jones, C Harmon-Jones, M Fearn, JD Sigelman, P Johnson",
+        "final_report": "https://osf.io/zpwne/",
+        "r_script": "https://osf.io/79ctv/",
+        "replication_project_doi": "10.17605/OSF.IO/RQTGZ",
+        "curator_record_candidates": [],
+        "curator_link_basis": "no_matching_curator_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 39,
+        "printed_page": 38,
+        "page_row": 8,
+        "author_label": "E Nurmsoo, P Bloom",
+        "final_report": "https://osf.io/ictp5/",
+        "r_script": "https://osf.io/ewtn6/",
+        "replication_project_doi": "10.17605/OSF.IO/VK6D9",
+        "curator_record_candidates": [
+          50
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 39,
+        "printed_page": 38,
+        "page_row": 9,
+        "author_label": "E van Dijk, GA van Kleef, W Steinel, I van Beest",
+        "final_report": "https://osf.io/2idfu/",
+        "r_script": "https://osf.io/cxwev/",
+        "replication_project_doi": "10.17605/OSF.IO/4HQD6",
+        "curator_record_candidates": [
+          28
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 39,
+        "printed_page": 38,
+        "page_row": 10,
+        "author_label": "E Vul, H Pashler",
+        "final_report": "https://osf.io/7kimb/",
+        "r_script": "https://osf.io/8twa9/",
+        "replication_project_doi": "10.17605/OSF.IO/2HK76",
+        "curator_record_candidates": [
+          51
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 39,
+        "printed_page": 38,
+        "page_row": 11,
+        "author_label": "E Vul, M Nieuwenstein, N Kanwisher",
+        "final_report": "https://osf.io/jupew/",
+        "r_script": "https://osf.io/2mcdv/",
+        "replication_project_doi": "10.17605/OSF.IO/PYT4E",
+        "curator_record_candidates": [],
+        "curator_link_basis": "no_matching_curator_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 39,
+        "printed_page": 38,
+        "page_row": 12,
+        "author_label": "EJ Masicampo, RF Baumeister",
+        "final_report": "https://osf.io/897ew/",
+        "r_script": "https://osf.io/4tb8a/",
+        "replication_project_doi": "10.17605/OSF.IO/8YBK5",
+        "curator_record_candidates": [
+          52
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 39,
+        "printed_page": 38,
+        "page_row": 13,
+        "author_label": "EP Lemay, MS Clark",
+        "final_report": "https://osf.io/efjn3/",
+        "r_script": "https://osf.io/nhsdq/",
+        "replication_project_doi": "10.17605/OSF.IO/XY9MV",
+        "curator_record_candidates": [
+          29
+        ],
+        "curator_link_basis": "ambiguous_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 39,
+        "printed_page": 38,
+        "page_row": 14,
+        "author_label": "EP Lemay, MS Clark",
+        "final_report": "https://osf.io/mv3i7/",
+        "r_script": "https://osf.io/wb4vd/",
+        "replication_project_doi": "10.17605/OSF.IO/3RTVZ",
+        "curator_record_candidates": [
+          29
+        ],
+        "curator_link_basis": "ambiguous_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 39,
+        "printed_page": 38,
+        "page_row": 15,
+        "author_label": "G Hajcak, D Foti",
+        "final_report": "https://osf.io/83tsz/",
+        "r_script": "https://osf.io/vjb2a/",
+        "replication_project_doi": "10.17605/OSF.IO/HSNTD",
+        "curator_record_candidates": [
+          53
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 39,
+        "printed_page": 38,
+        "page_row": 16,
+        "author_label": "G Tabibnia, AB Satpute, MD Lieberman",
+        "final_report": "https://osf.io/56fmw/",
+        "r_script": "https://osf.io/e3ckz/",
+        "replication_project_doi": "10.17605/OSF.IO/VQZX9",
+        "curator_record_candidates": [],
+        "curator_link_basis": "no_matching_curator_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 39,
+        "printed_page": 38,
+        "page_row": 17,
+        "author_label": "GA Alvarez, A Oliva",
+        "final_report": "https://osf.io/dm2kj/",
+        "r_script": "https://osf.io/xgdqy/",
+        "replication_project_doi": "10.17605/OSF.IO/FS3UT",
+        "curator_record_candidates": [
+          54
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 39,
+        "printed_page": 38,
+        "page_row": 18,
+        "author_label": "GP Lau, AC Kay, SJ Spencer",
+        "final_report": "https://osf.io/42hgf/",
+        "r_script": "https://osf.io/cwkzu/",
+        "replication_project_doi": "10.17605/OSF.IO/FYMUE",
+        "curator_record_candidates": [
+          55
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 39,
+        "printed_page": 38,
+        "page_row": 19,
+        "author_label": "H Ersner-Hershfield, JA Mikels, SJ Sullivan, LL Carstensen",
+        "final_report": "https://osf.io/fw6hv/",
+        "r_script": "https://osf.io/qedt9/",
+        "replication_project_doi": "10.17605/OSF.IO/X5SZY",
+        "curator_record_candidates": [
+          30
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 39,
+        "printed_page": 38,
+        "page_row": 20,
+        "author_label": "J Correll",
+        "final_report": "https://osf.io/hzka3/",
+        "r_script": "https://osf.io/476wy/",
+        "replication_project_doi": "10.17605/OSF.IO/8DZPJ",
+        "curator_record_candidates": [
+          31
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 39,
+        "printed_page": 38,
+        "page_row": 21,
+        "author_label": "J Förster, N Liberman, S Kuschel",
+        "final_report": "https://osf.io/sxnu6/",
+        "r_script": "https://osf.io/h2r9c/",
+        "replication_project_doi": "10.17605/OSF.IO/AK3RJ",
+        "curator_record_candidates": [],
+        "curator_link_basis": "no_matching_curator_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 39,
+        "printed_page": 38,
+        "page_row": 22,
+        "author_label": "J Winawer, AC Huk, L Boroditsky",
+        "final_report": "https://osf.io/ertbg/",
+        "r_script": "https://osf.io/efu3h/",
+        "replication_project_doi": "10.17605/OSF.IO/M9SUF",
+        "curator_record_candidates": [
+          56
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 39,
+        "printed_page": 38,
+        "page_row": 23,
+        "author_label": "JA Richeson, S Trawalter",
+        "final_report": "https://osf.io/phwi4/",
+        "r_script": "https://osf.io/wi6hv/",
+        "replication_project_doi": "10.17605/OSF.IO/S2D6T",
+        "curator_record_candidates": [
+          57
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 39,
+        "printed_page": 38,
+        "page_row": 24,
+        "author_label": "JE Marsh, F Vachon, DM Jones",
+        "final_report": "https://osf.io/sqcwk/",
+        "r_script": "https://osf.io/pfmwj/",
+        "replication_project_doi": "10.17605/OSF.IO/VJ2XR",
+        "curator_record_candidates": [],
+        "curator_link_basis": "no_matching_curator_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 39,
+        "printed_page": 38,
+        "page_row": 25,
+        "author_label": "JI Campbell, ND Robert",
+        "final_report": "https://osf.io/bux7k/",
+        "r_script": "https://osf.io/z75yu/",
+        "replication_project_doi": "10.17605/OSF.IO/689XC",
+        "curator_record_candidates": [],
+        "curator_link_basis": "no_matching_curator_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 39,
+        "printed_page": 38,
+        "page_row": 26,
+        "author_label": "JJ Exline, RF Baumeister, AL Zell, AJ Kraft, CV Witvliet",
+        "final_report": "https://osf.io/es7ub/",
+        "r_script": "https://osf.io/jfigk/",
+        "replication_project_doi": "10.17605/OSF.IO/NRJS5",
+        "curator_record_candidates": [
+          32
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 40,
+        "printed_page": 39,
+        "page_row": 1,
+        "author_label": "JL Risen, T Gilovich",
+        "final_report": "https://osf.io/wvcgb/",
+        "r_script": "https://osf.io/itc9q/",
+        "replication_project_doi": "10.17605/OSF.IO/BFZN9",
+        "curator_record_candidates": [
+          33
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 40,
+        "printed_page": 39,
+        "page_row": 2,
+        "author_label": "JL Tracy, RW Robins",
+        "final_report": "https://osf.io/9uqxr/",
+        "r_script": "https://osf.io/k7huw/",
+        "replication_project_doi": "10.17605/OSF.IO/TY9XH",
+        "curator_record_candidates": [],
+        "curator_link_basis": "no_matching_curator_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 40,
+        "printed_page": 39,
+        "page_row": 3,
+        "author_label": "JR Crosby, B Monin, D Richardson",
+        "final_report": "https://osf.io/nkaw4/",
+        "r_script": "https://osf.io/3nay6/",
+        "replication_project_doi": "10.17605/OSF.IO/HB7KJ",
+        "curator_record_candidates": [],
+        "curator_link_basis": "no_matching_curator_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 40,
+        "printed_page": 39,
+        "page_row": 4,
+        "author_label": "JR Schmidt, D Besner",
+        "final_report": "https://osf.io/bskwq/",
+        "r_script": "https://osf.io/ktgnq/",
+        "replication_project_doi": "10.17605/OSF.IO/X5B6D",
+        "curator_record_candidates": [
+          11
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 40,
+        "printed_page": 39,
+        "page_row": 5,
+        "author_label": "JS Nairne, JN Pandeirada, SR Thompson",
+        "final_report": "https://osf.io/v4d2b/",
+        "r_script": "https://osf.io/witg3/",
+        "replication_project_doi": "10.17605/OSF.IO/ZC468",
+        "curator_record_candidates": [
+          58
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 40,
+        "printed_page": 39,
+        "page_row": 6,
+        "author_label": "JT Larsen, AR McKibban",
+        "final_report": "https://osf.io/h4cbg/",
+        "r_script": "https://osf.io/qewvf/",
+        "replication_project_doi": "10.17605/OSF.IO/K5CWT",
+        "curator_record_candidates": [
+          59
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 40,
+        "printed_page": 39,
+        "page_row": 7,
+        "author_label": "K Fiedler",
+        "final_report": "https://osf.io/vtz2i/",
+        "r_script": "https://osf.io/4m8ir/",
+        "replication_project_doi": "10.17605/OSF.IO/3FJVT",
+        "curator_record_candidates": [],
+        "curator_link_basis": "no_matching_curator_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 40,
+        "printed_page": 39,
+        "page_row": 8,
+        "author_label": "K Oberauer",
+        "final_report": "https://osf.io/n32zj/",
+        "r_script": "https://osf.io/vhzi6/",
+        "replication_project_doi": "10.17605/OSF.IO/9P2QR",
+        "curator_record_candidates": [
+          12
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 40,
+        "printed_page": 39,
+        "page_row": 9,
+        "author_label": "KA Ranganath, BA Nosek",
+        "final_report": "https://osf.io/9xt25/",
+        "r_script": "https://osf.io/m4xp8/",
+        "replication_project_doi": "10.17605/OSF.IO/PX56H",
+        "curator_record_candidates": [
+          60
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 40,
+        "printed_page": 39,
+        "page_row": 10,
+        "author_label": "KD Vohs, JW Schooler",
+        "final_report": "https://osf.io/2nf3u/",
+        "r_script": "https://osf.io/eyk8w/",
+        "replication_project_doi": "10.17605/OSF.IO/3F9KR",
+        "curator_record_candidates": [
+          61
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 40,
+        "printed_page": 39,
+        "page_row": 11,
+        "author_label": "KE Stanovich, RF West",
+        "final_report": "https://osf.io/p3gz2/",
+        "r_script": "https://osf.io/jv4tw/",
+        "replication_project_doi": "10.17605/OSF.IO/7BNFP",
+        "curator_record_candidates": [
+          34
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 40,
+        "printed_page": 39,
+        "page_row": 12,
+        "author_label": "KL Blankenship, DT Wegener",
+        "final_report": "https://osf.io/v3e2z/",
+        "r_script": "https://osf.io/4vuhw/",
+        "replication_project_doi": "10.17605/OSF.IO/KG2X5",
+        "curator_record_candidates": [
+          35
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 40,
+        "printed_page": 39,
+        "page_row": 13,
+        "author_label": "KR Morrison, DT Miller",
+        "final_report": "https://osf.io/2jwi6/",
+        "r_script": "https://osf.io/hau4p/",
+        "replication_project_doi": "10.17605/OSF.IO/JHN4G",
+        "curator_record_candidates": [],
+        "curator_link_basis": "no_matching_curator_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 40,
+        "printed_page": 39,
+        "page_row": 14,
+        "author_label": "L Demany, W Trost, M Serman, C Semal",
+        "final_report": "https://osf.io/wx74s/",
+        "r_script": "https://osf.io/dw4xu/",
+        "replication_project_doi": "10.17605/OSF.IO/WM2A8",
+        "curator_record_candidates": [],
+        "curator_link_basis": "no_matching_curator_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 40,
+        "printed_page": 39,
+        "page_row": 15,
+        "author_label": "L Sahakyan, PF Delaney, ER Waldum",
+        "final_report": "https://osf.io/kcwfa/",
+        "r_script": "https://osf.io/2hasj/",
+        "replication_project_doi": "10.17605/OSF.IO/BK79Y",
+        "curator_record_candidates": [
+          13
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 40,
+        "printed_page": 39,
+        "page_row": 16,
+        "author_label": "LE Williams, JA Bargh",
+        "final_report": "https://osf.io/7uh8g/",
+        "r_script": "https://osf.io/85bnh/",
+        "replication_project_doi": "10.17605/OSF.IO/P87CN",
+        "curator_record_candidates": [],
+        "curator_link_basis": "no_matching_curator_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 40,
+        "printed_page": 39,
+        "page_row": 17,
+        "author_label": "LS Colzato, MT Bajo, W van den Wildenberg, D Paolieri, S Nieuwenhuis, W La Heij, B Hommel",
+        "final_report": "https://osf.io/a5ukz/",
+        "r_script": "https://osf.io/kb59n/",
+        "replication_project_doi": "10.17605/OSF.IO/NRA37",
+        "curator_record_candidates": [],
+        "curator_link_basis": "no_matching_curator_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 40,
+        "printed_page": 39,
+        "page_row": 18,
+        "author_label": "M Bassok, SF Pedigo, AT Oskarsson",
+        "final_report": "https://osf.io/irgbs/",
+        "r_script": "https://osf.io/25vhj/",
+        "replication_project_doi": "10.17605/OSF.IO/3VA2J",
+        "curator_record_candidates": [
+          14
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 40,
+        "printed_page": 39,
+        "page_row": 19,
+        "author_label": "M Couture, D Lafond, S Tremblay",
+        "final_report": "https://osf.io/qm5n6/",
+        "r_script": "https://osf.io/3zg7e/",
+        "replication_project_doi": "10.17605/OSF.IO/MGHVS",
+        "curator_record_candidates": [],
+        "curator_link_basis": "no_matching_curator_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 40,
+        "printed_page": 39,
+        "page_row": 20,
+        "author_label": "M Koo, A Fishbach",
+        "final_report": "https://osf.io/68m2c/",
+        "r_script": "https://osf.io/p5i9j/",
+        "replication_project_doi": "10.17605/OSF.IO/7CZWD",
+        "curator_record_candidates": [],
+        "curator_link_basis": "no_matching_curator_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 40,
+        "printed_page": 39,
+        "page_row": 21,
+        "author_label": "M Reynolds, D Besner",
+        "final_report": "https://osf.io/fkcn5/",
+        "r_script": "https://osf.io/yscmg/",
+        "replication_project_doi": "10.17605/OSF.IO/RC2KZ",
+        "curator_record_candidates": [
+          15
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 40,
+        "printed_page": 39,
+        "page_row": 22,
+        "author_label": "M Tamir, C Mitchell, JJ Gross",
+        "final_report": "https://osf.io/7i2tf/",
+        "r_script": "https://osf.io/mwgub/",
+        "replication_project_doi": "10.17605/OSF.IO/TR7FP",
+        "curator_record_candidates": [],
+        "curator_link_basis": "no_matching_curator_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 40,
+        "printed_page": 39,
+        "page_row": 23,
+        "author_label": "MD Henderson, Y de Liver, PM Gollwitzer",
+        "final_report": "https://osf.io/cjr7d/",
+        "r_script": "https://osf.io/b2ejv/",
+        "replication_project_doi": "10.17605/OSF.IO/45VWM",
+        "curator_record_candidates": [],
+        "curator_link_basis": "no_matching_curator_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 40,
+        "printed_page": 39,
+        "page_row": 24,
+        "author_label": "MJ Yap, DA Balota, CS Tse, D Besner",
+        "final_report": "https://osf.io/dh4jx/",
+        "r_script": "https://osf.io/nuab4/",
+        "replication_project_doi": "10.17605/OSF.IO/397FH",
+        "curator_record_candidates": [
+          16
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 40,
+        "printed_page": 39,
+        "page_row": 25,
+        "author_label": "N Epley, S Akalis, A Waytz, JT Cacioppo",
+        "final_report": "https://osf.io/m5a2c/",
+        "r_script": "https://osf.io/utcr3/",
+        "replication_project_doi": "10.17605/OSF.IO/HT9DU",
+        "curator_record_candidates": [],
+        "curator_link_basis": "no_matching_curator_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": 40,
+        "page_row": 1,
+        "author_label": "N Halevy, G Bornstein, L Sagiv",
+        "final_report": "https://osf.io/sjwcd/",
+        "r_script": "https://osf.io/7xyi5/",
+        "replication_project_doi": "10.17605/OSF.IO/K82YB",
+        "curator_record_candidates": [
+          62
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": 40,
+        "page_row": 2,
+        "author_label": "N Janssen, FX Alario, A Caramazza",
+        "final_report": "https://osf.io/e3ry5/",
+        "r_script": "https://osf.io/7cab3/",
+        "replication_project_doi": "10.17605/OSF.IO/QMPKY",
+        "curator_record_candidates": [
+          63
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": 40,
+        "page_row": 3,
+        "author_label": "N Janssen, W Schirm, BZ Mahon, A Caramazza",
+        "final_report": "https://osf.io/5p7i6/",
+        "r_script": "https://osf.io/iwaqf/",
+        "replication_project_doi": "10.17605/OSF.IO/8QRTD",
+        "curator_record_candidates": [
+          17
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": 40,
+        "page_row": 4,
+        "author_label": "N Shnabel, A Nadler",
+        "final_report": "https://osf.io/fuj2c/",
+        "r_script": "https://osf.io/5bwva/",
+        "replication_project_doi": "10.17605/OSF.IO/3M7QW",
+        "curator_record_candidates": [
+          36
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": 40,
+        "page_row": 5,
+        "author_label": "NB Turk-Browne, PJ Isola, BJ Scholl, TA Treat",
+        "final_report": "https://osf.io/ktnmc/",
+        "r_script": "https://osf.io/gpvrm/",
+        "replication_project_doi": "10.17605/OSF.IO/CHF7M",
+        "curator_record_candidates": [
+          18
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": 40,
+        "page_row": 6,
+        "author_label": "NO Rule, N Ambady",
+        "final_report": "https://osf.io/4peq6/",
+        "r_script": "https://osf.io/2bu9s/",
+        "replication_project_doi": "10.17605/OSF.IO/3UW96",
+        "curator_record_candidates": [
+          37
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": 40,
+        "page_row": 7,
+        "author_label": "P Bressan, D Stranieri",
+        "final_report": "https://osf.io/7vriw/",
+        "r_script": "https://osf.io/2a5ru/",
+        "replication_project_doi": "10.17605/OSF.IO/J3CFM",
+        "curator_record_candidates": [
+          64,
+          65
+        ],
+        "curator_link_basis": "ambiguous_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": 40,
+        "page_row": 8,
+        "author_label": "P Bressan, D Stranieri",
+        "final_report": "https://osf.io/7vriw/",
+        "r_script": "https://osf.io/47cs8/",
+        "replication_project_doi": "10.17605/OSF.IO/J3CFM",
+        "curator_record_candidates": [
+          64,
+          65
+        ],
+        "curator_link_basis": "ambiguous_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": 40,
+        "page_row": 9,
+        "author_label": "P Fischer, S Schulz-Hardt, D Frey",
+        "final_report": "https://osf.io/5afur/",
+        "r_script": "https://osf.io/bajxq/",
+        "replication_project_doi": "10.17605/OSF.IO/CY9V4",
+        "curator_record_candidates": [],
+        "curator_link_basis": "no_matching_curator_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": 40,
+        "page_row": 10,
+        "author_label": "P Fischer, T Greitemeyer, D Frey",
+        "final_report": "https://osf.io/9pnct/",
+        "r_script": "https://osf.io/7htc9/",
+        "replication_project_doi": "10.17605/OSF.IO/E35Y2",
+        "curator_record_candidates": [],
+        "curator_link_basis": "no_matching_curator_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": 40,
+        "page_row": 11,
+        "author_label": "PA Goff, CM Steele, PG Davies",
+        "final_report": "https://osf.io/7q5us/",
+        "r_script": "https://osf.io/xfj5w/",
+        "replication_project_doi": "10.17605/OSF.IO/PKTMA",
+        "curator_record_candidates": [
+          38
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": 40,
+        "page_row": 12,
+        "author_label": "PA White",
+        "final_report": "https://osf.io/x7c9i/",
+        "r_script": "https://osf.io/ygh35/",
+        "replication_project_doi": "10.17605/OSF.IO/Y8NJT",
+        "curator_record_candidates": [
+          19
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": 40,
+        "page_row": 13,
+        "author_label": "PW Eastwick, EJ Finkel",
+        "final_report": "https://osf.io/5pjsn/",
+        "r_script": "https://osf.io/x3hbe/",
+        "replication_project_doi": "10.17605/OSF.IO/ZDW87",
+        "curator_record_candidates": [
+          39
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": 40,
+        "page_row": 14,
+        "author_label": "S Farrell",
+        "final_report": "https://osf.io/tqf2u/",
+        "r_script": "https://osf.io/nmpdc/",
+        "replication_project_doi": "10.17605/OSF.IO/BVU64",
+        "curator_record_candidates": [
+          20
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": 40,
+        "page_row": 15,
+        "author_label": "S Forti, GW Humphreys",
+        "final_report": "https://osf.io/nhqgs/",
+        "r_script": "https://osf.io/jknef/",
+        "replication_project_doi": "10.17605/OSF.IO/FJ6E8",
+        "curator_record_candidates": [
+          66
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": 40,
+        "page_row": 16,
+        "author_label": "S Pacton, P Perruchet",
+        "final_report": "https://osf.io/asn7w/",
+        "r_script": "https://osf.io/3kn4c/",
+        "replication_project_doi": "10.17605/OSF.IO/FSUT4",
+        "curator_record_candidates": [
+          21
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": 40,
+        "page_row": 17,
+        "author_label": "S Schnall, J Benton, S Harvey",
+        "final_report": "https://osf.io/2dem3/",
+        "r_script": "https://osf.io/pkaqw/",
+        "replication_project_doi": "10.17605/OSF.IO/7XUPR",
+        "curator_record_candidates": [
+          67
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": 40,
+        "page_row": 18,
+        "author_label": "SE Palmer, T Ghose",
+        "final_report": "https://osf.io/en42q/",
+        "r_script": "https://osf.io/jnqky/",
+        "replication_project_doi": "10.17605/OSF.IO/GKNAU",
+        "curator_record_candidates": [
+          68
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": 40,
+        "page_row": 19,
+        "author_label": "SJ Heine, EE Buchtel, A Norenzayan",
+        "final_report": "https://osf.io/g4hn3/",
+        "r_script": "https://osf.io/akv6y/",
+        "replication_project_doi": "10.17605/OSF.IO/PUA6S",
+        "curator_record_candidates": [
+          69
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": 40,
+        "page_row": 20,
+        "author_label": "SK Moeller, MD Robinson, DL Zabelina",
+        "final_report": "https://osf.io/7dybc/",
+        "r_script": "https://osf.io/uevha/",
+        "replication_project_doi": "10.17605/OSF.IO/76J48",
+        "curator_record_candidates": [
+          70
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": 40,
+        "page_row": 21,
+        "author_label": "SL Murray, JL Derrick, S Leder, JG Holmes",
+        "final_report": "https://osf.io/3hndq/",
+        "r_script": "https://osf.io/9ue7j/",
+        "replication_project_doi": "10.17605/OSF.IO/T75E3",
+        "curator_record_candidates": [
+          40
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": 40,
+        "page_row": 22,
+        "author_label": "SM McCrea",
+        "final_report": "https://osf.io/ytxgr/",
+        "r_script": "https://osf.io/7pdh8/",
+        "replication_project_doi": "10.17605/OSF.IO/2KJGZ",
+        "curator_record_candidates": [
+          41
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": 40,
+        "page_row": 23,
+        "author_label": "T Goschke, G Dreisbach",
+        "final_report": "https://osf.io/pnius/",
+        "r_script": "https://osf.io/mvdsw/",
+        "replication_project_doi": "10.17605/OSF.IO/RKQW2",
+        "curator_record_candidates": [
+          71
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": 40,
+        "page_row": 24,
+        "author_label": "T Makovski, R Sussman, YV Jiang",
+        "final_report": "https://osf.io/xtcuv/",
+        "r_script": "https://osf.io/saq6x/",
+        "replication_project_doi": "10.17605/OSF.IO/BHNKQ",
+        "curator_record_candidates": [
+          22
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": 40,
+        "page_row": 25,
+        "author_label": "TJ Pleskac",
+        "final_report": "https://osf.io/gyn9e/",
+        "r_script": "https://osf.io/scqrd/",
+        "replication_project_doi": "10.17605/OSF.IO/3AMJ4",
+        "curator_record_candidates": [],
+        "curator_link_basis": "no_matching_curator_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": 40,
+        "page_row": 26,
+        "author_label": "V LoBue, JS DeLoache",
+        "final_report": "https://osf.io/5ygej/",
+        "r_script": "https://osf.io/p67kr/",
+        "replication_project_doi": "10.17605/OSF.IO/CSM3D",
+        "curator_record_candidates": [
+          72
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 41,
+        "printed_page": 40,
+        "page_row": 27,
+        "author_label": "V Purdie-Vaughns, CM Steele, PG Davies, R Ditlmann, JR Crosby",
+        "final_report": "https://osf.io/3rxvs/",
+        "r_script": "https://osf.io/5vdrg/",
+        "replication_project_doi": "10.17605/OSF.IO/2R7NK",
+        "curator_record_candidates": [
+          42
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 42,
+        "printed_page": 41,
+        "page_row": 1,
+        "author_label": "X Dai, K Wertenbroch, CM Brendl",
+        "final_report": "https://osf.io/js7gd/",
+        "r_script": "https://osf.io/aigrv/",
+        "replication_project_doi": "10.17605/OSF.IO/P6JXM",
+        "curator_record_candidates": [],
+        "curator_link_basis": "no_matching_curator_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      },
+      {
+        "pdf_page": 42,
+        "printed_page": 41,
+        "page_row": 2,
+        "author_label": "Z Estes, M Verges, LW Barsalou",
+        "final_report": "https://osf.io/b7zek/",
+        "r_script": "https://osf.io/eqp4w/",
+        "replication_project_doi": "10.17605/OSF.IO/Z6QW2",
+        "curator_record_candidates": [
+          73
+        ],
+        "curator_link_basis": "unique_author_label",
+        "master_study_id": null,
+        "report_access": "linked_only_contents_unverified"
+      }
+    ],
+    "original_articles": [
+      {
+        "author_label": "D Albarracín, IM Handley, K Noguchi, KC McCulloch, H Li, J Leeper, RD Brown, A Earl, WP Hart",
+        "original": "Increasing and decreasing motor and cognitive output: A model of general action and inaction goals. J. Pers. Soc. Psychol. 95, 510–523 (2008).",
+        "locator": "PDF 32/printed 31, ref. 40; PDF 52/printed 51, Guide to the Information Commons, paragraph beginning Two of the articles",
+        "reported_replications": [
+          "experiment 7 in lab",
+          "experiment 5 online (secondary)"
+        ],
+        "link_to_specific_roster_rows": "unverified",
+        "identity_level": "article and two reported variants; variant-to-directory-row mapping unverified"
+      },
+      {
+        "author_label": "P Bressan, D Stranieri",
+        "original": "The best men are (not always) already taken: Female preference for single versus attached males depends on conception risk. Psychol. Sci. 19, 145–151 (2008).",
+        "locator": "PDF 32/printed 31, ref. 39; PDF 52/printed 51, Guide to the Information Commons, paragraph beginning Two of the articles",
+        "reported_replications": [
+          "lab",
+          "online (secondary)"
+        ],
+        "link_to_specific_roster_rows": "unverified",
+        "identity_level": "article and two reported variants; variant-to-directory-row mapping unverified"
+      },
+      {
+        "author_label": "A Roelofs",
+        "original": "Tracing Attention and the Activation Flow in Spoken Word Planning Using Eye Movements. JEP:LMC 34(2), 353–368 (2008), 10.1037/0278-7393.34.2.353. Author-hosted typeset copy SHA-256 ef11dedb3455bd7581de88bfffc77fcc8ad6e4308bb2b770b646d1c54b884e26",
+        "locator": "RPP01-Roelofs-2008-author-copy.pdf, PDF 10 / printed 362, Experiment 3 Method and Table 3. Fourteen new participants, vocal latency task by relation reported separately by participant F1 and by item F2. Curator effective no=15; the primary comparison and participant/effective n linkage remain unverified. RPP final report janu3 historically returned 403.",
+        "identity_level": "bibliographic candidate for the curator label; exact focal test unverified"
+      },
+      {
+        "author_label": "AL Morris, ML Still",
+        "original": "Now you see it, now you don't: repetition blindness for nonwords. JEP:LMC 34(1), 146–166 (2008), 10.1037/0278-7393.34.1.146.",
+        "locator": "source-verification3-rpp/ACCESS-AND-VERSION-REGISTER.json #/morris_original_bibliography and #/items/1,3–6. Indexed bibliography, abstract/first-page preview only in prior review (November 7); final report 5f42t historically returned 403.",
+        "identity_level": "bibliographic candidate for the curator label; exact focal test unverified"
+      }
+    ],
+    "project_denominators": [
+      {
+        "source": "osc_ms",
+        "pdf_page": 6,
+        "scope": "RPP sampling frame",
+        "finding": "The project matched teams to 2008 articles from Psychological Science, JPSP and JEP:LMC. The first 20 articles from each journal were initially available.",
+        "anchor": "The first replication teams could select"
+      },
+      {
+        "source": "osc_ms",
+        "pdf_page": 7,
+        "scope": "RPP target selection",
+        "finding": "The default was the last experiment. Exceptions could reflect feasibility or original-author recommendation. Of 100 completed replications, 84 targeted the last study. One key inference was identified in advance.",
+        "anchor": "By default, the last experiment"
+      },
+      {
+        "source": "osc_ms",
+        "pdf_page": 8,
+        "scope": "RPP article and replication denominators",
+        "finding": "488 articles, 158 eligible for selection, 111 distinct articles claimed, 113 replications pursued and 100 completed by deadline. Of 47 unclaimed articles, six were considered infeasible and 41 remained eligible but unclaimed.",
+        "anchor": "Of the 47 articles from the eligible pool"
+      },
+      {
+        "source": "osc_ms",
+        "pdf_page": 52,
+        "scope": "RPP repeated articles",
+        "finding": "Two articles were replicated twice. Ref. 39 had a laboratory and a secondary online replication. Ref. 40, Albarracín et al., had Experiment 7 in the laboratory and Experiment 5 online. The two secondary replications count within 113 pursued and 100 completed.",
+        "anchor": "Two of the articles available for replication"
+      },
+      {
+        "source": "osc_ms",
+        "pdf_page": 53,
+        "scope": "RPP available p values and classifications",
+        "finding": "99 pairs had both p values and all 100 had significance classifications. Four p values slightly above .05 were treated as significant.",
+        "anchor": "these studies were treated as significant"
+      },
+      {
+        "source": "osc_ms",
+        "pdf_page": 69,
+        "scope": "RPP original-null exclusion for the statistical significance criterion",
+        "finding": "OSC IDs 26, 89 and 135 reported original null effects. The publication excluded them from its significance criterion, giving 97/100. An ID-to-author crosswalk is unverified.",
+        "anchor": "Three original studies reported null effects"
+      },
+      {
+        "source": "osc_ms",
+        "pdf_page": 69,
+        "scope": "RPP unavailable p values",
+        "finding": "OSC ID 59: both p values unavailable but both tests reported significant. ID 69: authors manually entered p values for binomial tests. No missing p values were filled for this inventory.",
+        "anchor": "of study 59 could neither be retrieved nor recalculated"
+      },
+      {
+        "source": "osc_ms",
+        "pdf_page": 75,
+        "scope": "RPP correlation effect-size exclusion",
+        "finding": "No correlation per df could be computed for IDs 59, 69 and 77. An alternate-scale comparison was possible for IDs 59 and 69, while ID 77 could not be compared. Denominators were 97/100 for complete correlation effects and 99/100 for comparing magnitude on any available scale.",
+        "anchor": "59, 69, and 77"
+      },
+      {
+        "source": "osc_ms",
+        "pdf_page": 75,
+        "scope": "RPP subset MA",
+        "finding": "A3 tabulates 69 t/F(1,df) pairs and four r pairs for the meta-analytic estimate, totaling 73/100. No item-level membership is inferred from this count.",
+        "anchor": "Total 100 99 73 75 95"
+      },
+      {
+        "source": "osc_ms",
+        "pdf_page": 84,
+        "scope": "RPP version inconsistency for computable standard errors",
+        "finding": "Appendix A7 describes 74 study-pairs when discussing r, t and F(1,df2). The same manuscript Table 1 and Appendix A3, the published Table 1, and the curator manual give 73 for the meta-analytic subset. No extra pair is identified.",
+        "anchor": "which was for 74"
+      },
+      {
+        "source": "osc_ms",
+        "pdf_page": 53,
+        "scope": "RPP version inconsistency for CI coverage",
+        "finding": "Supplemental Preliminary analyses say 94 (75+19) for CI coverage. The same manuscript Table 1 and Appendix A3 and the published Table 1 give 95. This discrepancy is not resolved here.",
+        "anchor": "94 (75+19)"
+      },
+      {
+        "source": "osc",
+        "pdf_page": 4,
+        "scope": "RPP published denominators by outcome",
+        "finding": "Published Table 1 gives 97/100 for the original-positive significance criterion (three original nulls excluded), 97/100 for mean original and replication effect sizes, 73/100 for meta-analytic mean estimates, 75/100 for percent meta-analytic significant and 95/100 for original effect size within the replication CI. Four slightly above-threshold original p values were classified positive.",
+        "anchor": "reproducibility rates and effect sizes for original and replication studies"
+      },
+      {
+        "source": "osc_ms",
+        "pdf_page": 12,
+        "scope": "OSC Table 1, replication significant in original direction",
+        "finding": "35 of 97 originally positive findings. Four original p values just above .05 were treated as positive. Their identities are not established by similarity to the curator’s eight p-filter exclusions.",
+        "anchor": "35 / 97"
+      },
+      {
+        "source": "osc",
+        "pdf_page": 5,
+        "scope": "Four original significance exceptions",
+        "finding": "OSC retained as positive the published cases with original p values 0.0508, 0.0514, 0.0516 and 0.0567. The passage names no authors for those four cases.",
+        "anchor": "P=0.0508,0.0514,0.0516,and0.0567"
+      }
+    ],
+    "documented_id_decisions": [
+      {
+        "ids": [
+          26,
+          89,
+          135
+        ],
+        "scope": "replication assessed using significance of originally positive effects",
+        "decision": "excluded as original nulls",
+        "denominator": "97 of 100 completed",
+        "passage": "Appendix A1, PDF/printed 69, Remarks P values and significance, last bullet; Table 1, PDF 12/printed 11, caption.",
+        "pdf_page": 69,
+        "anchor": "Three original studies reported null effects (studies 26, 89, and 135).",
+        "id_text": "26, 89, and 135"
+      },
+      {
+        "ids": [
+          59
+        ],
+        "scope": "paired numerical p values",
+        "decision": "Neither p could be retrieved or recalculated; both known significant",
+        "denominator": "99 of 100 completed have complete paired p values; 100 have replication significance",
+        "passage": "Appendix A1 PDF/printed 69, Remarks P values and significance, fourth bullet; PDF 53/printed 52, Preliminary analyses, Table S1.",
+        "pdf_page": 69,
+        "anchor": "The P values of study 59 could neither be retrieved nor recalculated",
+        "id_text": "59"
+      },
+      {
+        "ids": [
+          59,
+          69,
+          77
+        ],
+        "scope": "correlation per df comparison",
+        "decision": "no correlation per df could be computed",
+        "denominator": "97 of 100 completed",
+        "passage": "A3 PDF/printed 75, Remarks effect sizes, third bullet.",
+        "pdf_page": 75,
+        "anchor": "could be computed for study-pairs 59, 69, and 77, hence 97 study-pairs",
+        "id_text": "59, 69, and 77"
+      },
+      {
+        "ids": [
+          59,
+          69
+        ],
+        "scope": "relative magnitude on any reported scale",
+        "decision": "compared on alternative scale",
+        "denominator": "99 of 100 completed",
+        "passage": "A3 PDF/printed 75, fourth bullet and Total frequency; columns BQ and BZ for 59, BG and BZ for 69.",
+        "pdf_page": 75,
+        "anchor": "For study-pairs 59 and 69 effect sizes could be compared on another scale",
+        "id_text": "59 and 69"
+      },
+      {
+        "ids": [
+          77
+        ],
+        "scope": "relative magnitude on any reported scale",
+        "decision": "effect sizes could not be compared",
+        "denominator": "99 of 100 completed",
+        "passage": "A3 PDF/printed 75, fourth bullet and Total frequency.",
+        "pdf_page": 75,
+        "anchor": "For study-pair 77 the effect sizes could not be compared",
+        "id_text": "77"
+      },
+      {
+        "ids": [
+          12,
+          13
+        ],
+        "scope": "alternative coverage of original effect by replication CI",
+        "decision": "F with numerator df >1 handled by other procedures; outside correlation-SE subset by A3/A5 rule",
+        "denominator": "22 other-statistics pairs (18 F, 4 chi-square); A3 table has 73/100 for MA and 95/100 for coverage",
+        "passage": "Appendix A5 PDF/printed 77, labelled per-study entries; p.77 opening paragraph; A3 p.75 table.",
+        "pdf_page": 77,
+        "id_source": "study headings in Appendix A5"
+      },
+      {
+        "ids": [
+          17,
+          22,
+          43,
+          46,
+          50
+        ],
+        "scope": "alternative coverage of original effect by replication CI",
+        "decision": "F with numerator df >1 handled by other procedures; outside correlation-SE subset by A3/A5 rule",
+        "denominator": "22 other-statistics pairs (18 F, 4 chi-square); A3 table has 73/100 for MA and 95/100 for coverage",
+        "passage": "Appendix A5 PDF/printed 78, labelled per-study entries; p.77 opening paragraph; A3 p.75 table.",
+        "pdf_page": 78,
+        "id_source": "study headings in Appendix A5"
+      },
+      {
+        "ids": [
+          55,
+          64,
+          80,
+          86,
+          117,
+          132
+        ],
+        "scope": "alternative coverage of original effect by replication CI",
+        "decision": "F with numerator df >1 handled by other procedures; outside correlation-SE subset by A3/A5 rule",
+        "denominator": "22 other-statistics pairs (18 F, 4 chi-square); A3 table has 73/100 for MA and 95/100 for coverage",
+        "passage": "Appendix A5 PDF/printed 79, labelled per-study entries; p.77 opening paragraph; A3 p.75 table.",
+        "pdf_page": 79,
+        "id_source": "study headings in Appendix A5"
+      },
+      {
+        "ids": [
+          139,
+          140,
+          142,
+          143,
+          25
+        ],
+        "scope": "alternative coverage of original effect by replication CI",
+        "decision": "F with numerator df >1 handled by other procedures; outside correlation-SE subset by A3/A5 rule",
+        "denominator": "22 other-statistics pairs (18 F, 4 chi-square); A3 table has 73/100 for MA and 95/100 for coverage",
+        "passage": "Appendix A5 PDF/printed 80, labelled per-study entries; p.77 opening paragraph; A3 p.75 table.",
+        "pdf_page": 80,
+        "id_source": "study headings in Appendix A5"
+      },
+      {
+        "ids": [
+          73,
+          84,
+          104,
+          165
+        ],
+        "scope": "alternative coverage of original effect by replication CI",
+        "decision": "chi-square handled by other procedures; outside correlation-SE subset by A3/A5 rule",
+        "denominator": "22 other-statistics pairs (18 F, 4 chi-square); A3 table has 73/100 for MA and 95/100 for coverage",
+        "passage": "Appendix A5 PDF/printed 82, labelled per-study entries; p.77 opening paragraph; A3 p.75 table.",
+        "pdf_page": 82,
+        "id_source": "study headings in Appendix A5"
+      },
+      {
+        "ids": [
+          7,
+          15,
+          47,
+          94,
+          120,
+          140
+        ],
+        "scope": "p-value provenance",
+        "decision": "One-tailed p values used under the source rule.",
+        "denominator": "OSC, 100 completed replications; Appendix A1 names these six cases.",
+        "pdf_page": 69,
+        "passage": "Appendix A1, Remarks P values and significance, first bullet.",
+        "anchor": "with the exception of studies 7, 15, 47, 94, 120, 140 because the P values were one-tailed",
+        "id_text": "7, 15, 47, 94, 120, 140"
+      },
+      {
+        "ids": [
+          82
+        ],
+        "scope": "p-value provenance",
+        "decision": "The replication team’s reported p value was retained because the recalculation used a different test.",
+        "denominator": "OSC, 100 completed replications; one named case.",
+        "pdf_page": 69,
+        "passage": "Appendix A1, Remarks P values and significance, second bullet.",
+        "anchor": "For study 82 we used the reported P value",
+        "id_text": "82"
+      },
+      {
+        "ids": [
+          69
+        ],
+        "scope": "p-value provenance",
+        "decision": "The authors manually entered p values in the master file for the binomial tests.",
+        "denominator": "OSC, 100 completed replications; one named case.",
+        "pdf_page": 69,
+        "passage": "Appendix A1, Remarks P values and significance, third bullet.",
+        "anchor": "For study 69 the P values of both original and replication study were entered manually.",
+        "id_text": "69"
+      },
+      {
+        "ids": [
+          120,
+          154
+        ],
+        "scope": "direction coding",
+        "decision": "Originally negative effects coded positive in the source.",
+        "denominator": "OSC, 100 completed replications; Appendix A3 identifies two original effects.",
+        "pdf_page": 75,
+        "passage": "Appendix A3, Remarks effect sizes, first bullet.",
+        "anchor": "The effect sizes of original studies 120 and 154 were coded as positive",
+        "id_text": "120 and 154"
+      }
+    ],
+    "master_id_link": "The directory labels and CSV record numbers do not supply a master numeric study ID. Appendix decisions retain their own identifier namespace.",
+    "shared_locator_note": "Bressan directory entries on PDF 41 share the final-report locator and DOI, but list different R scripts. Neither the order nor the reported totals identify which curator record is the lab or online replication.",
+    "directory_pages": [
+      38,
+      39,
+      40,
+      41,
+      42
+    ]
+  },
+  "ssrp": {
+    "project_source": "camerer",
+    "text_source": "camerer_text",
+    "passages": {
+      "project_selection": {
+        "pdf_page": 1,
+        "lines": [
+          54,
+          76
+        ],
+        "anchor": "Twenty-one studies were identi-"
+      },
+      "stage_rule": {
+        "pdf_page": 2,
+        "lines": [
+          89,
+          97
+        ],
+        "anchor": "no further data collection was carried out."
+      },
+      "stage_exceptions": {
+        "pdf_page": 2,
+        "lines": [
+          136,
+          149
+        ],
+        "anchor": "This study16 does not replicate in"
+      },
+      "deviations": {
+        "pdf_page": 2,
+        "lines": [
+          115,
+          119
+        ],
+        "anchor": "an unintended methodological devia-"
+      },
+      "final_denominator": {
+        "pdf_page": 3,
+        "lines": [
+          328,
+          335
+        ],
+        "anchor": "13 out of 21 replications"
+      },
+      "hypotheses_outside_scope": {
+        "pdf_page": 5,
+        "lines": [
+          493,
+          511
+        ],
+        "anchor": "We did not consider those second-"
+      },
+      "data_availability": {
+        "pdf_page": 7,
+        "lines": [
+          698,
+          704
+        ],
+        "anchor": "each individual replication are available in subprojects"
+      },
+      "participant_exclusions": {
+        "pdf_page": 10,
+        "lines": [
+          928,
+          930
+        ],
+        "anchor": "We used the same criteria for data exclusions as in the original studies"
+      },
+      "noncollaboration": {
+        "pdf_page": 4,
+        "lines": [
+          378,
+          385
+        ],
+        "anchor": "all of the reviewed replications but one32"
+      },
+      "disputed_centrality": {
+        "pdf_page": 6,
+        "lines": [
+          567,
+          575
+        ],
+        "anchor": "Correspondence by Kidd and Castano"
+      },
+      "shah_target": {
+        "pdf_page": 6,
+        "lines": [
+          576,
+          582
+        ],
+        "anchor": "to replicate study 1 in their paper, consistent with our findings."
+      },
+      "sparrow_design": {
+        "pdf_page": 6,
+        "lines": [
+          596,
+          605
+        ],
+        "anchor": "some design differences compared to the original"
+      }
+    },
+    "denominators": {
+      "screened_n": null,
+      "excluded_screened_n": null,
+      "project_targets": 21,
+      "final_replication_pairs": 21,
+      "stage_1_criterion_met_n": 12,
+      "final_criterion_met_n": 13,
+      "final_figure": "1b",
+      "watchdog_plan_b_eligible_n": null
+    },
+    "selection": "The authors identified 21 studies of experimental treatment effects in Nature or Science, 2010–2015, with a clear significant hypothesis and an accessible population. Selection within papers prioritized the first qualifying study, its most important significant contrast, then a random tie break. The initial screening count and identities of ineligible studies are unverified. Other studies, secondary findings, and participant exclusions have different units.",
+    "rows": [
+      {
+        "record": 92,
+        "curator_label": "Ackerman et al. (2010), Science",
+        "reference": 16,
+        "original_title": "Incidental haptic sensations influence social judgments and decisions",
+        "original_citation": "16. Ackerman, J. M., Nocera, C. C. & Bargh, J. A. Incidental haptic sensations influence social judgments and decisions. Science 328, 1712–1715 (2010).",
+        "original_citation_locator": {
+          "pdf_page": 7,
+          "lines": [
+            738,
+            739
+          ]
+        },
+        "figure_label": "Ackerman et al. (2010)16, Science",
+        "figure_label_locator": {
+          "pdf_page": 3,
+          "lines": [
+            277,
+            277
+          ]
+        },
+        "replication": "SSRP Figure 1b final replication of reference 16",
+        "project_membership": "named_in_final_21",
+        "scope_of_match": "article_and_final_project_replication",
+        "original_target": null,
+        "protocol_deviation": "unplanned_continuation_after_stage_1_criterion_met",
+        "stage_note": "Stage 1 met the criterion. Stage 2 was undertaken in error, retained in the final data, and the final replication did not meet the criterion.",
+        "additional_passages": [],
+        "method_passages": [
+          "deviations",
+          "stage_rule",
+          "stage_exceptions",
+          "final_denominator"
+        ],
+        "stage_evidence": [
+          "met_stage_1",
+          "mistaken_continuation"
+        ]
+      },
+      {
+        "record": 93,
+        "curator_label": "Aviezer et al. (2012), Science",
+        "reference": 17,
+        "original_title": "Body cues, not facial expressions, discriminate between intense positive and negative emotions",
+        "original_citation": "17. Aviezer, H., Trope, Y. & Todorov, A. Body cues, not facial expressions, discriminate between intense positive and negative emotions. Science 338, 1225–1229 (2012).",
+        "original_citation_locator": {
+          "pdf_page": 7,
+          "lines": [
+            740,
+            742
+          ]
+        },
+        "figure_label": "Aviezer et al. (2012)17, Science",
+        "figure_label_locator": {
+          "pdf_page": 3,
+          "lines": [
+            278,
+            278
+          ]
+        },
+        "replication": "SSRP Figure 1b final replication of reference 17",
+        "project_membership": "named_in_final_21",
+        "scope_of_match": "article_and_final_project_replication",
+        "original_target": null,
+        "protocol_deviation": "none_reported",
+        "stage_note": "Listed individually among replications meeting the stage 1 criterion. The protocol stops collection on success; the report identifies reference 16 as the exception.",
+        "additional_passages": [],
+        "method_passages": [
+          "deviations",
+          "stage_rule",
+          "stage_exceptions",
+          "final_denominator"
+        ],
+        "stage_evidence": [
+          "met_stage_1"
+        ]
+      },
+      {
+        "record": 94,
+        "curator_label": "Balafoutas and Sutter (2012), Science",
+        "reference": 18,
+        "original_title": "Affirmative action policies promote women and do not harm efficiency in the laboratory",
+        "original_citation": "18. Balafoutas, L. & Sutter, M. Affirmative action policies promote women and do not harm efficiency in the laboratory. Science 335, 579–582 (2012).",
+        "original_citation_locator": {
+          "pdf_page": 7,
+          "lines": [
+            743,
+            744
+          ]
+        },
+        "figure_label": "Balafoutas and Sutter (2012)18, Science",
+        "figure_label_locator": {
+          "pdf_page": 3,
+          "lines": [
+            279,
+            279
+          ]
+        },
+        "replication": "SSRP Figure 1b final replication of reference 18",
+        "project_membership": "named_in_final_21",
+        "scope_of_match": "article_and_final_project_replication",
+        "original_target": null,
+        "protocol_deviation": "none_reported",
+        "stage_note": "Listed individually among replications meeting the stage 1 criterion. The protocol stops collection on success; the report identifies reference 16 as the exception.",
+        "additional_passages": [],
+        "method_passages": [
+          "deviations",
+          "stage_rule",
+          "stage_exceptions",
+          "final_denominator"
+        ],
+        "stage_evidence": [
+          "met_stage_1"
+        ]
+      },
+      {
+        "record": 95,
+        "curator_label": "Derex et al. (2013), Nature",
+        "reference": 19,
+        "original_title": "Experimental evidence for the influence of group size on cultural complexity",
+        "original_citation": "19. Derex, M., Beugin, M.-P., Godelle, B. & Raymond, M. Experimental evidence for the influence of group size on cultural complexity. Nature 503, 389–391 (2013).",
+        "original_citation_locator": {
+          "pdf_page": 7,
+          "lines": [
+            745,
+            747
+          ]
+        },
+        "figure_label": "Derex et al. (2013)19, Nature",
+        "figure_label_locator": {
+          "pdf_page": 3,
+          "lines": [
+            280,
+            280
+          ]
+        },
+        "replication": "SSRP Figure 1b final replication of reference 19",
+        "project_membership": "named_in_final_21",
+        "scope_of_match": "article_and_final_project_replication",
+        "original_target": null,
+        "protocol_deviation": "minor_deviation",
+        "stage_note": "Listed individually among replications meeting the stage 1 criterion. The protocol stops collection on success; the report identifies reference 16 as the exception.",
+        "additional_passages": [],
+        "method_passages": [
+          "deviations",
+          "stage_rule",
+          "stage_exceptions",
+          "final_denominator"
+        ],
+        "stage_evidence": [
+          "met_stage_1"
+        ]
+      },
+      {
+        "record": 96,
+        "curator_label": "Duncan et al. (2012), Science",
+        "reference": 20,
+        "original_title": "Memory’s penumbra: episodic memory decisions induce lingering mnemonic biases",
+        "original_citation": "20. Duncan, K., Sadanand, A. & Davachi, L. Memory’s penumbra: episodic memory decisions induce lingering mnemonic biases. Science 337, 485–487 (2012).",
+        "original_citation_locator": {
+          "pdf_page": 7,
+          "lines": [
+            748,
+            750
+          ]
+        },
+        "figure_label": "Duncan et al. (2012)20, Science",
+        "figure_label_locator": {
+          "pdf_page": 3,
+          "lines": [
+            281,
+            281
+          ]
+        },
+        "replication": "SSRP Figure 1b final replication of reference 20",
+        "project_membership": "named_in_final_21",
+        "scope_of_match": "article_and_final_project_replication",
+        "original_target": null,
+        "protocol_deviation": "none_reported",
+        "stage_note": "Identified as additionally meeting the criterion after stage 2.",
+        "additional_passages": [],
+        "method_passages": [
+          "deviations",
+          "stage_rule",
+          "stage_exceptions",
+          "final_denominator"
+        ],
+        "stage_evidence": [
+          "met_after_continuation"
+        ]
+      },
+      {
+        "record": 97,
+        "curator_label": "Gervais and Norenzayan (2012), Science",
+        "reference": 21,
+        "original_title": "Analytic thinking promotes religious disbelief",
+        "original_citation": "21. Gervais, W. M. & Norenzayan, A. Analytic thinking promotes religious disbelief. Science 336, 493–496 (2012).",
+        "original_citation_locator": {
+          "pdf_page": 7,
+          "lines": [
+            751,
+            752
+          ]
+        },
+        "figure_label": "Gervais and Norenzayan (2012)21, Science",
+        "figure_label_locator": {
+          "pdf_page": 3,
+          "lines": [
+            282,
+            282
+          ]
+        },
+        "replication": "SSRP Figure 1b final replication of reference 21",
+        "project_membership": "named_in_final_21",
+        "scope_of_match": "article_and_final_project_replication",
+        "original_target": null,
+        "protocol_deviation": "none_reported",
+        "stage_note": null,
+        "additional_passages": [],
+        "method_passages": [
+          "deviations",
+          "stage_rule",
+          "stage_exceptions",
+          "final_denominator"
+        ],
+        "stage_evidence": []
+      },
+      {
+        "record": 98,
+        "curator_label": "Gneezy et al. (2014), Science",
+        "reference": 22,
+        "original_title": "Avoiding overhead aversion in charity",
+        "original_citation": "22. Gneezy, U., Keenan, E. A. & Gneezy, A. Avoiding overhead aversion in charity. Science 346, 632–635 (2014).",
+        "original_citation_locator": {
+          "pdf_page": 7,
+          "lines": [
+            753,
+            754
+          ]
+        },
+        "figure_label": "Gneezy et al. (2014)22, Science",
+        "figure_label_locator": {
+          "pdf_page": 3,
+          "lines": [
+            283,
+            283
+          ]
+        },
+        "replication": "SSRP Figure 1b final replication of reference 22",
+        "project_membership": "named_in_final_21",
+        "scope_of_match": "article_and_final_project_replication",
+        "original_target": null,
+        "protocol_deviation": "none_reported",
+        "stage_note": "Listed individually among replications meeting the stage 1 criterion. The protocol stops collection on success; the report identifies reference 16 as the exception.",
+        "additional_passages": [],
+        "method_passages": [
+          "deviations",
+          "stage_rule",
+          "stage_exceptions",
+          "final_denominator"
+        ],
+        "stage_evidence": [
+          "met_stage_1"
+        ]
+      },
+      {
+        "record": 99,
+        "curator_label": "Hauser et al. (2014), Nature",
+        "reference": 23,
+        "original_title": "Cooperating with the future",
+        "original_citation": "23. Hauser, O. P., Rand, D. G., Peysakhovich, A. & Nowak, M. A. Cooperating with the future. Nature 511, 220–223 (2014).",
+        "original_citation_locator": {
+          "pdf_page": 7,
+          "lines": [
+            755,
+            756
+          ]
+        },
+        "figure_label": "Hauser et al. (2014)23, Nature",
+        "figure_label_locator": {
+          "pdf_page": 3,
+          "lines": [
+            284,
+            284
+          ]
+        },
+        "replication": "SSRP Figure 1b final replication of reference 23",
+        "project_membership": "named_in_final_21",
+        "scope_of_match": "article_and_final_project_replication",
+        "original_target": null,
+        "protocol_deviation": "minor_deviation",
+        "stage_note": "Listed individually among replications meeting the stage 1 criterion. The protocol stops collection on success; the report identifies reference 16 as the exception.",
+        "additional_passages": [],
+        "method_passages": [
+          "deviations",
+          "stage_rule",
+          "stage_exceptions",
+          "final_denominator"
+        ],
+        "stage_evidence": [
+          "met_stage_1"
+        ]
+      },
+      {
+        "record": 100,
+        "curator_label": "Janssen et al. (2010), Science",
+        "reference": 24,
+        "original_title": "Lab experiments for the study of social-ecological systems",
+        "original_citation": "24. Janssen, M. A., Holahan, R., Lee, A. & Ostrom, E. Lab experiments for the study of social-ecological systems. Science 328, 613–617 (2010).",
+        "original_citation_locator": {
+          "pdf_page": 7,
+          "lines": [
+            757,
+            758
+          ]
+        },
+        "figure_label": "Janssen et al. (2010)24, Science",
+        "figure_label_locator": {
+          "pdf_page": 3,
+          "lines": [
+            285,
+            285
+          ]
+        },
+        "replication": "SSRP Figure 1b final replication of reference 24",
+        "project_membership": "named_in_final_21",
+        "scope_of_match": "article_and_final_project_replication",
+        "original_target": null,
+        "protocol_deviation": "minor_deviation",
+        "stage_note": "Listed individually among replications meeting the stage 1 criterion. The protocol stops collection on success; the report identifies reference 16 as the exception.",
+        "additional_passages": [],
+        "method_passages": [
+          "deviations",
+          "stage_rule",
+          "stage_exceptions",
+          "final_denominator"
+        ],
+        "stage_evidence": [
+          "met_stage_1"
+        ]
+      },
+      {
+        "record": 101,
+        "curator_label": "Karpicke and Blunt (2011), Science",
+        "reference": 25,
+        "original_title": "Retrieval practice produces more learning than elaborative studying with concept mapping",
+        "original_citation": "25. Karpicke, J. D. & Blunt, J. R. Retrieval practice produces more learning than elaborative studying with concept mapping. Science 331, 772–775 (2011).",
+        "original_citation_locator": {
+          "pdf_page": 7,
+          "lines": [
+            759,
+            760
+          ]
+        },
+        "figure_label": "Karpicke and Blunt (2011)25, Science",
+        "figure_label_locator": {
+          "pdf_page": 3,
+          "lines": [
+            286,
+            286
+          ]
+        },
+        "replication": "SSRP Figure 1b final replication of reference 25",
+        "project_membership": "named_in_final_21",
+        "scope_of_match": "article_and_final_project_replication",
+        "original_target": null,
+        "protocol_deviation": "none_reported",
+        "stage_note": "Listed individually among replications meeting the stage 1 criterion. The protocol stops collection on success; the report identifies reference 16 as the exception.",
+        "additional_passages": [],
+        "method_passages": [
+          "deviations",
+          "stage_rule",
+          "stage_exceptions",
+          "final_denominator"
+        ],
+        "stage_evidence": [
+          "met_stage_1"
+        ]
+      },
+      {
+        "record": 102,
+        "curator_label": "Kidd and Castano (2013), Science",
+        "reference": 26,
+        "original_title": "Reading literary fiction improves theory of mind",
+        "original_citation": "26. Kidd, D. C. & Castano, E. Reading literary fiction improves theory of mind. Science 342, 377–380 (2013).",
+        "original_citation_locator": {
+          "pdf_page": 7,
+          "lines": [
+            761,
+            762
+          ]
+        },
+        "figure_label": "Kidd and Castano (2013)26, Science",
+        "figure_label_locator": {
+          "pdf_page": 3,
+          "lines": [
+            287,
+            287
+          ]
+        },
+        "replication": "SSRP Figure 1b final replication of reference 26",
+        "project_membership": "named_in_final_21",
+        "scope_of_match": "article_and_final_project_replication",
+        "original_target": null,
+        "protocol_deviation": "minor_deviation",
+        "stage_note": null,
+        "additional_passages": [
+          "disputed_centrality"
+        ],
+        "method_passages": [
+          "deviations",
+          "stage_rule",
+          "stage_exceptions",
+          "final_denominator"
+        ],
+        "stage_evidence": []
+      },
+      {
+        "record": 103,
+        "curator_label": "Kovacs et al. (2010), Science",
+        "reference": 27,
+        "original_title": "The social sense: susceptibility to others’ beliefs in human infants and adults",
+        "original_citation": "27. Kovacs, Á. M. & Téglás, E. & Endress, A. D. The social sense: susceptibility to others’ beliefs in human infants and adults. Science 330, 1830–1834 (2010).",
+        "original_citation_locator": {
+          "pdf_page": 7,
+          "lines": [
+            763,
+            764
+          ]
+        },
+        "figure_label": "Kovacs et al. (2010)27, Science",
+        "figure_label_locator": {
+          "pdf_page": 3,
+          "lines": [
+            288,
+            288
+          ]
+        },
+        "replication": "SSRP Figure 1b final replication of reference 27",
+        "project_membership": "named_in_final_21",
+        "scope_of_match": "article_and_final_project_replication",
+        "original_target": null,
+        "protocol_deviation": "minor_deviation",
+        "stage_note": "Listed individually among replications meeting the stage 1 criterion. The protocol stops collection on success; the report identifies reference 16 as the exception.",
+        "additional_passages": [],
+        "method_passages": [
+          "deviations",
+          "stage_rule",
+          "stage_exceptions",
+          "final_denominator"
+        ],
+        "stage_evidence": [
+          "met_stage_1"
+        ]
+      },
+      {
+        "record": 104,
+        "curator_label": "Lee and Schwarz (2010), Science",
+        "reference": 28,
+        "original_title": "Washing away postdecisional dissonance",
+        "original_citation": "28. Lee, S. W. S. & Schwarz, N. Washing away postdecisional dissonance. Science 328, 709 (2010).",
+        "original_citation_locator": {
+          "pdf_page": 7,
+          "lines": [
+            765,
+            766
+          ]
+        },
+        "figure_label": "Lee and Schwarz (2010)28, Science",
+        "figure_label_locator": {
+          "pdf_page": 3,
+          "lines": [
+            289,
+            289
+          ]
+        },
+        "replication": "SSRP Figure 1b final replication of reference 28",
+        "project_membership": "named_in_final_21",
+        "scope_of_match": "article_and_final_project_replication",
+        "original_target": null,
+        "protocol_deviation": "unintended_methodological_deviation",
+        "stage_note": null,
+        "additional_passages": [],
+        "method_passages": [
+          "deviations",
+          "stage_rule",
+          "stage_exceptions",
+          "final_denominator"
+        ],
+        "stage_evidence": []
+      },
+      {
+        "record": 105,
+        "curator_label": "Morewedge et al. (2010), Science",
+        "reference": 29,
+        "original_title": "Thought for food: imagined consumption reduces actual consumption",
+        "original_citation": "29. Morewedge, C. K., Huh, Y. E. & Vosgerau, J. Thought for food: imagined consumption reduces actual consumption. Science 330, 1530–1533 (2010).",
+        "original_citation_locator": {
+          "pdf_page": 7,
+          "lines": [
+            767,
+            768
+          ]
+        },
+        "figure_label": "Morewedge et al. (2010)29, Science",
+        "figure_label_locator": {
+          "pdf_page": 3,
+          "lines": [
+            290,
+            290
+          ]
+        },
+        "replication": "SSRP Figure 1b final replication of reference 29",
+        "project_membership": "named_in_final_21",
+        "scope_of_match": "article_and_final_project_replication",
+        "original_target": null,
+        "protocol_deviation": "minor_deviation",
+        "stage_note": "Listed individually among replications meeting the stage 1 criterion. The protocol stops collection on success; the report identifies reference 16 as the exception.",
+        "additional_passages": [],
+        "method_passages": [
+          "deviations",
+          "stage_rule",
+          "stage_exceptions",
+          "final_denominator"
+        ],
+        "stage_evidence": [
+          "met_stage_1"
+        ]
+      },
+      {
+        "record": 106,
+        "curator_label": "Nishi et al. (2015), Nature",
+        "reference": 30,
+        "original_title": "Inequality and visibility of wealth in experimental social networks",
+        "original_citation": "30. Nishi, A., Shirado, H., Rand, D. G. & Christakis, N. A. Inequality and visibility of wealth in experimental social networks. Nature 526, 426–429 (2015).",
+        "original_citation_locator": {
+          "pdf_page": 7,
+          "lines": [
+            769,
+            770
+          ]
+        },
+        "figure_label": "Nishi et al. (2015)30, Nature",
+        "figure_label_locator": {
+          "pdf_page": 3,
+          "lines": [
+            291,
+            291
+          ]
+        },
+        "replication": "SSRP Figure 1b final replication of reference 30",
+        "project_membership": "named_in_final_21",
+        "scope_of_match": "article_and_final_project_replication",
+        "original_target": null,
+        "protocol_deviation": "minor_deviation",
+        "stage_note": "Listed individually among replications meeting the stage 1 criterion. The protocol stops collection on success; the report identifies reference 16 as the exception.",
+        "additional_passages": [],
+        "method_passages": [
+          "deviations",
+          "stage_rule",
+          "stage_exceptions",
+          "final_denominator"
+        ],
+        "stage_evidence": [
+          "met_stage_1"
+        ]
+      },
+      {
+        "record": 107,
+        "curator_label": "Pyc and Rawson (2010), Science",
+        "reference": 31,
+        "original_title": "Why testing improves memory: mediator effectiveness hypothesis",
+        "original_citation": "31. Pyc, M. A. & Rawson, K. A. Why testing improves memory: mediator effectiveness hypothesis. Science 330, 335 (2010).",
+        "original_citation_locator": {
+          "pdf_page": 7,
+          "lines": [
+            771,
+            772
+          ]
+        },
+        "figure_label": "Pyc and Rawson (2010)31, Science",
+        "figure_label_locator": {
+          "pdf_page": 3,
+          "lines": [
+            292,
+            292
+          ]
+        },
+        "replication": "SSRP Figure 1b final replication of reference 31",
+        "project_membership": "named_in_final_21",
+        "scope_of_match": "article_and_final_project_replication",
+        "original_target": null,
+        "protocol_deviation": "minor_deviation",
+        "stage_note": "Identified as additionally meeting the criterion after stage 2.",
+        "additional_passages": [],
+        "method_passages": [
+          "deviations",
+          "stage_rule",
+          "stage_exceptions",
+          "final_denominator"
+        ],
+        "stage_evidence": [
+          "met_after_continuation"
+        ]
+      },
+      {
+        "record": 108,
+        "curator_label": "Ramirez and Beilock (2011), Science",
+        "reference": 32,
+        "original_title": "Writing about testing worries boosts exam performance in the classroom",
+        "original_citation": "32. Ramirez, G. & Beilock, S. L. Writing about testing worries boosts exam performance in the classroom. Science 331, 211–213 (2011).",
+        "original_citation_locator": {
+          "pdf_page": 7,
+          "lines": [
+            773,
+            774
+          ]
+        },
+        "figure_label": "Ramirez and Beilock (2011)32, Science",
+        "figure_label_locator": {
+          "pdf_page": 3,
+          "lines": [
+            293,
+            293
+          ]
+        },
+        "replication": "SSRP Figure 1b final replication of reference 32",
+        "project_membership": "named_in_final_21",
+        "scope_of_match": "article_and_final_project_replication",
+        "original_target": null,
+        "protocol_deviation": "minor_deviation",
+        "stage_note": null,
+        "additional_passages": [
+          "noncollaboration"
+        ],
+        "method_passages": [
+          "deviations",
+          "stage_rule",
+          "stage_exceptions",
+          "final_denominator"
+        ],
+        "stage_evidence": []
+      },
+      {
+        "record": 109,
+        "curator_label": "Rand et al. (2012), Nature",
+        "reference": 33,
+        "original_title": "Spontaneous giving and calculated greed",
+        "original_citation": "33. Rand, D. G., Greene, J. D. & Nowak, M. A. Spontaneous giving and calculated greed. Nature 489, 427–430 (2012).",
+        "original_citation_locator": {
+          "pdf_page": 7,
+          "lines": [
+            775,
+            776
+          ]
+        },
+        "figure_label": "Rand et al. (2012)33, Nature",
+        "figure_label_locator": {
+          "pdf_page": 3,
+          "lines": [
+            294,
+            294
+          ]
+        },
+        "replication": "SSRP Figure 1b final replication of reference 33",
+        "project_membership": "named_in_final_21",
+        "scope_of_match": "article_and_final_project_replication",
+        "original_target": null,
+        "protocol_deviation": "minor_deviation",
+        "stage_note": null,
+        "additional_passages": [],
+        "method_passages": [
+          "deviations",
+          "stage_rule",
+          "stage_exceptions",
+          "final_denominator"
+        ],
+        "stage_evidence": []
+      },
+      {
+        "record": 110,
+        "curator_label": "Shah et al. (2012), Science",
+        "reference": 34,
+        "original_title": "Some consequences of having too little",
+        "original_citation": "34. Shah, A. K., Mullainathan, S. & Shafir, E. Some consequences of having too little. Science 338, 682–685 (2012).",
+        "original_citation_locator": {
+          "pdf_page": 7,
+          "lines": [
+            777,
+            778
+          ]
+        },
+        "figure_label": "Shah et al. (2012)34, Science",
+        "figure_label_locator": {
+          "pdf_page": 3,
+          "lines": [
+            295,
+            295
+          ]
+        },
+        "replication": "SSRP Figure 1b final replication of reference 34",
+        "project_membership": "named_in_final_21",
+        "scope_of_match": "article_and_final_project_replication",
+        "original_target": "Study 1",
+        "protocol_deviation": "minor_deviation",
+        "stage_note": null,
+        "additional_passages": [
+          "disputed_centrality",
+          "shah_target"
+        ],
+        "method_passages": [
+          "deviations",
+          "stage_rule",
+          "stage_exceptions",
+          "final_denominator"
+        ],
+        "stage_evidence": []
+      },
+      {
+        "record": 111,
+        "curator_label": "Sparrow et al. (2011), Science",
+        "reference": 35,
+        "original_title": "Google effects on memory: cognitive consequences of having information at our fingertips",
+        "original_citation": "35. Sparrow, B., Liu, J. & Wegner, D. M. Google effects on memory: cognitive consequences of having information at our fingertips. Science 333, 776–778 (2011).",
+        "original_citation_locator": {
+          "pdf_page": 7,
+          "lines": [
+            779,
+            781
+          ]
+        },
+        "figure_label": "Sparrow et al. (2011)35, Science",
+        "figure_label_locator": {
+          "pdf_page": 3,
+          "lines": [
+            296,
+            296
+          ]
+        },
+        "replication": "SSRP Figure 1b final replication of reference 35",
+        "project_membership": "named_in_final_21",
+        "scope_of_match": "article_and_final_project_replication",
+        "original_target": null,
+        "protocol_deviation": "none_reported",
+        "stage_note": null,
+        "additional_passages": [
+          "noncollaboration",
+          "sparrow_design"
+        ],
+        "method_passages": [
+          "deviations",
+          "stage_rule",
+          "stage_exceptions",
+          "final_denominator"
+        ],
+        "stage_evidence": []
+      },
+      {
+        "record": 112,
+        "curator_label": "Wilson et al. (2014), Science",
+        "reference": 36,
+        "original_title": "Just think: the challenges of the disengaged mind",
+        "original_citation": "36. Wilson, T. D. et al. Just think: the challenges of the disengaged mind. Science 345, 75–77 (2014).",
+        "original_citation_locator": {
+          "pdf_page": 7,
+          "lines": [
+            782,
+            783
+          ]
+        },
+        "figure_label": "Wilson et al. (2014)36, Science",
+        "figure_label_locator": {
+          "pdf_page": 3,
+          "lines": [
+            297,
+            297
+          ]
+        },
+        "replication": "SSRP Figure 1b final replication of reference 36",
+        "project_membership": "named_in_final_21",
+        "scope_of_match": "article_and_final_project_replication",
+        "original_target": null,
+        "protocol_deviation": "minor_deviation",
+        "stage_note": "Listed individually among replications meeting the stage 1 criterion. The protocol stops collection on success; the report identifies reference 16 as the exception.",
+        "additional_passages": [],
+        "method_passages": [
+          "deviations",
+          "stage_rule",
+          "stage_exceptions",
+          "final_denominator"
+        ],
+        "stage_evidence": [
+          "met_stage_1"
+        ]
+      }
+    ],
+    "unit": "One final replication per target. Fig. 1a is interim. Fig. 1b retains all collected replication data, including the mistaken continuation of reference 16. Fig. 1c combines original and replication results within the target and is a different estimand.",
+    "reading_text_page_starts": [
+      1,
+      87,
+      222,
+      341,
+      462,
+      566,
+      672,
+      821,
+      863,
+      900
+    ],
+    "deviation_groups": {
+      "none_reported": {
+        "ref_text": "17,18,20–22,25,35",
+        "anchor": "no deviation from the protocol for 7 replications17,18,20–22,25,35"
+      },
+      "minor_deviation": {
+        "ref_text": "19,23,24,26,27,29–34,36",
+        "anchor": "minor deviations for 12 replications19,23,24,26,27,29–34,36"
+      },
+      "unintended_methodological_deviation": {
+        "ref_text": "28",
+        "anchor": "tion for one replication28"
+      },
+      "unplanned_continuation_after_stage_1_criterion_met": {
+        "ref_text": "16",
+        "anchor": "collection by mistake for one replication16"
+      }
+    },
+    "stage_evidence": {
+      "met_stage_1": {
+        "ref_text": "16–19,22–25,27,29,30,36",
+        "anchor": "12 replications16–19,22–25,27,29,30,36"
+      },
+      "met_after_continuation": {
+        "ref_text": "20,31",
+        "anchor": "studies20,31 replicate based on this criterion"
+      },
+      "mistaken_continuation": {
+        "ref_text": "16",
+        "anchor": "data collection was carried out for one study16 replicating in stage"
+      }
+    }
+  },
+  "curator_rows": [
+    {
+      "csv_record": 1,
+      "study": "A Roelofs",
+      "cohort": "RPP",
+      "curator_po": "0.0176883192346041",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 1,
+      "registry_line": 13,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 2,
+      "study": "AL Morris, ML Still",
+      "cohort": "RPP",
+      "curator_po": "0.000857570191410346",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 2,
+      "registry_line": 14,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 3,
+      "study": "B Liefooghe, P Barrouillet, A Vandierendonck, V Camos",
+      "cohort": "RPP",
+      "curator_po": "0.0295458149206969",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 3,
+      "registry_line": 15,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 4,
+      "study": "BC Storm, EL Bjork, RA Bjork",
+      "cohort": "RPP",
+      "curator_po": "0.00136816982783159",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 4,
+      "registry_line": 16,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 5,
+      "study": "C Mitchell, S Nash, G Hall",
+      "cohort": "RPP",
+      "curator_po": "0.00627737525620875",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 5,
+      "registry_line": 17,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 6,
+      "study": "CJ Berry, DR Shanks, RN Henson",
+      "cohort": "RPP",
+      "curator_po": "0.00130723017695369",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 6,
+      "registry_line": 18,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 7,
+      "study": "CP Beaman, I Neath, AM Surprenant",
+      "cohort": "RPP",
+      "curator_po": "6.32798053722595e-19",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 7,
+      "registry_line": 19,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 8,
+      "study": "CS Dodson, J Darragh, A Williams",
+      "cohort": "RPP",
+      "curator_po": "0.000139277211756085",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 8,
+      "registry_line": 20,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 9,
+      "study": "D Ganor-Stern, J Tzelgov",
+      "cohort": "RPP",
+      "curator_po": "7.04731955042914e-06",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 9,
+      "registry_line": 21,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 10,
+      "study": "D Mirman, JS Magnuson",
+      "cohort": "RPP",
+      "curator_po": "0.000269783364662946",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 10,
+      "registry_line": 22,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 11,
+      "study": "JR Schmidt, D Besner",
+      "cohort": "RPP",
+      "curator_po": "0.0566147460949143",
+      "plan_a": "excluded_original_p",
+      "figure": "rpp_excluded",
+      "option": 1,
+      "registry_line": 23,
+      "plan_b_eligibility": "unverified",
+      "exclusion_reason": "curator two-sided po >= 0.05"
+    },
+    {
+      "csv_record": 12,
+      "study": "K Oberauer",
+      "cohort": "RPP",
+      "curator_po": "0.000520158609726401",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 11,
+      "registry_line": 24,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 13,
+      "study": "L Sahakyan, PF Delaney, ER Waldum",
+      "cohort": "RPP",
+      "curator_po": "0.0279227398534142",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 12,
+      "registry_line": 25,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 14,
+      "study": "M Bassok, SF Pedigo, AT Oskarsson",
+      "cohort": "RPP",
+      "curator_po": "2.81293921929081e-06",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 13,
+      "registry_line": 26,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 15,
+      "study": "M Reynolds, D Besner",
+      "cohort": "RPP",
+      "curator_po": "0.11739147699358",
+      "plan_a": "excluded_original_p",
+      "figure": "rpp_excluded",
+      "option": 2,
+      "registry_line": 27,
+      "plan_b_eligibility": "unverified",
+      "exclusion_reason": "curator two-sided po >= 0.05"
+    },
+    {
+      "csv_record": 16,
+      "study": "MJ Yap, DA Balota, CS Tse, D Besner",
+      "cohort": "RPP",
+      "curator_po": "0.029341646224431",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 14,
+      "registry_line": 28,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 17,
+      "study": "N Janssen, W Schirm, BZ Mahon, A Caramazza",
+      "cohort": "RPP",
+      "curator_po": "0.0511242163875683",
+      "plan_a": "excluded_original_p",
+      "figure": "rpp_excluded",
+      "option": 3,
+      "registry_line": 29,
+      "plan_b_eligibility": "unverified",
+      "exclusion_reason": "curator two-sided po >= 0.05"
+    },
+    {
+      "csv_record": 18,
+      "study": "NB Turk-Browne, PJ Isola, BJ Scholl, TA Treat",
+      "cohort": "RPP",
+      "curator_po": "0.0205346864110139",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 15,
+      "registry_line": 30,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 19,
+      "study": "PA White",
+      "cohort": "RPP",
+      "curator_po": "1.54859465492401e-05",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 16,
+      "registry_line": 31,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 20,
+      "study": "S Farrell",
+      "cohort": "RPP",
+      "curator_po": "0.000422006124616039",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 17,
+      "registry_line": 32,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 21,
+      "study": "S Pacton, P Perruchet",
+      "cohort": "RPP",
+      "curator_po": "9.54766243931683e-05",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 18,
+      "registry_line": 33,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 22,
+      "study": "T Makovski, R Sussman, YV Jiang",
+      "cohort": "RPP",
+      "curator_po": "0.0498976578719934",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 19,
+      "registry_line": 34,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 23,
+      "study": "BK Payne, MA Burkley, MB Stokes",
+      "cohort": "RPP",
+      "curator_po": "0.00279861219592578",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 20,
+      "registry_line": 35,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 24,
+      "study": "CR Cox, J Arndt, T Pyszczynski, J Greenberg, A Abdollahi, S Solomon",
+      "cohort": "RPP",
+      "curator_po": "0.0286223125439699",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 21,
+      "registry_line": 36,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 25,
+      "study": "D Albarracin, IM Handley, K Noguchi, KC McCulloch, H Li, J Leeper, RD Brown, A Earl, WP Hart",
+      "cohort": "RPP",
+      "curator_po": "0.0221919683295681",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 22,
+      "registry_line": 37,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 26,
+      "study": "DB Centerbar, S Schnall, GL Clore, ED Garvin",
+      "cohort": "RPP",
+      "curator_po": "0.0173255716521825",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 23,
+      "registry_line": 38,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 27,
+      "study": "DM Amodio, PG Devine, E Harmon-Jones",
+      "cohort": "RPP",
+      "curator_po": "0.0297917830391096",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 24,
+      "registry_line": 39,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 28,
+      "study": "E van Dijk, GA van Kleef, W Steinel, I van Beest",
+      "cohort": "RPP",
+      "curator_po": "7.80089452471955e-05",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 25,
+      "registry_line": 40,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 29,
+      "study": "EP Lemay, MS Clark",
+      "cohort": "RPP",
+      "curator_po": "0.0230869554386351",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 26,
+      "registry_line": 41,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 30,
+      "study": "H Ersner-Hershfield, JA Mikels, SJ Sullivan, LL Carstensen",
+      "cohort": "RPP",
+      "curator_po": "0.0208939040954606",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 27,
+      "registry_line": 42,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 31,
+      "study": "J Correll",
+      "cohort": "RPP",
+      "curator_po": "0.0213534498494471",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 28,
+      "registry_line": 43,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 32,
+      "study": "JJ Exline, RF Baumeister, AL Zell, AJ Kraft, CV Witvliet",
+      "cohort": "RPP",
+      "curator_po": "0.00346529263741485",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 29,
+      "registry_line": 44,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 33,
+      "study": "JL Risen, T Gilovich",
+      "cohort": "RPP",
+      "curator_po": "0.0437528019522977",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 30,
+      "registry_line": 45,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 34,
+      "study": "KE Stanovich, RF West",
+      "cohort": "RPP",
+      "curator_po": "1.3188874164648e-05",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 31,
+      "registry_line": 46,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 35,
+      "study": "KL Blankenship, DT Wegener",
+      "cohort": "RPP",
+      "curator_po": "0.00074811280429647",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 32,
+      "registry_line": 47,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 36,
+      "study": "N Shnabel, A Nadler",
+      "cohort": "RPP",
+      "curator_po": "0.0094749578078274",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 33,
+      "registry_line": 48,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 37,
+      "study": "NO Rule, N Ambady",
+      "cohort": "RPP",
+      "curator_po": "0.0502800371952371",
+      "plan_a": "excluded_original_p",
+      "figure": "rpp_excluded",
+      "option": 4,
+      "registry_line": 49,
+      "plan_b_eligibility": "unverified",
+      "exclusion_reason": "curator two-sided po >= 0.05"
+    },
+    {
+      "csv_record": 38,
+      "study": "PA Goff, CM Steele, PG Davies",
+      "cohort": "RPP",
+      "curator_po": "0.00309294216539201",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 34,
+      "registry_line": 50,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 39,
+      "study": "PW Eastwick, EJ Finkel",
+      "cohort": "RPP",
+      "curator_po": "0.481624145326088",
+      "plan_a": "excluded_original_p",
+      "figure": "rpp_excluded",
+      "option": 5,
+      "registry_line": 51,
+      "plan_b_eligibility": "unverified",
+      "exclusion_reason": "curator two-sided po >= 0.05"
+    },
+    {
+      "csv_record": 40,
+      "study": "SL Murray, JL Derrick, S Leder, JG Holmes",
+      "cohort": "RPP",
+      "curator_po": "0.00290495027395403",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 35,
+      "registry_line": 52,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 41,
+      "study": "SM McCrea",
+      "cohort": "RPP",
+      "curator_po": "0.0726716905742514",
+      "plan_a": "excluded_original_p",
+      "figure": "rpp_excluded",
+      "option": 6,
+      "registry_line": 53,
+      "plan_b_eligibility": "unverified",
+      "exclusion_reason": "curator two-sided po >= 0.05"
+    },
+    {
+      "csv_record": 42,
+      "study": "V Purdie-Vaughns, CM Steele, PG Davies, R Ditlmann, JR Crosby",
+      "cohort": "RPP",
+      "curator_po": "0.000731416986422989",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 36,
+      "registry_line": 54,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 43,
+      "study": "B Dessalegn, B Landau",
+      "cohort": "RPP",
+      "curator_po": "0.0208943784338003",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 37,
+      "registry_line": 55,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 44,
+      "study": "B Eitam, RR Hassin, Y Schul",
+      "cohort": "RPP",
+      "curator_po": "0.0394056718374882",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 38,
+      "registry_line": 56,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 45,
+      "study": "C Farris, TA Treat, RJ Viken, RM McFall",
+      "cohort": "RPP",
+      "curator_po": "2.53386760393824e-25",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 39,
+      "registry_line": 57,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 46,
+      "study": "C Janiszewski, D Uy",
+      "cohort": "RPP",
+      "curator_po": "0.0108443165751358",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 40,
+      "registry_line": 58,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 47,
+      "study": "C McKinstry, R Dale, MJ Spivey",
+      "cohort": "RPP",
+      "curator_po": "0.0139268947409689",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 41,
+      "registry_line": 59,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 48,
+      "study": "DA Armor, C Massey, AM Sackett",
+      "cohort": "RPP",
+      "curator_po": "2.99538839894271e-20",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 42,
+      "registry_line": 60,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 49,
+      "study": "DR Addis, AT Wong, DL Schacter",
+      "cohort": "RPP",
+      "curator_po": "0.000478426484546996",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 43,
+      "registry_line": 61,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 50,
+      "study": "E Nurmsoo, P Bloom",
+      "cohort": "RPP",
+      "curator_po": "0.00251253226950747",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 44,
+      "registry_line": 62,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 51,
+      "study": "E Vul, H Pashler",
+      "cohort": "RPP",
+      "curator_po": "0.000108072525717394",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 45,
+      "registry_line": 63,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 52,
+      "study": "EJ Masicampo, RF Baumeister",
+      "cohort": "RPP",
+      "curator_po": "0.0228313705069474",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 46,
+      "registry_line": 64,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 53,
+      "study": "G Hajcak, D Foti",
+      "cohort": "RPP",
+      "curator_po": "0.0342669191586874",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 47,
+      "registry_line": 65,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 54,
+      "study": "GA Alvarez, A Oliva",
+      "cohort": "RPP",
+      "curator_po": "0.0255550546585833",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 48,
+      "registry_line": 66,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 55,
+      "study": "GP Lau, AC Kay, SJ Spencer",
+      "cohort": "RPP",
+      "curator_po": "0.0199744840018644",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 49,
+      "registry_line": 67,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 56,
+      "study": "J Winawer, AC Huk, L Boroditsky",
+      "cohort": "RPP",
+      "curator_po": "1.29919150726939e-05",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 50,
+      "registry_line": 68,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 57,
+      "study": "JA Richeson, S Trawalter",
+      "cohort": "RPP",
+      "curator_po": "0.0508899036986226",
+      "plan_a": "excluded_original_p",
+      "figure": "rpp_excluded",
+      "option": 7,
+      "registry_line": 69,
+      "plan_b_eligibility": "unverified",
+      "exclusion_reason": "curator two-sided po >= 0.05"
+    },
+    {
+      "csv_record": 58,
+      "study": "JS Nairne, JN Pandeirada, SR Thompson",
+      "cohort": "RPP",
+      "curator_po": "0.0245800442144559",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 51,
+      "registry_line": 70,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 59,
+      "study": "JT Larsen, AR McKibban",
+      "cohort": "RPP",
+      "curator_po": "0.0228642190248385",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 52,
+      "registry_line": 71,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 60,
+      "study": "KA Ranganath, BA Nosek",
+      "cohort": "RPP",
+      "curator_po": "0.912487336390846",
+      "plan_a": "excluded_original_p",
+      "figure": "rpp_excluded",
+      "option": 8,
+      "registry_line": 72,
+      "plan_b_eligibility": "unverified",
+      "exclusion_reason": "curator two-sided po >= 0.05"
+    },
+    {
+      "csv_record": 61,
+      "study": "KD Vohs, JW Schooler",
+      "cohort": "RPP",
+      "curator_po": "0.00449058854906171",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 53,
+      "registry_line": 73,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 62,
+      "study": "N Halevy, G Bornstein, L Sagiv",
+      "cohort": "RPP",
+      "curator_po": "1.27746356363167e-18",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 54,
+      "registry_line": 74,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 63,
+      "study": "N Janssen, FX Alario, A Caramazza",
+      "cohort": "RPP",
+      "curator_po": "0.0051883364095681",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 55,
+      "registry_line": 75,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 64,
+      "study": "P Bressan, D Stranieri",
+      "cohort": "RPP",
+      "curator_po": "0.00798361228028981",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 56,
+      "registry_line": 76,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 65,
+      "study": "P Bressan, D Stranieri",
+      "cohort": "RPP",
+      "curator_po": "0.00798361228028981",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 57,
+      "registry_line": 77,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 66,
+      "study": "S Forti, GW Humphreys",
+      "cohort": "RPP",
+      "curator_po": "0.00156427175174326",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 58,
+      "registry_line": 78,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 67,
+      "study": "S Schnall, J Benton, S Harvey",
+      "cohort": "RPP",
+      "curator_po": "0.00737392014248134",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 59,
+      "registry_line": 79,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 68,
+      "study": "SE Palmer, T Ghose",
+      "cohort": "RPP",
+      "curator_po": "0.00155707538638029",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 60,
+      "registry_line": 80,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 69,
+      "study": "SJ Heine, EE Buchtel, A Norenzayan",
+      "cohort": "RPP",
+      "curator_po": "0.000166938388710404",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 61,
+      "registry_line": 81,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 70,
+      "study": "SK Moeller, MD Robinson, DL Zabelina",
+      "cohort": "RPP",
+      "curator_po": "0.023414774454383",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 62,
+      "registry_line": 82,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 71,
+      "study": "T Goschke, G Dreisbach",
+      "cohort": "RPP",
+      "curator_po": "0.0165525747937481",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 63,
+      "registry_line": 83,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 72,
+      "study": "V Lobue, JS DeLoache",
+      "cohort": "RPP",
+      "curator_po": "0.000542524997916142",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 64,
+      "registry_line": 84,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 73,
+      "study": "Z Estes, M Verges, LW Barsalou",
+      "cohort": "RPP",
+      "curator_po": "0.00608495338227784",
+      "plan_a": "included",
+      "figure": "rpp_included",
+      "option": 65,
+      "registry_line": 85,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 92,
+      "study": "Ackerman et al. (2010), Science",
+      "cohort": "SSRP",
+      "curator_po": "0.0482558521451269",
+      "plan_a": "included",
+      "figure": "ssrp_included",
+      "option": 1,
+      "registry_line": 104,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 93,
+      "study": "Aviezer et al. (2012), Science",
+      "cohort": "SSRP",
+      "curator_po": "1.02542452056655e-11",
+      "plan_a": "included",
+      "figure": "ssrp_included",
+      "option": 2,
+      "registry_line": 105,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 94,
+      "study": "Balafoutas and Sutter (2012), Science",
+      "cohort": "SSRP",
+      "curator_po": "0.0177566492303833",
+      "plan_a": "included",
+      "figure": "ssrp_included",
+      "option": 3,
+      "registry_line": 106,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 95,
+      "study": "Derex et al. (2013), Nature",
+      "cohort": "SSRP",
+      "curator_po": "5.4063918735432e-05",
+      "plan_a": "included",
+      "figure": "ssrp_included",
+      "option": 4,
+      "registry_line": 107,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 96,
+      "study": "Duncan et al. (2012), Science",
+      "cohort": "SSRP",
+      "curator_po": "0.0046378477561217",
+      "plan_a": "included",
+      "figure": "ssrp_included",
+      "option": 5,
+      "registry_line": 108,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 97,
+      "study": "Gervais and Norenzayan (2012), Science",
+      "cohort": "SSRP",
+      "curator_po": "0.0287345216036899",
+      "plan_a": "included",
+      "figure": "ssrp_included",
+      "option": 6,
+      "registry_line": 109,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 98,
+      "study": "Gneezy et al. (2014), Science",
+      "cohort": "SSRP",
+      "curator_po": "0.00269979515511642",
+      "plan_a": "included",
+      "figure": "ssrp_included",
+      "option": 7,
+      "registry_line": 110,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 99,
+      "study": "Hauser et al. (2014), Nature",
+      "cohort": "SSRP",
+      "curator_po": "3.40924326256248e-12",
+      "plan_a": "included",
+      "figure": "ssrp_included",
+      "option": 8,
+      "registry_line": 111,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 100,
+      "study": "Janssen et al. (2010), Science",
+      "cohort": "SSRP",
+      "curator_po": "8.36171665216703e-09",
+      "plan_a": "included",
+      "figure": "ssrp_included",
+      "option": 9,
+      "registry_line": 112,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 101,
+      "study": "Karpicke and Blunt (2011), Science",
+      "cohort": "SSRP",
+      "curator_po": "2.25588572830354e-05",
+      "plan_a": "included",
+      "figure": "ssrp_included",
+      "option": 10,
+      "registry_line": 113,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 102,
+      "study": "Kidd and Castano (2013), Science",
+      "cohort": "SSRP",
+      "curator_po": "0.0119640039785086",
+      "plan_a": "included",
+      "figure": "ssrp_included",
+      "option": 11,
+      "registry_line": 114,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 103,
+      "study": "Kovacs et al. (2010), Science",
+      "cohort": "SSRP",
+      "curator_po": "0.0261453073867002",
+      "plan_a": "included",
+      "figure": "ssrp_included",
+      "option": 12,
+      "registry_line": 115,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 104,
+      "study": "Lee and Schwarz (2010), Science",
+      "cohort": "SSRP",
+      "curator_po": "0.0127201933754279",
+      "plan_a": "included",
+      "figure": "ssrp_included",
+      "option": 13,
+      "registry_line": 116,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 105,
+      "study": "Morewedge et al. (2010), Science",
+      "cohort": "SSRP",
+      "curator_po": "0.00850709614087895",
+      "plan_a": "included",
+      "figure": "ssrp_included",
+      "option": 14,
+      "registry_line": 117,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 106,
+      "study": "Nishi et al. (2015), Nature",
+      "cohort": "SSRP",
+      "curator_po": "0.00431715274276518",
+      "plan_a": "included",
+      "figure": "ssrp_included",
+      "option": 15,
+      "registry_line": 118,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 107,
+      "study": "Pyc and Rawson (2010), Science",
+      "cohort": "SSRP",
+      "curator_po": "0.0229086292773341",
+      "plan_a": "included",
+      "figure": "ssrp_included",
+      "option": 16,
+      "registry_line": 119,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 108,
+      "study": "Ramirez and Beilock (2011), Science",
+      "cohort": "SSRP",
+      "curator_po": "8.48889162381511e-06",
+      "plan_a": "included",
+      "figure": "ssrp_included",
+      "option": 17,
+      "registry_line": 120,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 109,
+      "study": "Rand et al. (2012), Nature",
+      "cohort": "SSRP",
+      "curator_po": "0.00887063169629475",
+      "plan_a": "included",
+      "figure": "ssrp_included",
+      "option": 18,
+      "registry_line": 121,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 110,
+      "study": "Shah et al. (2012), Science",
+      "cohort": "SSRP",
+      "curator_po": "0.0459828584226328",
+      "plan_a": "included",
+      "figure": "ssrp_included",
+      "option": 19,
+      "registry_line": 122,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 111,
+      "study": "Sparrow et al. (2011), Science",
+      "cohort": "SSRP",
+      "curator_po": "0.00172775415138826",
+      "plan_a": "included",
+      "figure": "ssrp_included",
+      "option": 20,
+      "registry_line": 123,
+      "plan_b_eligibility": "unverified"
+    },
+    {
+      "csv_record": 112,
+      "study": "Wilson et al. (2014), Science",
+      "cohort": "SSRP",
+      "curator_po": "2.11666023207143e-05",
+      "plan_a": "included",
+      "figure": "ssrp_included",
+      "option": 21,
+      "registry_line": 124,
+      "plan_b_eligibility": "unverified"
+    }
+  ],
+  "unavailable": [
+    {
+      "item": "Two RPP final reports and OSC master table",
+      "urls": [
+        "https://osf.io/janu3/",
+        "https://osf.io/5f42t/",
+        "https://osf.io/5wup8/"
+      ],
+      "status": "historical_403",
+      "sources": [
+        "earlier_access",
+        "rpp01_access",
+        "rpp02_access",
+        "master_access",
+        "later_access"
+      ],
+      "detail": "November 7 response bodies have code 403. November 10 independently located the first two report links in the manuscript. Per-report values, version and content hashes remain unknown."
+    },
+    {
+      "item": "Other RPP final reports and numeric-ID master crosswalk",
+      "status": "locators_only",
+      "sources": [
+        "osc_ms",
+        "manual_text"
+      ],
+      "detail": "The directory supplies report links. The original master table and the linked final-report bytes were not identified in the retained sources inspected. Individual access status today is unknown."
+    },
+    {
+      "item": "Morris–Still original full text",
+      "status": "historically_incomplete",
+      "sources": [
+        "earlier_access",
+        "later_access",
+        "two_rpp"
+      ],
+      "detail": "The abstract, bibliographic record and first-page preview do not establish the focal contrast, independent unit or paired statistics. Publisher navigation yielded no body; the historical 403 is recorded separately for PubMed and the final report."
+    },
+    {
+      "item": "SSRP per-study original articles, final reports and Supplementary Tables 1–6",
+      "status": "not_located_in_reviewed_checkpoint",
+      "url": "https://osf.io/pfdyw/",
+      "sources": [
+        "camerer",
+        "camerer_text"
+      ],
+      "detail": "See reporting and data availability statements. Report locator at project level; individual versions and hashes are unverified. Current site accessibility was not tested. The identities of individual articles come from the project bibliography. A publication citation does not supply an inspected full text."
+    },
+    {
+      "item": "SSRP D3 - ReplicationResults.csv",
+      "url": "https://osf.io/abu7k",
+      "status": "cited_upstream_file_not_located",
+      "sources": [
+        "manual_text"
+      ],
+      "detail": "The retained curator manual identifies the source file. Original bytes, version, SHA and row correspondence have not been checked."
+    },
+    {
+      "item": "Pawel–Held S1 preprocessing supplement",
+      "url": "https://journals.plos.org/plosone/article/file?id=10.1371%2Fjournal.pone.0231416.s001&type=supplementary",
+      "status": "historical_fetch_failure",
+      "sources": [
+        "limits",
+        "manual_text"
+      ],
+      "detail": "Prior receipt records a 500 on the publisher attempt; current access was not tested."
+    },
+    {
+      "item": "WatchDog Plan B decisions",
+      "status": "unverified",
+      "sources": [
+        "plan_b",
+        "meta1",
+        "tester"
+      ],
+      "detail": "No live product or production system was accessed. The retained evidence examined does not establish a Plan B denominator or per-pair selection."
+    }
+  ],
+  "edition_sha256": "7bbdc597aaeae2a4e0ac0bcada3389ec07a22078c84288b56ee107a7b32e9632"
+}

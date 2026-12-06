@@ -104,7 +104,7 @@ Wersja do przeglądu odtwarza silnik, odczyt archiwum, migracje i ekran z prywat
 
 Przeglądy wstrzymały `e20f5763ff5cf8096f70faaaa527125990e1b5c6` z dwóch powodów. Test aktualizacji bazy kont kończył się na sprawdzeniu listy migracji. Lista testu obejmuje teraz 052 i 053, dzięki czemu test sprawdza też zachowanie zapisanych danych, uprawnień i sesji. Z kolei próba `q-wd-radar-middleware-test` (`b8586a456cccb5ebd756fc533c22a14073510b00`) pozostaje poza zakresem dopuszczenia serii 09. Wróci do przeglądu po dołączeniu wspólnego limitu API i uruchomieniu źródłowej próby na tej warstwie.
 
-Osobny test `radar_account_roundtrip.test.ts` sprawdza istniejące sesje kont i limit równoczesnych odczytów Radaru. Obejmuje oddzielne odczyty dwóch kont, komunikat z czasem czekania i ponowienie po decyzji użytkownika. Test jednostkowy sprawdza tekst odpowiedzi wspólnego limitu API. Niezależny przegląd poprawionej serii jest kolejnym krokiem.
+Osobny test `radar_account_roundtrip.test.ts` sprawdza istniejące sesje kont i limit równoczesnych odczytów Radaru. Obejmuje oddzielne odczyty dwóch kont, komunikat z czasem czekania i ponowienie po decyzji użytkownika. Test jednostkowy sprawdza tekst odpowiedzi wspólnego limitu API. Niezależny przegląd `87a00c68a42888308baee4adf94ddb9a27c9b297` dopuścił `83c7344fd9a1dfb71dbede16c537d7f8e0c47d8f`. Lokalny `main` wskazuje ten commit. Ops dostał jego SHA do sprawdzenia przed publikacją.
 
 Na devboksie przeszło 61 testów Radaru i 13 testów aktualizacji kont oraz migracji. Próby na danych syntetycznych objęły także rzeczywistą trasę Radaru w Chromium, zachowanie danych i uprawnień starszych kont oraz bezpieczne cofanie migracji.
 
@@ -118,9 +118,9 @@ Na devboksie przeszło 61 testów Radaru i 13 testów aktualizacji kont oraz mig
 
 ### 10. Protokół i lokalna weryfikacja pilotażu radaru
 
-Wersja r2 zastępuje pierwszą w obu plikach. Protokół czeka na potwierdzenie dopuszczonej wersji.
+Wersja r2 zastępuje pierwszą w obu plikach. Seria czeka na niezależny werdykt dla protokołu r2. Weryfikator i próbnik korzystają z jego plików w testach, a kolejne narzędzia korzystają z tych modułów lub z zatwierdzonych bajtów protokołu. Żadna zmiana z tej serii nie weszła do bieżącego kandydata.
 
-Zależności z kolejki obejmują `q-wd-radar-v3-review-index-digests` (poza spisem), `q-wd-radar-v3-review-index-verify` (poza spisem).
+Zależności z kolejki obejmują też `q-wd-radar-v3-review-index-verify` (`bf91b497c7484d7dfe0d27b3caf235921787dbd5`) i `q-wd-radar-v3-review-index-digests` (`6dfbeacbca790ce7c6d894f83cf77135f82d5adb`).
 
 - `q-wd-radar-pilot-v3-protocol` — `05a4244209f41b07aeb0754c4a57a0037a256308` (zastąpiony przez r2)
 - `q-wd-radar-pilot-v3-protocol-r2` — `3e930bde1810f31f6d6691e9bf4bbbc2839fc457` (wstrzymany do potwierdzenia werdyktu)
@@ -139,10 +139,14 @@ Zależności z kolejki obejmują `q-wd-radar-v3-review-index-digests` (poza spis
 
 ### 11. Powiązanie archiwum radaru z danymi wejściowymi
 
+Seria czeka na wybranie podstawy dla odtwarzania archiwów z listopada. Oba wyniki wymagają `scripts/radar_pilot_plan.ts` i archiwum pierwszego pilotażu, a drugi również bazowego analizatora, jego reguł i archiwum drugiego pilotażu. Ścieżki te występują w prywatnej historii pilotażu spoza planu i nie ma ich na dopuszczonej bazie 9-r2. Dołączenie ich i ocena danych archiwalnych wymagają osobnego zakresu.
+
 - `q-wd-radar-archived-account-reconcile` — `a3c047454720cbe76f57d31302fe0eef8e7b0794`
 - `q-wd-radar-archive-input-binding` — `d983952b01437a0bcd049242e0179a77960a2993`
 
 ### 12. Kwalifikacja źródeł do replikacji RPP i SSRP
+
+Seria niezależna od pilotażu Radaru. Na bazę dopuszczonej 9-r2 przeniesiono dwa pliki źródłowe bez zmian treści. Sprawdzenie offline potwierdziło bajty 34 zachowanych plików, 100 wpisów katalogu RPP, 21 nazwanych replikacji SSRP i 94 historyczne decyzje kuratorów. Osobne próby potwierdziły odmowę po zmianie przypiętej sumy źródła i po zmianie treści wydania. Kwalifikacja do Planu B pozostaje nieustalona. Seria czeka na niezależny przegląd przed dalszą integracją.
 
 - `q-wd-rpp-ssrp-source-eligibility` — `851bba7fc0244a46093c48859b97e06a698e6efd`
 
