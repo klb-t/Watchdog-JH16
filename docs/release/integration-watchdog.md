@@ -146,13 +146,15 @@ Seria czeka na wybranie podstawy dla odtwarzania archiwów z listopada. Oba wyni
 
 ### 12. Kwalifikacja źródeł do replikacji RPP i SSRP
 
-Seria niezależna od pilotażu Radaru. Na bazę dopuszczonej 9-r2 przeniesiono dwa pliki źródłowe bez zmian treści. Sprawdzenie offline potwierdziło bajty 34 zachowanych plików, 100 wpisów katalogu RPP, 21 nazwanych replikacji SSRP i 94 historyczne decyzje kuratorów. Osobne próby potwierdziły odmowę po zmianie przypiętej sumy źródła i po zmianie treści wydania. Kwalifikacja do Planu B pozostaje nieustalona. Seria czeka na niezależny przegląd przed dalszą integracją.
+Seria niezależna od pilotażu Radaru. Na bazę dopuszczonej 9-r2 przeniesiono dwa pliki źródłowe bez zmian treści. Sprawdzenie offline potwierdziło bajty 34 zachowanych plików, 100 wpisów katalogu RPP, 21 nazwanych replikacji SSRP i 94 historyczne decyzje kuratorów. Osobne próby potwierdziły odmowę po zmianie przypiętej sumy źródła i po zmianie treści wydania. Kwalifikacja do Planu B pozostaje nieustalona. Niezależny przegląd dopuścił commit `e4d7350ccf438d67fa360a896354ee2a3585a316` (werdykt `afd25a5a7060afa0d897310a868131d5852a620e`). Lokalny `main` przesunięto do dopuszczonego commita, a SHA przekazano zespołowi Ops.
 
 - `q-wd-rpp-ssrp-source-eligibility` — `851bba7fc0244a46093c48859b97e06a698e6efd`
 
 ### 13. Dane temperatury NOAA i odczyt komórek
 
-Zależności z kolejki obejmują `q-wd-radar-noaa-temperature` (poza spisem).
+Serię przeniesiono na dopuszczoną bazę 12. Dołączono wyłącznie zmiany NOAA z zależności `q-wd-radar-noaa-temperature` (`cd598308036aaf226161ef7be8bacc5c2a82abc3`, `b0ad5d117812249318c6d965d633e902cfa16525`, `e54ca0f52da8ec586034860ffe9f79e97ed71d52`) i cztery wyniki poniżej. Zachowano oryginalne bajty plików NOAA, wraz z odstępami w przypiętej instrukcji źródłowej.
+
+Testy na zachowanych danych przeszły import i odczyt 540 wierszy w lokalnym API, podgląd trzech stacji oraz odczyt wpisów w archiwum. Testy API korzystają z obecnej bramki dostępu i limitu treści żądania. Eksport propozycji jest sprawdzany przez oczekiwaną odmowę, a mapę rysuje właściwy moduł podglądu. Konta, magazyn i próby zmienionych danych są testowe. Seria czeka na niezależny przegląd.
 
 - `q-wd-noaa-workbench-import` — `95345ea860126368bbc29bee6ec5d357b2b75b00`
 - `q-wd-noaa-reference-evidence` — `79902f9b04031b86629db527ad5ac43b15fc48d2`

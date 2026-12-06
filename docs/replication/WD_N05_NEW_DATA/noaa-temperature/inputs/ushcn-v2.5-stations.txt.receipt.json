@@ -1,0 +1,11 @@
+{
+  "requested": "https://www.ncei.noaa.gov/pub/data/ushcn/v2.5/ushcn-v2.5-stations.txt",
+  "start_utc": "2026-11-30T21:12:41.804838+00:00",
+  "status": 200,
+  "final_url": "https://www.ncei.noaa.gov/pub/data/ushcn/v2.5/ushcn-v2.5-stations.txt",
+  "content_type": "text/plain",
+  "bytes": 116928,
+  "sha256": "73dd9ac45f491685c80a832efcfc90cdb9080d26053eac2722fda2f1b668ec75",
+  "wall_seconds": 0.6863939219620079,
+  "cpu_seconds": 0.020929486999999997
+}

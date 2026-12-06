@@ -1,0 +1,22 @@
+{
+  "inventoryPath": "inputs/ushcn-v2.5-stations.txt",
+  "receiptPath": "inputs/ushcn-v2.5-stations.txt.receipt.json",
+  "dataset": {
+    "key": "noaa-ri-monthly-anomalies-2011-2025-station-map",
+    "name": "Rhode Island monthly station temperature anomalies, 2011–2025 (station coordinates)"
+  },
+  "columns": [
+    {
+      "key": "longitude", "label": "Station longitude", "type": "number", "unit": "degrees_east",
+      "semanticType": "dimension", "description": "Longitude recorded in the NOAA USHCN station inventory at inventory_line."
+    },
+    {
+      "key": "latitude", "label": "Station latitude", "type": "number", "unit": "degrees_north",
+      "semanticType": "dimension", "description": "Latitude recorded in the NOAA USHCN station inventory at inventory_line."
+    },
+    {
+      "key": "inventory_line", "label": "Station inventory line", "type": "number", "unit": null,
+      "semanticType": "dimension", "description": "One-based line containing the exact station ID and coordinates in the retained NOAA inventory."
+    }
+  ]
+}

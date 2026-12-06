@@ -1,0 +1,33 @@
+{
+  "evaluation": [
+    2011,
+    2025
+  ],
+  "files": {
+    "method.pdf": "cf3802876839163309cee60e61fe5a58e06ba149044a59c24ecd76fad8a41ad4",
+    "readme.txt": "3b31939f93a08d304a4d04b6eb1fb00c1f36d1561a547339cdb6ca53e72849c4",
+    "ushcn-v2.5-stations.txt": "73dd9ac45f491685c80a832efcfc90cdb9080d26053eac2722fda2f1b668ec75",
+    "ushcn.tavg.latest.FLs.52j.tar.gz": "7cca7eb0bbbc643671318b6dadaf96c0ce819534f8f6f8402578871981bbc927"
+  },
+  "reference": [
+    1961,
+    1990
+  ],
+  "stations": {
+    "USH00370896": {
+      "member": "./ushcn.v2.5.5.20261130/USH00370896.FLs.52j.tavg",
+      "name": "BLOCK ISLAND STATE AP",
+      "sha256": "301291d724f3d8aefde87c828b285cae38632aae04c96f7ef9da8b4b177971f9"
+    },
+    "USH00374266": {
+      "member": "./ushcn.v2.5.5.20261130/USH00374266.FLs.52j.tavg",
+      "name": "KINGSTON",
+      "sha256": "4823b20186cda25eb377a61e74520304f409c32b3b9b2d837d3ec0d8bb920630"
+    },
+    "USH00376698": {
+      "member": "./ushcn.v2.5.5.20261130/USH00376698.FLs.52j.tavg",
+      "name": "PROVIDENCE WSO AP",
+      "sha256": "64a44e3d60b535c4dbad4090d6d9a3cdc4481c4c6e88a95834bd7c21d47c1bc0"
+    }
+  }
+}

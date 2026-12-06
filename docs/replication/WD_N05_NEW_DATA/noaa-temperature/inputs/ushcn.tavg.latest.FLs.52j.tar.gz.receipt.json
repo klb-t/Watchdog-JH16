@@ -1,0 +1,11 @@
+{
+  "requested": "https://www.ncei.noaa.gov/pub/data/ushcn/v2.5/ushcn.tavg.latest.FLs.52j.tar.gz",
+  "start_utc": "2026-11-30T21:12:41.796874+00:00",
+  "status": 200,
+  "final_url": "https://www.ncei.noaa.gov/pub/data/ushcn/v2.5/ushcn.tavg.latest.FLs.52j.tar.gz",
+  "content_type": "application/gzip",
+  "bytes": 5915785,
+  "sha256": "7cca7eb0bbbc643671318b6dadaf96c0ce819534f8f6f8402578871981bbc927",
+  "wall_seconds": 1.293696072883904,
+  "cpu_seconds": 0.061140718999999996
+}

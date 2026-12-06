@@ -1,0 +1,181 @@
+{
+  "version": "noaa-monthly-anomalies-1",
+  "csvPath": "results/anomalies.csv",
+  "rowKey": [
+    "station",
+    "year",
+    "month"
+  ],
+  "trustedFiles": {
+    "results/anomalies.csv": "0192566f3d957736a60fa09908821d421157c75f0412add09ac9143aae49b314",
+    "results/reference.csv": "a92e4d52eb6ab07177aacc93fb29d1df1355058f7031d53613e9ce6d6e584afc",
+    "compute.json": "132c2af27db597fb66cb1572b12c65bdf2482defef4c5622cb145e40d23c7235",
+    "freeze.json": "0f8be45fb3dcf6a9dd08769d0f6ca2cb22ff9ca45b8c72d91ba62f21794e3a8f",
+    "inputs/method.pdf.receipt.json": "330ee672a35d67bdea382a5abee8d69785d017f94df1862a4778e9a3436c6bbe",
+    "inputs/readme.txt": "3b31939f93a08d304a4d04b6eb1fb00c1f36d1561a547339cdb6ca53e72849c4",
+    "inputs/readme.txt.receipt.json": "0a8f2163d9bd4e1a2c4557786b0a2195aa5ac78fb5f6dfda6d11eb0869f42e1c",
+    "inputs/ushcn-v2.5-stations.txt": "73dd9ac45f491685c80a832efcfc90cdb9080d26053eac2722fda2f1b668ec75",
+    "inputs/ushcn-v2.5-stations.txt.receipt.json": "c586e2a8241df9067c8649cf117cd0ba833e37095fc360d970fd9958b76d5eb4",
+    "inputs/ushcn.tavg.latest.FLs.52j.tar.gz": "7cca7eb0bbbc643671318b6dadaf96c0ce819534f8f6f8402578871981bbc927",
+    "inputs/ushcn.tavg.latest.FLs.52j.tar.gz.receipt.json": "ddcd127bf10b523f0622bd07120fe6d314d86306b171f9e1bfc9a63e71a55d22"
+  },
+  "dataset": {
+    "version": "workbench-dataset-1",
+    "key": "noaa-ri-monthly-anomalies-2011-2025",
+    "name": "Rhode Island monthly station temperature anomalies, 2011–2025",
+    "description": "Monthly departures calculated for the three Rhode Island stations in the frozen NOAA USHCN inventory. Each target month retains the original adjusted TAVG, NOAA flags and reference coverage. The November 30, 2026 archive supplies the input measurements.",
+    "source": {
+      "url": "https://www.ncei.noaa.gov/pub/data/ushcn/v2.5/ushcn.tavg.latest.FLs.52j.tar.gz",
+      "title": "USHCN monthly adjusted TAVG, release 2.5.5.20261130",
+      "publisher": "NOAA National Centers for Environmental Information",
+      "retrievedAt": "2026-11-30T21:12:41.796874Z",
+      "license": "The retained NOAA readme requests citation of the release and Menne, Williams & Vose (2009). It does not specify a license.",
+      "sourceRecordId": "noaa-monthly-anomalies-1 / SHA-256 / results/anomalies.csv=0192566f3d957736a60fa09908821d421157c75f0412add09ac9143aae49b314, freeze.json=0f8be45fb3dcf6a9dd08769d0f6ca2cb22ff9ca45b8c72d91ba62f21794e3a8f, compute.json=132c2af27db597fb66cb1572b12c65bdf2482defef4c5622cb145e40d23c7235"
+    },
+    "providerProfileId": "manual-table",
+    "measure": "Station-level adjusted monthly TAVG departure from its same-month reference mean (°C).",
+    "normalization": "none",
+    "comparisonScope": "Each station and calendar month uses its own 1961–1990 baseline with at least 20 usable years. The evaluation covers January 2011 through December 2025.",
+    "languageMeaning": "unknown"
+  },
+  "columns": [
+    {
+      "key": "station",
+      "label": "USHCN station ID",
+      "type": "text",
+      "unit": null,
+      "semanticType": "dimension",
+      "description": "Station identifier in the frozen NOAA inventory."
+    },
+    {
+      "key": "year",
+      "label": "Observation year",
+      "type": "number",
+      "unit": "year",
+      "semanticType": "dimension",
+      "description": "Calendar year of the archived station record."
+    },
+    {
+      "key": "month",
+      "label": "Observation month",
+      "type": "number",
+      "unit": "month",
+      "semanticType": "dimension",
+      "description": "Calendar month, with January equal to 1."
+    },
+    {
+      "key": "raw_centi_C",
+      "label": "Archived adjusted TAVG",
+      "type": "number",
+      "unit": "0.01 °C",
+      "semanticType": "dimension",
+      "description": "Integer recorded by NOAA before the WatchDog flag filter. Includes flagged values and preserves any -9999 missing-data code."
+    },
+    {
+      "key": "dm",
+      "label": "Measurement flag",
+      "type": "text",
+      "unit": null,
+      "semanticType": "dimension",
+      "description": "NOAA DMFLAG for the monthly value. A blank flag has no applicable measurement information."
+    },
+    {
+      "key": "qc",
+      "label": "Quality-control flag",
+      "type": "text",
+      "unit": null,
+      "semanticType": "dimension",
+      "description": "NOAA QCFLAG for the monthly value. The registered analysis accepts blank and A."
+    },
+    {
+      "key": "source",
+      "label": "Data source flag",
+      "type": "text",
+      "unit": null,
+      "semanticType": "dimension",
+      "description": "NOAA DSFLAG. For an existing observation, a blank flag denotes GHCN-Daily as the source."
+    },
+    {
+      "key": "value_status",
+      "label": "Target observation status",
+      "type": "text",
+      "unit": null,
+      "semanticType": "dimension",
+      "description": "Result of applying the registered presence and quality filters to the target observation."
+    },
+    {
+      "key": "ref_n",
+      "label": "Eligible reference years",
+      "type": "number",
+      "unit": "years",
+      "semanticType": "count",
+      "description": "Number of usable same-station, same-month observations from 1961 through 1990."
+    },
+    {
+      "key": "ref_sum_centi_C",
+      "label": "Reference temperature sum",
+      "type": "number",
+      "unit": "0.01 °C",
+      "semanticType": "dimension",
+      "description": "Sum of the integer adjusted TAVG values for the eligible reference years."
+    },
+    {
+      "key": "baseline_status",
+      "label": "Reference coverage status",
+      "type": "text",
+      "unit": null,
+      "semanticType": "dimension",
+      "description": "Usability of the station and calendar month's reference mean under the registered coverage rule."
+    },
+    {
+      "key": "anomaly_numerator",
+      "label": "Exact anomaly numerator",
+      "type": "number",
+      "unit": null,
+      "semanticType": "dimension",
+      "description": "Integer numerator of the departure in °C, equal to the archived TAVG in hundredths of °C times ref_n minus ref_sum_centi_C."
+    },
+    {
+      "key": "anomaly_denominator",
+      "label": "Exact anomaly denominator",
+      "type": "number",
+      "unit": null,
+      "semanticType": "dimension",
+      "description": "Integer denominator of the departure in °C, equal to 100 times ref_n."
+    },
+    {
+      "key": "anomaly_deg_C",
+      "label": "Temperature departure",
+      "type": "number",
+      "unit": "°C",
+      "semanticType": "dimension",
+      "description": "Station's adjusted monthly TAVG minus its reference mean for that calendar month. The CSV displays six decimal places and the two integer ratio columns preserve the exact departure."
+    }
+  ],
+  "evidenceTier": "CURATED_SECONDARY",
+  "missingStatusFields": {
+    "raw_centi_C": [
+      "value_status"
+    ],
+    "anomaly_numerator": [
+      "value_status",
+      "baseline_status"
+    ],
+    "anomaly_denominator": [
+      "value_status",
+      "baseline_status"
+    ],
+    "anomaly_deg_C": [
+      "value_status",
+      "baseline_status"
+    ]
+  },
+  "missingReasons": {
+    "absent_record": "The NOAA archive has no station record for this year.",
+    "missing_sentinel": "NOAA encoded the monthly temperature as missing (-9999).",
+    "quality_flag": "The NOAA quality-control flag excludes this observation under the registered rule.",
+    "estimated": "NOAA marked this monthly temperature as estimated (measurement flag E).",
+    "measurement_flag": "The NOAA measurement flag excludes this observation under the registered rule.",
+    "insufficient": "The station and calendar month have fewer than 20 usable reference years."
+  }
+}
