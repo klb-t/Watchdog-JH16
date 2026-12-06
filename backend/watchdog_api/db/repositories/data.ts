@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm';
 import { observations, series, analysisResults, analysisRuns } from '../schema';
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3';
-import { Observation as DomainObservation, QualityFlag, MissingReason } from '../../domain/observation';
+import { Observation as DomainObservation, QualityFlag, MissingReason, PresentObservation, MissingObservation } from '../../domain/observation';
 import { LOCAL_USER_ID, DEFAULT_VISIBILITY } from '../../domain/principal';
 import { AnalysisResultValue } from '../../domain/method_spec';
 import { randomUUID } from 'node:crypto';
@@ -17,6 +17,20 @@ export interface SeriesKey {
 
 /** Rows per INSERT, well under SQLite's bound-variable limit at ~20 columns. */
 const INSERT_CHUNK = 500;
+
+type MeasurementFields = 'isMissing' | 'numericValue' | 'missingReason';
+type Measurement = Pick<PresentObservation, MeasurementFields> | Pick<MissingObservation, MeasurementFields>;
+
+/** Validate both representations at the storage boundary before either reaches analysis. */
+function measurement(isMissing: boolean, value: unknown, reason: unknown, context: string): Measurement {
+  if (isMissing === true && value === null && typeof reason === 'string' && reason.trim()) {
+    return { isMissing: true, numericValue: null, missingReason: reason as MissingReason };
+  }
+  if (isMissing === false && typeof value === 'number' && Number.isFinite(value) && reason == null) {
+    return { isMissing: false, numericValue: value };
+  }
+  throw new Error(`Invalid observation in ${context}: expected a finite measurement or a missing value with a recorded reason.`);
+}
 
 export class ObservationRepository {
   constructor(private db: BetterSQLite3Database<any>) {}
@@ -49,38 +63,44 @@ export class ObservationRepository {
     if (obsList.length === 0) return;
     const now = new Date().toISOString();
 
-    const values = obsList.map(obs => {
-      const seriesId = obs.seriesId || this.ensureSeries({
-        entityId: obs.entityId,
-        queryRole: obs.queryRole,
-        sourceId: obs.sourceId,
+    const readings = obsList.map((obs, index) =>
+      measurement(obs.isMissing, obs.numericValue, obs.missingReason, `run ${runId}, batch row ${index + 1}`));
+
+    // Series creation and all INSERT chunks share one SQLite transaction.
+    this.db.transaction(tx => {
+      const seriesRepository = new ObservationRepository(tx);
+      const values = obsList.map((obs, index) => {
+        const reading = readings[index];
+        const seriesId = obs.seriesId || seriesRepository.ensureSeries({
+          entityId: obs.entityId,
+          queryRole: obs.queryRole,
+          sourceId: obs.sourceId,
+        });
+
+        return {
+          id: randomUUID(),
+          series_id: seriesId,
+          run_id: runId,
+          observed_at: obs.observedAt ?? obs.retrievedAt,
+          retrieved_at: obs.retrievedAt,
+          numeric_value: reading.numericValue,
+          text_value: null,
+          is_missing: reading.isMissing ? 1 : 0,
+          missing_reason: reading.isMissing ? reading.missingReason : null,
+          raw_artifact_id: obs.rawArtifactId ?? null,
+          provider_id: obs.providerId ?? null,
+          source_adapter_version: obs.sourceAdapterVersion,
+          query_text: obs.queryText,
+          language: obs.language,
+          query_expansion_mode: obs.queryExpansionMode,
+          quality_flags_json: JSON.stringify(obs.qualityFlags ?? []),
+          created_at: now,
+        };
       });
-
-      return {
-        id: randomUUID(),
-        series_id: seriesId,
-        run_id: runId,
-        observed_at: obs.observedAt ?? obs.retrievedAt,
-        retrieved_at: obs.retrievedAt,
-        numeric_value: obs.isMissing ? null : obs.numericValue,
-        text_value: null,
-        is_missing: obs.isMissing ? 1 : 0,
-        missing_reason: obs.isMissing ? obs.missingReason : null,
-        raw_artifact_id: obs.rawArtifactId ?? null,
-        provider_id: obs.providerId ?? null,
-        source_adapter_version: obs.sourceAdapterVersion,
-        query_text: obs.queryText,
-        language: obs.language,
-        query_expansion_mode: obs.queryExpansionMode,
-        quality_flags_json: JSON.stringify(obs.qualityFlags ?? []),
-        created_at: now,
-      };
+      for (let i = 0; i < values.length; i += INSERT_CHUNK) {
+        tx.insert(observations).values(values.slice(i, i + INSERT_CHUNK)).run();
+      }
     });
-
-    // SQLite caps bound variables per statement; a time series (e.g. 16 terms x
-    // 178 months) exceeds it in one insert. Chunks inside one transaction keep
-    // the write all-or-nothing.
-    this.db.transaction(tx => { for (let i = 0; i < values.length; i += INSERT_CHUNK) tx.insert(observations).values(values.slice(i, i + INSERT_CHUNK)).run(); });
   }
 
   /**
@@ -115,9 +135,7 @@ export class ObservationRepository {
           qualityFlags: (JSON.parse(r.quality_flags_json ?? '[]') as QualityFlag[]),
         };
 
-        return r.is_missing === 1
-          ? { ...base, isMissing: true as const, numericValue: null, missingReason: (r.missing_reason ?? 'NOT_FETCHED') as MissingReason }
-          : { ...base, isMissing: false as const, numericValue: r.numeric_value ?? 0 };
+        return { ...base, ...measurement(r.is_missing === 1, r.numeric_value, r.missing_reason, `stored row ${r.id} of run ${runId}`) };
       });
   }
 }

@@ -42,6 +42,10 @@ Seria 07 łączy import plików CSV i TSV, zachowanie pustych rekordów i dokła
 
 Niezależny przegląd `fb26152ea1664b9e603ef27f35410cc819559ae9` wstrzymał serię 07 w stanie `0e171ae6c0a463a40314282916549867d9d5ce7e`. Poprawka `c13` pokazuje przy wyborze pliku, dlaczego import odrzucono i że formularz nadal zawiera wcześniejsze dane. Plik CSV lub TSV z błędnym kodowaniem UTF-8 jest odrzucany przed zmianą treści lub separatora. Na hoście Oracle ARM ponownie przeszły sprawdzenie typów, budowa aplikacji i 40 testów. Próba w rozmiarze telefonu objęła plik większy niż 1 MB, oba formaty z błędnym kodowaniem i zapis jednej prywatnej propozycji z oryginalną treścią poprawnego pliku TSV. Seria w gałęzi `codex-fala/q-integracja-watchdog-1203-c13` czeka na ponowny niezależny przegląd 07 r2 przed przejściem do serii 08.
 
+Niezależny przegląd r2 (`023e163169de6758575b6a96ccff740ef24cfbff`) dopuścił serię 07 w stanie `736631bf1b064349756f42e0cad68cea5b256126`. Lokalny `main` został przesunięty do tego commitu, a SHA przekazano Ops przed skanowaniem koordynatora.
+
+Seria 08 przenosi zmianę repozytorium obserwacji i jej test bez konfliktów. SQLite zachowuje prawidłowe zero, wartości ze znakiem i zapisane powody braków. Przed zapisem sprawdzana jest cała partia, a błąd zapisu wycofuje również utworzenie serii danych. Odczyt wadliwego rekordu zgłasza błąd i zachowuje oryginalny zapis. Przeszły 32 testy repozytorium, akwizycji i replikacji na devboksie z Node 22. Testy korzystały z danych syntetycznych oraz zachowanego eksportu JH16. Na hoście Oracle ARM przeszły sprawdzenie typów i budowa aplikacji. Kolejna jest seria 09 po niezależnym dopuszczeniu serii 08.
+
 ## Serie
 
 ### 01. Spójność historii obserwowanych źródeł
