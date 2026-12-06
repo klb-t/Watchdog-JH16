@@ -7,6 +7,7 @@ import path from 'node:path';
 import { tmpdir } from 'node:os';
 import { readZip } from '../../backend/watchdog_api/utils/zip';
 import { canonicalHash } from '../../backend/watchdog_api/domain/canonical';
+import datasetImportText from '../../config/ui/dataset-import.json';
 import { testDataset } from '../helpers/workbench';
 import { testGeometry, regionDataset } from '../helpers/geography';
 import { testSample, testAssertion } from '../helpers/field';
@@ -145,7 +146,7 @@ test('E6 browser: global appearance alternatives and exact assertion links prese
 
 test('E5 browser: regional figures, 3D camera, context tools, statistics, favourites and publication export', async () => {
   await page.goto(base + '/workbench');
-  await page.getByText('Import a versioned dataset · JSON or CSV', { exact: true }).click();
+  await page.getByText(datasetImportText.languages.en.summary, { exact: true }).click();
   await page.getByLabel('Mapped dataset JSON', { exact: true }).fill(JSON.stringify(testDataset()));
   await page.getByRole('button', { name: 'Import JSON as proposed', exact: true }).click();
   await page.getByLabel(/I checked the source, column mapping/).check();
@@ -252,7 +253,7 @@ test('E5 browser: portable figure imports restore archived profiles after a relo
 
 test('E5 browser: reviewed regional boundaries, exact joins, time panels and portable map publication', async () => {
   await page.goto(base + '/workbench');
-  await page.getByText('Import a versioned dataset · JSON or CSV', { exact: true }).click();
+  await page.getByText(datasetImportText.languages.en.summary, { exact: true }).click();
   await page.getByLabel('Mapped dataset JSON', { exact: true }).fill(JSON.stringify(regionDataset()));
   await page.getByRole('button', { name: 'Import JSON as proposed', exact: true }).click();
   await page.getByLabel(/I checked the source, column mapping/).check();

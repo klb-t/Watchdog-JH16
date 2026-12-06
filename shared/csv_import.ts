@@ -2,6 +2,8 @@
 export function parseCsv(text: string, separator = ',', preserveBlankRecords = false): string[][] {
   if (![',', ';', '\t'].includes(separator)) throw new Error('Unsupported delimiter.');
   const rows: string[][] = []; let row: string[] = [], value = '', quoted = false, endedQuote = false;
+  // A separator or a closed quote marks a record even when all its fields are empty.
+  const hasRecord = () => row.length > 0 || endedQuote || value !== '';
   const input = text.replace(/^\uFEFF/, '');
   for (let i = 0; i < input.length; i++) {
     const ch = input[i];
@@ -12,13 +14,14 @@ export function parseCsv(text: string, separator = ',', preserveBlankRecords = f
     else if (ch === separator) { row.push(value); value = ''; endedQuote = false; }
     else if (ch === '\n' || ch === '\r') {
       if (ch === '\r' && input[i + 1] === '\n') i++;
-      row.push(value); if (preserveBlankRecords || row.some(v => v !== '')) rows.push(row); row = []; value = ''; endedQuote = false;
+      if (preserveBlankRecords || hasRecord()) rows.push([...row, value]);
+      row = []; value = ''; endedQuote = false;
     } else {
       if (endedQuote) throw new Error('Unexpected text after a closing quote.');
       value += ch;
     }
   }
   if (quoted) throw new Error('CSV has an unclosed quoted value.');
-  if (value || row.length) { row.push(value); rows.push(row); }
+  if (hasRecord()) rows.push([...row, value]);
   return rows;
 }

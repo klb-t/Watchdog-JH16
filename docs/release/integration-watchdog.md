@@ -36,6 +36,10 @@ Niezależny przegląd r2 (`c20c7852842393f918094e42091dcaf8f7380036`) dopuścił
 
 Seria 06 zachowuje precyzję progów w legendzie, pokazuje wiersze przypisane do tego samego obszaru i pozwala wyszukać niedopasowane wiersze po identyfikatorze. Na hoście Oracle ARM przeszło 27 testów geografii i granic, sprawdzenie typów oraz budowa aplikacji. Próba w rozmiarze telefonu objęła zmianę podziału z dat na języki, odczyt dokładnych wierszy i sprawdzenie, że te czynności nie zmieniają zapisanych danych ani zaznaczenia na mapie. Testy korzystały z danych syntetycznych oraz dołączonego pliku Natural Earth. Seria czeka na niezależny przegląd. Po dopuszczeniu następna jest seria 07 o wierności importu CSV i TSV.
 
+Niezależny przegląd (`4250db3a510f4259f0e0f9cf6017c7d2ff38b535`) dopuścił serię 06 w stanie `f2e73bcf80b29b7d2d89bd326f6486dfae6cc8c0`. Lokalny `main` został przesunięty do tego commitu, a SHA przekazano Ops przed skanowaniem koordynatora.
+
+Seria 07 łączy import plików CSV i TSV, zachowanie pustych rekordów i dokładnego zapisu liczb oraz ponowne sprawdzenie mapowania po zmianie źródła lub separatora. Na hoście Oracle ARM przeszły sprawdzenie typów, budowa aplikacji i 40 testów na danych syntetycznych. Próba w rozmiarze telefonu potwierdziła zapis jednej prywatnej propozycji w SQLite, odczyt po przeładowaniu, odtworzenie oryginalnej treści oraz rozróżnienie między zerem, pustą komórką i wskazanym brakiem. Stan w gałęzi `codex-fala/q-integracja-watchdog-1203-c12` jest przeznaczony do niezależnego przeglądu. Kolejna jest seria 08 o spójności wartości obserwacji w bazie.
+
 ## Serie
 
 ### 01. Spójność historii obserwowanych źródeł
@@ -77,11 +81,12 @@ Zależności z kolejki obejmują `q-wd-saved-setup-plan-read-api` (03).
 
 ### 07. Wierność importu CSV i TSV
 
-Późniejszy przegląd zapisu TSV `1752824d7686a8affeb2eecfd5da1fdac0dacb15` jest poza spisem. Sprawdzić jego poprawki przed wyborem końca serii.
+Seria korzysta z mapowania kolumn i jawnych znaczników braków z `283024f9c84557fe5b16cdc3a40b784ee80e6124`. Limit pliku pozostaje równy 1 MB. Odczyt tabeli zachowuje jej oryginalną treść, w tym początkowy znacznik UTF-8 i zakończenia wierszy. Kolumny zawierające wyłącznie wartości utajnione zachowują powody braków.
 
 - `q-wd-csv-number-fidelity` — `241e89e41fee673b54f7350bf16ffec5df1421f6`
 - `q-wd-csv-draft-freshness` — `33c911c3e2082e0080da7a695ab0663fd80fffba`
 - `q-wd-csv-empty-records` — `ef4e23ed30894b31209180841a2a26aa30cac41a`
+- `q-wd-tsv-upload-review` — `1752824d7686a8affeb2eecfd5da1fdac0dacb15` (wynik uzupełniający spoza spisu)
 
 ### 08. Spójność wartości obserwacji w bazie
 
