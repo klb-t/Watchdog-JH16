@@ -337,7 +337,7 @@
         52
       ],
       "anchor": "complete per-study inclusion/exclusion rationale",
-      "finding": "The tester saw aggregate receipts and could not locate the named figures in the supplied materials. The full restored checkpoint contains those historical figures. They identify curator classifications only."
+      "finding": "The tester saw aggregate receipts and could not locate the named figures in the supplied materials. The full restored checkpoint contains those historical figures. These figures identify the historical WatchDog Plan A classifications of records from the curator’s export."
     },
     {
       "source": "meta1",
@@ -1966,7 +1966,7 @@
         "source": "osc_ms",
         "pdf_page": 12,
         "scope": "OSC Table 1, replication significant in original direction",
-        "finding": "35 of 97 originally positive findings. Four original p values just above .05 were treated as positive. Their identities are not established by similarity to the curator’s eight p-filter exclusions.",
+        "finding": "35 of 97 originally positive findings. Four original p values just above .05 were treated as positive. The retained records do not link those four cases to the eight records excluded by the historical WatchDog Plan A original-p filter (A07).",
         "anchor": "35 / 97"
       },
       {
@@ -2248,7 +2248,7 @@
         ],
         "anchor": "We used the same criteria for data exclusions as in the original studies"
       },
-      "noncollaboration": {
+      "original_author_involvement": {
         "pdf_page": 4,
         "lines": [
           378,
@@ -2926,7 +2926,7 @@
         "protocol_deviation": "minor_deviation",
         "stage_note": null,
         "additional_passages": [
-          "noncollaboration"
+          "original_author_involvement"
         ],
         "method_passages": [
           "deviations",
@@ -3039,7 +3039,7 @@
         "protocol_deviation": "none_reported",
         "stage_note": null,
         "additional_passages": [
-          "noncollaboration",
+          "original_author_involvement",
           "sparrow_design"
         ],
         "method_passages": [
@@ -4256,5 +4256,5 @@
       "detail": "No live product or production system was accessed. The retained evidence examined does not establish a Plan B denominator or per-pair selection."
     }
   ],
-  "edition_sha256": "6e3d209f84e1d631b0403a595952285eca180551066387d063d1c4566da4b43a"
+  "edition_sha256": "19626c58a7aa24275176e9b3be33438b1288c7dce5ef6a198935876b3413b37f"
 }
