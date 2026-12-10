@@ -1,0 +1,8 @@
+{
+  "requested": "https://api.census.gov/data/2022/acs/acs1/groups/B08301.html",
+  "start_utc": "2026-11-30T21:16:53.484264+00:00",
+  "error": "HTTP Error 503: Service Unavailable",
+  "status": 503,
+  "wall_seconds": 4.42460001190193,
+  "cpu_seconds": 0.02008222599999998
+}

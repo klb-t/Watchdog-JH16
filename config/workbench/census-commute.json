@@ -1,0 +1,202 @@
+{
+  "version": "census-commute-workbench-1",
+  "archive": "docs/replication/WD_N05_NEW_DATA/census-commute",
+  "sha256": {
+    "PREREGISTRATION.md": "f4aa594aeb8e297ded2077a146a8c512432f809257e588984e15ecd8f92b58c9",
+    "sources.json": "4219fbba1953939cb5707998546ef15d71c6bc496a472a315ddcfcb0cde84795",
+    "freeze.json": "2dc281e067500ca9c1ad5321b1b8ffd96ba04daf1f620b4e137ccbfe65bf10ab",
+    "compute.json": "5c1a660f9d46066eb6734d6c956206a3e48be9d400375676813d5b2121617a0e",
+    "results.json": "beeded257d4729b2a403140e3fd4a9e3fed1e87acde4e750e2ae1ef50c5fb0ce",
+    "inputs/differences.pdf": "0141ba7c750596af58690d6712617809b5273940badef3551b4773a79475e3cf",
+    "inputs/differences.pdf.receipt.json": "3a29b0fc5fc60689e9cb7cf02a6d31d0aba04dad0f8468892c503f14acfd2b21",
+    "inputs/proportions.pdf": "fb3c896af70c2da6bff36a0d80ba746b3ffdad58b01a6fe36bcb9d8def9c3896",
+    "inputs/proportions.pdf.receipt.json": "96e340657a460cb339984ab551f716ee3c4d119a2e5e97479c587a78e0a1c451",
+    "inputs/report.pdf": "6290a084a3d05b7871db2fe0da31997db16faaf8097104c82dfdd0ca7cfcc4ac",
+    "inputs/report.pdf.receipt.json": "f128ac8ddd0fc89a6b2365b8341b309b905f286b748481d963d70b5d26857f2d",
+    "inputs/table-2022.dat": "58724f39149d4595a3334a87ce830287619dbb530a5d98acb0f1766964b2a8aa",
+    "inputs/table-2022.dat.receipt.json": "adb2bf6f168d813903aa7b0a005f94b97b74df67983dfd6d128ffd930079d9cc",
+    "inputs/table-2023.dat": "caef42f40631566fe3e1af71c47a16cf9c5d18644f2e16ac8ffc6dd736a3c364",
+    "inputs/table-2023.dat.receipt.json": "3f355ff789c146ac5c9a883cfab095eb1c0fdaccbbb465ca438458667f53c22b",
+    "inputs/variables-2022.attempt1.receipt.json": "34ad9ec0ae07720dbf40766fae58d4e76b11a215c0f2c26f6e5cc6efcee8b7d4",
+    "inputs/variables-2022.html": "fcc1d23bfa3a60f3eb89e767a153bbd62444f0f9291dc0f322de797ba74e6a5b",
+    "inputs/variables-2022.html.receipt.json": "a55ead8527e7a4378d45c9f4aebcad80e2887746c94e41e32a0df2d0c3868a98",
+    "inputs/variables-2023.html": "78d922a6727141ade131a631b389f422920aa940f5585a9bcbfcf1f8c700b6c8",
+    "inputs/variables-2023.html.receipt.json": "f0e12ace43472aa58d47c800990edcb93835103fe8f912ae7a16bb66121f673f"
+  },
+  "dataset": {
+    "key": "acs-national-commute-shares-2022-2023",
+    "name": "U.S. commuting shares and their 2022–2023 changes",
+    "description": "Four annual shares and two changes describe U.S. workers who drove alone or used public transportation excluding taxicabs. Annual rows retain source counts and margins as text. The retrieval date records the later of the two archived table acquisition timestamps. The compute receipt records calculation runtime.",
+    "providerProfileId": "manual-table",
+    "measure": "Share of workers aged 16 and over (%), change in share (percentage points) and associated 90% uncertainty.",
+    "normalization": "none",
+    "comparisonScope": "United States total from the separate 2022 and 2023 ACS 1-year detailed tables B08301. The denominator for both modes includes all workers aged 16 and over, including those working from home. Each change compares one mode across the two years.",
+    "languageMeaning": "unknown"
+  },
+  "source": {
+    "title": "American Community Survey 1-year detailed table B08301, Means of Transportation to Work, 2022 and 2023",
+    "publisher": "U.S. Census Bureau",
+    "license": "Public U.S. Census Bureau aggregate tables. No license identifier is recorded in the table receipts."
+  },
+  "evidenceTier": "CURATED_SECONDARY",
+  "columns": [
+    {
+      "key": "kind",
+      "label": "Result type",
+      "type": "text",
+      "unit": null,
+      "semanticType": "dimension",
+      "description": "An annual row describes one survey year. A change row compares the end year with the start year for the same travel mode."
+    },
+    {
+      "key": "mode",
+      "label": "Means of transportation to work",
+      "type": "text",
+      "unit": null,
+      "semanticType": "dimension",
+      "description": "Archived mode code for driving alone or public transportation excluding taxicabs."
+    },
+    {
+      "key": "geo_id",
+      "label": "Census geography ID",
+      "type": "text",
+      "unit": null,
+      "semanticType": "dimension",
+      "description": "Exact GEO_ID of the United States total in both annual source tables."
+    },
+    {
+      "key": "start_year",
+      "label": "Start year",
+      "type": "number",
+      "unit": "year",
+      "semanticType": "dimension",
+      "description": "Survey year for an annual estimate or earlier survey year for a change."
+    },
+    {
+      "key": "end_year",
+      "label": "End year",
+      "type": "number",
+      "unit": "year",
+      "semanticType": "dimension",
+      "description": "Survey year for an annual estimate or later survey year for a change."
+    },
+    {
+      "key": "status",
+      "label": "Availability",
+      "type": "text",
+      "unit": null,
+      "semanticType": "dimension",
+      "description": "Availability status preserved from the archived result for this mode and period."
+    },
+    {
+      "key": "share_pct",
+      "label": "Share of workers",
+      "type": "number",
+      "unit": "%",
+      "semanticType": "percentage",
+      "description": "Annual estimated share of all workers aged 16 and over who used this mode, expressed as a percentage."
+    },
+    {
+      "key": "difference_pp",
+      "label": "Change in share",
+      "type": "number",
+      "unit": "percentage points",
+      "semanticType": "percentage",
+      "description": "End-year share minus start-year share for this mode."
+    },
+    {
+      "key": "moe90_pp",
+      "label": "90% margin of error",
+      "type": "number",
+      "unit": "percentage points",
+      "semanticType": "percentage",
+      "description": "Approximate 90% margin of error for the annual share or the change in share, according to the row type."
+    },
+    {
+      "key": "ci90_low_pp",
+      "label": "Lower 90% change bound",
+      "type": "number",
+      "unit": "percentage points",
+      "semanticType": "percentage",
+      "description": "Lower bound of the archived approximate 90% confidence interval for the change."
+    },
+    {
+      "key": "ci90_high_pp",
+      "label": "Upper 90% change bound",
+      "type": "number",
+      "unit": "percentage points",
+      "semanticType": "percentage",
+      "description": "Upper bound of the archived approximate 90% confidence interval for the change."
+    },
+    {
+      "key": "excludes_zero",
+      "label": "90% interval excludes zero",
+      "type": "text",
+      "unit": null,
+      "semanticType": "dimension",
+      "description": "Archived true/false result for whether this mode’s change interval excludes zero, stored as text."
+    },
+    {
+      "key": "moe_formula",
+      "label": "Annual margin-of-error method",
+      "type": "text",
+      "unit": null,
+      "semanticType": "dimension",
+      "description": "Method recorded for the annual share’s margin of error."
+    },
+    {
+      "key": "B08301_E001",
+      "label": "All workers aged 16 and over — estimate",
+      "type": "text",
+      "unit": "workers",
+      "semanticType": "count",
+      "description": "Original Census B08301 cell B08301_E001 for the estimate of all workers aged 16 and over, preserved as source text."
+    },
+    {
+      "key": "B08301_M001",
+      "label": "All workers aged 16 and over — 90% margin of error",
+      "type": "text",
+      "unit": "workers",
+      "semanticType": "count",
+      "description": "Original Census B08301 cell B08301_M001 for the 90% margin of error of all workers aged 16 and over, preserved as source text."
+    },
+    {
+      "key": "B08301_E003",
+      "label": "Workers who drove alone — estimate",
+      "type": "text",
+      "unit": "workers",
+      "semanticType": "count",
+      "description": "Original Census B08301 cell B08301_E003 for the estimate of workers who drove alone, preserved as source text."
+    },
+    {
+      "key": "B08301_M003",
+      "label": "Workers who drove alone — 90% margin of error",
+      "type": "text",
+      "unit": "workers",
+      "semanticType": "count",
+      "description": "Original Census B08301 cell B08301_M003 for the 90% margin of error of workers who drove alone, preserved as source text."
+    },
+    {
+      "key": "B08301_E010",
+      "label": "Workers who used public transportation excluding taxicabs — estimate",
+      "type": "text",
+      "unit": "workers",
+      "semanticType": "count",
+      "description": "Original Census B08301 cell B08301_E010 for the estimate of workers who used public transportation excluding taxicabs, preserved as source text."
+    },
+    {
+      "key": "B08301_M010",
+      "label": "Workers who used public transportation excluding taxicabs — 90% margin of error",
+      "type": "text",
+      "unit": "workers",
+      "semanticType": "count",
+      "description": "Original Census B08301 cell B08301_M010 for the 90% margin of error of workers who used public transportation excluding taxicabs, preserved as source text."
+    }
+  ],
+  "missingReasons": {
+    "annual": "This quantity applies to a comparison between years. The row represents one survey year.",
+    "change": "This quantity belongs to an annual estimate. The change row reports a comparison between years.",
+    "otherMode": "This source column belongs to the other commuting mode.",
+    "notRecorded": "The archived result does not provide this quantity for this mode and period."
+  }
+}

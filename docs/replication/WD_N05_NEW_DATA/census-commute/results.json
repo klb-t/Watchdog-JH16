@@ -1,0 +1,83 @@
+{
+  "annual": {
+    "2022": {
+      "drove_alone": {
+        "moe90_pp": 0.08576535890359967,
+        "moe_formula": "subset proportion",
+        "raw": {
+          "B08301_E001": "160577736",
+          "B08301_E003": "110245368",
+          "B08301_M001": "154970",
+          "B08301_M003": "174031"
+        },
+        "share_pct": 68.65545046668238,
+        "status": "available"
+      },
+      "public_transportation": {
+        "moe90_pp": 0.026900934826908186,
+        "moe_formula": "subset proportion",
+        "raw": {
+          "B08301_E001": "160577736",
+          "B08301_E010": "5013135",
+          "B08301_M001": "154970",
+          "B08301_M010": "43467"
+        },
+        "share_pct": 3.12193653047892,
+        "status": "available"
+      }
+    },
+    "2023": {
+      "drove_alone": {
+        "moe90_pp": 0.0619981190231584,
+        "moe_formula": "subset proportion",
+        "raw": {
+          "B08301_E001": "162434675",
+          "B08301_E003": "112376082",
+          "B08301_M001": "156913",
+          "B08301_M003": "148075"
+        },
+        "share_pct": 69.18232329396417,
+        "status": "available"
+      },
+      "public_transportation": {
+        "moe90_pp": 0.02938940581943959,
+        "moe_formula": "subset proportion",
+        "raw": {
+          "B08301_E001": "162434675",
+          "B08301_E010": "5735258",
+          "B08301_M001": "156913",
+          "B08301_M010": "48059"
+        },
+        "share_pct": 3.5308089236488454,
+        "status": "available"
+      }
+    }
+  },
+  "changes": {
+    "drove_alone": {
+      "ci90_pp": [
+        0.4210453093562879,
+        0.6327003452072969
+      ],
+      "difference_pp": 0.5268728272817924,
+      "excludes_zero": true,
+      "moe90_pp": 0.10582751792550452,
+      "status": "available"
+    },
+    "public_transportation": {
+      "ci90_pp": [
+        0.3690302362380864,
+        0.448714550101764
+      ],
+      "difference_pp": 0.4088723931699252,
+      "excludes_zero": true,
+      "moe90_pp": 0.03984215693183881,
+      "status": "available"
+    }
+  },
+  "geo_id": "0100000US",
+  "original_key_match_counts": {
+    "2022": 0,
+    "2023": 0
+  }
+}

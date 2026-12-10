@@ -1,0 +1,11 @@
+{
+  "requested": "https://api.census.gov/data/2023/acs/acs1/groups/B08301.html",
+  "start_utc": "2026-11-30T21:16:53.488552+00:00",
+  "status": 200,
+  "final_url": "https://api.census.gov/data/2023/acs/acs1/groups/B08301.html",
+  "content_type": "text/html;charset=utf-8",
+  "bytes": 271415,
+  "sha256": "78d922a6727141ade131a631b389f422920aa940f5585a9bcbfcf1f8c700b6c8",
+  "wall_seconds": 0.5933936617802829,
+  "cpu_seconds": 0.018555525000000003
+}

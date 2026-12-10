@@ -1,0 +1,11 @@
+{
+  "requested": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/1YRData/acsdt1y2023-b08301.dat",
+  "start_utc": "2026-11-30T21:16:53.511412+00:00",
+  "status": 200,
+  "final_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/1YRData/acsdt1y2023-b08301.dat",
+  "content_type": null,
+  "bytes": 804327,
+  "sha256": "caef42f40631566fe3e1af71c47a16cf9c5d18644f2e16ac8ffc6dd736a3c364",
+  "wall_seconds": 0.6744173117913306,
+  "cpu_seconds": 0.022743928999999996
+}

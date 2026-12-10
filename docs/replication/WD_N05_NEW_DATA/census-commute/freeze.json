@@ -1,0 +1,27 @@
+{
+  "columns": [
+    "E",
+    "M"
+  ],
+  "denominator": "001",
+  "geo_id": "0100000US",
+  "numerators": {
+    "drove_alone": "003",
+    "public_transportation": "010"
+  },
+  "original_absent_geo_id": "01000US",
+  "periods": [
+    2022,
+    2023
+  ],
+  "product": "ACS standard 1-year B08301",
+  "sha256": {
+    "differences.pdf": "0141ba7c750596af58690d6712617809b5273940badef3551b4773a79475e3cf",
+    "proportions.pdf": "fb3c896af70c2da6bff36a0d80ba746b3ffdad58b01a6fe36bcb9d8def9c3896",
+    "report.pdf": "6290a084a3d05b7871db2fe0da31997db16faaf8097104c82dfdd0ca7cfcc4ac",
+    "table-2022.dat": "58724f39149d4595a3334a87ce830287619dbb530a5d98acb0f1766964b2a8aa",
+    "table-2023.dat": "caef42f40631566fe3e1af71c47a16cf9c5d18644f2e16ac8ffc6dd736a3c364",
+    "variables-2022.html": "fcc1d23bfa3a60f3eb89e767a153bbd62444f0f9291dc0f322de797ba74e6a5b",
+    "variables-2023.html": "78d922a6727141ade131a631b389f422920aa940f5585a9bcbfcf1f8c700b6c8"
+  }
+}

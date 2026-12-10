@@ -167,7 +167,7 @@ Niezależny przegląd (`b86d0016ea1e9039a778b418ab2aa4392f748aa5`) dopuścił se
 
 Seria dołącza zamrożony zbiór przepływów USGS z zadania `q-wd-radar-usgs-streamflow` (`8e7217b87ff7a28f73511d79b3b1648bfd981c7a`, `598ab2c8d1bbb53b39cc4105ad7a0bd95f82c6d3`, `65ad612357623764fa824f5a2a15bad4450f07e6`) oraz wyniki poniżej. Sprawdzono zgodność bajtów archiwum z gałęzią źródłową.
 
-Na devboksie przeszło 16 testów i sprawdzenie typów. Import lokalnego API zapisał 25 sezonów i 152 dni sezonu 2024 jako prywatne propozycje. Odczyt po dacie odnalazł oryginalny wpis z 29 lutego i sprawdził jego powiązanie z archiwum. Zmienione bajty powodowały odmowę odczytu. Próby API korzystały z obecnej bramki dostępu i podpisanych sesji. Konta, lokalna baza i uszkodzone kopie były syntetyczne. Seria czeka na niezależny przegląd. Następna seria dotyczy dojazdów ze spisu i geografii ACS.
+Na devboksie przeszło 16 testów i sprawdzenie typów. Import lokalnego API zapisał 25 sezonów i 152 dni sezonu 2024 jako prywatne propozycje. Odczyt po dacie odnalazł oryginalny wpis z 29 lutego i sprawdził jego powiązanie z archiwum. Zmienione bajty powodowały odmowę odczytu. Próby API korzystały z obecnej bramki dostępu i podpisanych sesji. Konta, lokalna baza i uszkodzone kopie były syntetyczne. Niezależny przegląd `0b14985b56428f346a7f33df61d699adbfb63b47` dopuścił serię w stanie `750039e602da06bfe4619e02f9af03fcad32526c`. Przed publikacją przykład polecenia w materiale RPP i SSRP otrzymał ścieżki względne. Przeszła ponowna weryfikacja 34 zachowanych plików, 100 wpisów RPP, 21 replikacji SSRP i 94 decyzji kuratorów. Lokalny `main` w stanie `ef14ffb6099cfa6fad2b175759ad75ae3344da1b` przekazano Ops.
 
 - `q-wd-usgs-season-evidence` — `6adb1ce8995485e834c2c71a249ec3dbe723a03f`
 - `q-wd-usgs-season-workbench` — `bab98d26cecd3d980275921afb90dff8abdc3874`
@@ -176,7 +176,9 @@ Na devboksie przeszło 16 testów i sprawdzenie typów. Import lokalnego API zap
 
 ### 15. Dojazdy ze spisu i geografia ACS
 
-Zależności z kolejki obejmują `q-wd-radar-census-commute` (poza spisem).
+Seria dołącza zamrożone tabele ACS z lat 2022 i 2023 oraz obliczenia z zadania `q-wd-radar-census-commute` (`856074f4b6925f74c2198885b07a3d3cc4684b2d`, `c9cc1ba96d791aecea540021d44a9cac95d80ae3`, `33a47e3b06f5b8bbbd3726013e8c026c30aacc2b`, `70841bc20bb540a7a4af4dd48346cd39ca0fc9fc`). Ostatni wynik poniżej obejmuje też implementację odczytu komórki z `c7f4018087b0ea223fdd1ff639fb9cc194d7b689`. Sprawdzono zgodność bajtów archiwum i skryptów ze źródłową gałęzią.
+
+Na devboksie przeszło 16 testów i sprawdzenie typów. Obliczenia odtworzyły wynik bajt w bajt. API z podpisaną sesją zachowało sześć wierszy jako prywatną propozycję, odmówiło odczytu bez sesji i ukryło zbiór przed innym kontem. Odczyt geografii zachował rok, dokładną treść komórek i położenie w oryginalnych tabelach. Zmienione bajty powodowały odmowę. Konta, lokalna baza i celowo zmienione kopie były testowe. Seria czeka na niezależny przegląd. Kolejna dotyczy dat, kategorii i skal wykresów.
 
 - `q-wd-census-commute-workbench` — `858380f5d2da0b2dda248bd0963f7af806708c53`
 - `q-wd-census-commute-cell-evidence` — `aa8ca686b6bfff0758976103c8c8302fde8d2afa`
