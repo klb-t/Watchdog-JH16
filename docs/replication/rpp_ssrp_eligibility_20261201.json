@@ -3,7 +3,7 @@
   "title": "RPP and SSRP study-pair eligibility in retained source reports and historical curation",
   "replay": {
     "requires": "Python 3, Ghostscript gs with txtwrite; restored checkpoint and two prior cards. Offline and read-only. PDF pages, text lines, SVG options and CSV data records are numbered from 1. CSV numbering excludes the header.",
-    "example": "python3 docs/replication/rpp_ssrp_eligibility_20261201.py --checkpoint ~/devbox-agent/admin/project-sessions/watchdog/blind-replication-20261106 --cards /var/lib/claude-inbox",
+    "example": "python3 docs/replication/rpp_ssrp_eligibility_20261201.py --checkpoint ./restored-checkpoint --cards ./prior-cards",
     "limits": "The script replays source hashes, named memberships, ambiguities, identifier groups and passage locators. The edition digest detects transcription drift in the accompanying interpretation. Determining scientific validity still requires reading the cited evidence."
   },
   "sources": {
@@ -4256,5 +4256,5 @@
       "detail": "No live product or production system was accessed. The retained evidence examined does not establish a Plan B denominator or per-pair selection."
     }
   ],
-  "edition_sha256": "7bbdc597aaeae2a4e0ac0bcada3389ec07a22078c84288b56ee107a7b32e9632"
+  "edition_sha256": "6e3d209f84e1d631b0403a595952285eca180551066387d063d1c4566da4b43a"
 }
